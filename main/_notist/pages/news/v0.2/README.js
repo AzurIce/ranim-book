@@ -1,2 +1,2 @@
-import Component0 from "../../../modules/b4666d0e3ef46445/diagram/index.js";
-{ const tag = "notist-b4666d0e3ef46445-diagram"; const existing = customElements.get(tag); if (existing && existing !== Component0) throw new Error(`Conflicting Notist component: ${tag}`); if (!existing) customElements.define(tag, Component0); }
+import * as _c_0 from "./../../../components/_components/pele/diagram/index.js";
+if (!customElements.get("notist-components-pele-diagram")) { const C = _c_0.default ?? Object.values(_c_0).find(v => typeof v === 'function'); if (C) customElements.define("notist-components-pele-diagram", C); }

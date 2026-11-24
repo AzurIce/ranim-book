@@ -1,4 +1,4 @@
-import Component0 from "../../../modules/b4666d0e3ef46445/diagram/index.js";
-{ const tag = "notist-b4666d0e3ef46445-diagram"; const existing = customElements.get(tag); if (existing && existing !== Component0) throw new Error(`Conflicting Notist component: ${tag}`); if (!existing) customElements.define(tag, Component0); }
-import Component1 from "../../../modules/b65ecff11e9f6ff1/math/index.js";
-{ const tag = "notist-b65ecff11e9f6ff1-math"; const existing = customElements.get(tag); if (existing && existing !== Component1) throw new Error(`Conflicting Notist component: ${tag}`); if (!existing) customElements.define(tag, Component1); }
+import * as _c_0 from "./../../../components/_components/pele/diagram/index.js";
+if (!customElements.get("notist-components-pele-diagram")) { const C = _c_0.default ?? Object.values(_c_0).find(v => typeof v === 'function'); if (C) customElements.define("notist-components-pele-diagram", C); }
+import * as _c_math from "./../../../components/math/index.js";
+if (!customElements.get("notist-math")) { const C = _c_math.default ?? Object.values(_c_math).find(v => typeof v === 'function'); if (C) customElements.define("notist-math", C); }
