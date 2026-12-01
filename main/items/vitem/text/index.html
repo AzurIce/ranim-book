@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>文字物件 · Ranim Book</title>
+  <title>文字与公式物件 · Ranim Book</title>
   <link rel="home" href="../../../">
   <script>
     document.documentElement.classList.add('js');
@@ -61,7 +61,7 @@
 <li class="nav-item">
   
   
-<a href="../../../getting_started/"><span class="nav-title">Getting Started</span></a>
+<a href="../../../getting_started/"><span class="nav-title">快速上手</span></a>
 
 
   
@@ -83,7 +83,7 @@
 <li class="nav-item">
   
   
-<a href="../../../packages/"><span class="nav-title">Ranim Packages</span></a>
+<a href="../../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
 
 
   
@@ -94,7 +94,7 @@
 <li class="nav-item">
   
   
-<a href="../../../cli/"><span class="nav-title">命令行入口</span></a>
+<a href="../../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
 
 
   
@@ -102,46 +102,35 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">理解 Ranim</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/core/"><span class="nav-title">核心概念</span></a>
+<a href="../../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 核心概念"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
   
   
-<a href="../../../understand/core/anim/"><span class="nav-title">动画系统</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/core/extract/"><span class="nav-title">完整求值帧与渲染提取</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/core/transformed/"><span class="nav-title">Transformed&lt;T&gt;</span></a>
+<a href="../../../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
 
 
   
@@ -156,18 +145,8 @@
 
 <li class="nav-item">
   
-  <div class="nav-label">
-<a href="../../../understand/rendering/"><span class="nav-title">渲染表示与物件插件</span></a>
-
-</div>
-  <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 渲染表示与物件插件"></summary>
-    <ul class="nav-children">
-
-<li class="nav-item">
   
-  
-<a href="../../../understand/rendering/vitem/"><span class="nav-title">RenderVItem</span></a>
+<a href="../../../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
 
 
   
@@ -178,7 +157,61 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/rendering/mesh_item/"><span class="nav-title">RenderMeshItem</span></a>
+<a href="../../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
 
 
   
@@ -191,33 +224,18 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">KDL</span></li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../kdl/"><span class="nav-title">KDL</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-part"><span role="heading" aria-level="2">Items</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../"><span class="nav-title">Items</span></a>
+<a href="../../"><span class="nav-title">内置物件（ranim-items）</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Items"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -234,11 +252,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../"><span class="nav-title">VItem 类</span></a>
+<a href="../"><span class="nav-title">VItem 矢量族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle VItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -255,7 +273,7 @@
 <li class="nav-item">
   
   
-<a href="../geometry/"><span class="nav-title">几何构造器</span></a>
+<a href="../geometry/"><span class="nav-title">几何原语与锚点</span></a>
 
 
   
@@ -266,7 +284,7 @@
 <li class="nav-item">
   
   
-<a href="../svg/"><span class="nav-title">SvgItem</span></a>
+<a href="../svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
 
 
   
@@ -277,7 +295,7 @@
 <li class="nav-item">
   
   
-<a href="./" aria-current="page"><span class="nav-title">文字物件</span></a>
+<a href="./" aria-current="page"><span class="nav-title">文字与公式物件</span></a>
 
 
   
@@ -293,11 +311,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../mesh/"><span class="nav-title">MeshItem 类</span></a>
+<a href="../../mesh/"><span class="nav-title">MeshItem 网格族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle MeshItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -314,7 +332,7 @@
 <li class="nav-item">
   
   
-<a href="../../mesh/surface/"><span class="nav-title">Surface</span></a>
+<a href="../../mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
 
 
   
@@ -325,7 +343,18 @@
 <li class="nav-item">
   
   
-<a href="../../mesh/sphere/"><span class="nav-title">Sphere</span></a>
+<a href="../../mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
 
 
   
@@ -338,6 +367,17 @@
 
 </ul>
   </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
   
 </li>
 
@@ -436,30 +476,71 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Items</a></li><li><a href="../">VItem 类</a></li><li><span aria-current="page">文字物件</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">内置物件（ranim-items）</a></li><li><a href="../">VItem 矢量族</a></li><li><span aria-current="page">文字与公式物件</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%96%87%E5%AD%97%E7%89%A9%E4%BB%B6">文字物件</a></li><li data-level="2"><a data-outline-link href="#textitem">TextItem</a></li><li data-level="2"><a data-outline-link href="#typsttext">TypstText</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%96%87%E5%AD%97%E4%B8%8E%E5%85%AC%E5%BC%8F%E7%89%A9%E4%BB%B6">文字与公式物件</a></li><li data-level="2"><a data-outline-link href="#1-textitem-%E5%8D%95%E8%A1%8C%E8%A7%84%E8%8C%83%E5%B1%80%E9%83%A8%E6%96%87%E6%9C%AC">1. TextItem：单行规范局部文本</a></li><li data-level="2"><a data-outline-link href="#2-typsttext-%E6%95%B0%E5%AD%A6%E5%85%AC%E5%BC%8F-%E4%BB%A3%E7%A0%81%E5%9D%97%E4%B8%8E%E5%AD%97%E7%AC%A6%E7%BA%A7-diff-%E5%8F%98%E5%BD%A2">2. TypstText：数学公式、代码块与字符级 Diff 变形</a></li><li data-level="3"><a data-outline-link href="#%E5%AD%97%E7%AC%A6%E7%BA%A7-diff-%E5%AF%B9%E9%BD%90-alignable">字符级 Diff 对齐（Alignable）</a></li></ol>
       </details>
       
-      <article class="prose"><section id="文字物件"><h1>文字物件</h1><blockquote><p>[!caution] ai 生成，可能叙事逻辑和表述并不是很好，仅供参考。</p></blockquote><p><code>vitem::text</code> 与 <code>vitem::typst</code> 提供文字物件，需要启用 <code>typst</code> feature。</p><section id="textitem"><h2><code>TextItem</code></h2><p>简单文字（<code>vitem::text</code>）：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> text <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TextItem<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>Hello Ranim<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span> <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> canonical local 文本与 em 字号
-</span><span class="z-storage z-type z-rust">let</span> placed <span class="z-keyword z-operator z-assignment z-rust">=</span> text<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">transformed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><p>字体通过 <code>TextFont</code> 配置：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> font <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TextFont<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>Noto Sans CJK SC<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>serif<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-section z-group z-end z-rust">]</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span> <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 按序回退的字体族
-</span></span></code></pre></section><section id="typsttext"><h2><code>TypstText</code></h2><p>Typst 排版（<code>vitem::typst</code>），支持行内/多行代码与数学公式：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> formula <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>$ integral_0^1 x^2 dif x $<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-<span class="z-storage z-type z-rust">let</span> code <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new_inline_code<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>let x = 1;<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-<span class="z-storage z-type z-rust">let</span> block <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new_multiline_code<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>fn main() {}<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-support z-type z-rust">Some</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>rust<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><p>两类文字物件都经 Typst 排版为矢量轮廓。它们的值级 <code>Extract</code> 在渲染侧生成 多个 <code>RenderVItem</code>，输出子序号保留字形与图层顺序。直接以文字类型作为动画 输出时，整段文字仍只占一个帧条目；<code>vitems()</code> 可以借用其矢量轮廓切片。</p><p>项目需开启 <code>typst</code> 与 <code>render</code>。<code>ranim_items::vitem::VItemPlugin</code> 同时注册 裸 <code>TextItem</code> 与 <code>TypstText</code> 的提取，默认渲染配置（<code>RanimItemsPlugin</code>）已包含 它，直接输出裸文字类型无需装配；上例的 <code>Transformed&lt;TextItem, Translation&gt;</code> 等 完整类型仍需自定义 <code>RenderSetup</code>，注册精确类型的 <code>ranim_render::extract::ExtractPlugin&lt;T&gt;</code>。 项目插件将这份 setup 提供给 preview / output，在每次创建 renderer 时重放。</p></section></section></article>
+      <article class="prose"><section id="文字与公式物件"><h1>文字与公式物件</h1><p>启用 <code>typst</code> feature 后，<code>ranim_items::vitem</code> 提供两类互补的文字排版物件：面向单行标签与字体精细控制的 <strong><code>TextItem</code></strong>，以及面向数学公式、多行富文本与代码块变形动画的 <strong><code>TypstText</code></strong>。</p><pre><code class="language-toml"><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">dependencies</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+<span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">ranim</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-punctuation z-definition z-inline-table z-begin z-toml">{</span> <span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">version</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>0.3<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span><span class="z-punctuation z-separator z-inline-table z-toml">,</span> <span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">features</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-punctuation z-definition z-array z-begin z-toml">[</span><span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>typst<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span><span class="z-punctuation z-definition z-array z-end z-toml">]</span> <span class="z-punctuation z-definition z-inline-table z-end z-toml">}</span>
+</span></code></pre><section id="1-textitem-单行规范局部文本"><h2>1. <code>TextItem</code>：单行规范局部文本</h2><p>定义于 <code>ranim_items::vitem::text</code>，以基线起点为局部原点 <code>(0, 0, 0)</code>、按给定的 <code>em_size</code> 懒生成字形矢量轮廓：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-meta z-path z-rust">color<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">palettes<span class="z-punctuation z-accessor z-rust">::</span></span>manim<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span>dvec3<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">text<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>FontStyle<span class="z-punctuation z-separator z-rust">,</span> FontWeight<span class="z-punctuation z-separator z-rust">,</span> TextFont<span class="z-punctuation z-separator z-rust">,</span> TextItem</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-storage z-type z-rust">let</span> font <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TextFont<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>Inter<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>Noto Sans CJK SC<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-section z-group z-end z-rust">]</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_weight</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">FontWeight<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">BOLD</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_style</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">FontStyle<span class="z-punctuation z-accessor z-rust">::</span></span>Normal</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-storage z-type z-rust">let</span> title <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TextItem<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>Hello, Ranim!<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">6</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_font</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>font</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">|</span></span></span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-variable z-parameter z-rust">t</span><span class="z-punctuation z-section z-parameters z-end z-rust">|</span></span> </span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+        t<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_fill_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">BLUE_C</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+    </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> TextItem 是规范局部原语，通过 Transformed 摆放位置：
+</span><span class="z-storage z-type z-rust">let</span> placed <span class="z-keyword z-operator z-assignment z-rust">=</span> title<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">transformed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-keyword z-operator z-arithmetic z-rust">-</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">5</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><ul><li><strong>默认字体</strong>：<code>TextFont::default()</code> 按序回退嵌入式字体 <code>["New Computer Modern", "Libertinus Serif"]</code>，无需依赖宿主系统字库即可跨平台一致排版；亦可通过 <code>with_features([("liga", 1)])</code> 开启 OpenType 特性。</li><li><p><strong>度量与转换</strong>：</p><ul><li><code>inline_length_em()</code> 返回文本在水平方向占用的 <code>em</code> 倍数；</li><li><code>text_box()</code> 返回贴合文本基线与高度的局部 <code>Parallelogram</code> 框；</li><li><code>vitems()</code> 借用内部缓存的 <code>&amp;[VItem]</code> 字形切片，<code>Vec::&lt;VItem&gt;::from(text_item)</code> 转移所有权（例如要对标题做逐字交错 <code>Write</code> 时，可转为 <code>Vec&lt;VItem&gt;</code> 后用 <code>.into_iter().map(|g| g.anim(Write)).into_lagged(0.08)</code>）。</li></ul></li></ul></section><section id="2-typsttext-数学公式-代码块与字符级-diff-变形"><h2>2. <code>TypstText</code>：数学公式、代码块与字符级 Diff 变形</h2><p>定义于 <code>ranim_items::vitem::typst</code>，直接调用内置的 Typst 编译器（带 SHA-1 LRU 缓存）将 Typst 标记源码编译为字形 <code>VItem</code> 序列：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-meta z-path z-rust">anims<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">creation<span class="z-punctuation z-accessor z-rust">::</span></span>Write<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">morph<span class="z-punctuation z-accessor z-rust">::</span></span>Morph</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">typst<span class="z-punctuation z-accessor z-rust">::</span></span>TypstText<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 1. 任意 Typst 标记与数学公式（注意 Typst 公式语法以空格分隔符号）
+</span><span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> eq1 <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>$ (a + b)^2 $<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-storage z-type z-rust">let</span> eq2 <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>$ a^2 + 2 a b + b^2 $<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 2. 行内或带语法高亮的多行代码块便捷构造
+</span><span class="z-storage z-type z-rust">let</span> inline <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new_inline_code<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>app.build()<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-storage z-type z-rust">let</span> snippet <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new_multiline_code<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>
+    <span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>fn main() {<span class="z-constant z-character z-escape z-rust">\n</span>    println!(<span class="z-constant z-character z-escape z-rust">\&quot;</span>Ranim<span class="z-constant z-character z-escape z-rust">\&quot;</span>);<span class="z-constant z-character z-escape z-rust">\n</span>}<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-support z-type z-rust">Some</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>rust<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><section id="字符级-diff-对齐-alignable"><h3>字符级 Diff 对齐（<code>Alignable</code>）</h3><p><code>TypstText</code> 最大的特性在于其 <code>Alignable</code> 实现使用了 <code>diff-match-patch</code> 算法比对两端源码的可见字符序列（自动剔除空白符与背景框）：</p><ul><li><strong>相同的公共子串字形</strong>直接一一配对平移过渡；</li><li><strong>新增或删除的差异片段</strong>在各自位置平滑对齐展开或收缩。</li></ul><p>因此，两个长度不同的公式可以直接传入 <code>Morph</code> 实现自然流畅的公式推导动画，且 <code>TypstText</code> 直接实现了 <code>ApplyTransform&lt;G&gt;</code>（支持 <code>.shift(...)</code>、<code>.scale_to(...)</code>、<code>.move_to(...)</code>）：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> formula <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>$ integral_0^1 x^2 dif x $<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+formula<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">scale_uniform</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-storage z-type z-rust">let</span> derivation <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-support z-macro z-rust">seq!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>
+    formula<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">vitems</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">to_vec</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">into_iter</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">map</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">|</span></span></span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-variable z-parameter z-rust">g</span><span class="z-punctuation z-section z-parameters z-end z-rust">|</span></span> </span><span class="z-meta z-function z-closure z-rust">g<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Write</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">into_lagged</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">05</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    formula<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Morph<span class="z-punctuation z-accessor z-rust">::</span></span>to<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>
+        <span class="z-meta z-path z-rust">TypstText<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>$ [ frac(x^3, 3) ]_0^1 = frac(1, 3) $<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+            <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">|</span></span></span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-variable z-parameter z-rust">f</span><span class="z-punctuation z-section z-parameters z-end z-rust">|</span></span> </span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span> f<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">scale_uniform</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span> </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    </span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><p>裸 <code>TextItem</code> 与 <code>TypstText</code> 均已由默认渲染配置的 <code>VItemPlugin</code> 自动注册提取；若包裹了 <code>Transformed</code> 作为顶层帧输出，则在 <code>RenderSetup</code> 中补充对应完整类型的 <code>ExtractPlugin</code>。</p></section></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
-        <a rel="prev" href="../svg/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">SvgItem</span></a>
-        <a rel="next" href="../../mesh/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">MeshItem 类</span></a>
+        <a rel="prev" href="../svg/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">SvgItem 与场景树 Node</span></a>
+        <a rel="next" href="../../mesh/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">MeshItem 网格族</span></a>
       </nav>
       
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%96%87%E5%AD%97%E7%89%A9%E4%BB%B6">文字物件</a></li><li data-level="2"><a data-outline-link href="#textitem">TextItem</a></li><li data-level="2"><a data-outline-link href="#typsttext">TypstText</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%96%87%E5%AD%97%E4%B8%8E%E5%85%AC%E5%BC%8F%E7%89%A9%E4%BB%B6">文字与公式物件</a></li><li data-level="2"><a data-outline-link href="#1-textitem-%E5%8D%95%E8%A1%8C%E8%A7%84%E8%8C%83%E5%B1%80%E9%83%A8%E6%96%87%E6%9C%AC">1. TextItem：单行规范局部文本</a></li><li data-level="2"><a data-outline-link href="#2-typsttext-%E6%95%B0%E5%AD%A6%E5%85%AC%E5%BC%8F-%E4%BB%A3%E7%A0%81%E5%9D%97%E4%B8%8E%E5%AD%97%E7%AC%A6%E7%BA%A7-diff-%E5%8F%98%E5%BD%A2">2. TypstText：数学公式、代码块与字符级 Diff 变形</a></li><li data-level="3"><a data-outline-link href="#%E5%AD%97%E7%AC%A6%E7%BA%A7-diff-%E5%AF%B9%E9%BD%90-alignable">字符级 Diff 对齐（Alignable）</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

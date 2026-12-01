@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>SvgItem · Ranim Book</title>
+  <title>SvgItem 与场景树 Node · Ranim Book</title>
   <link rel="home" href="../../../">
   <script>
     document.documentElement.classList.add('js');
@@ -61,7 +61,7 @@
 <li class="nav-item">
   
   
-<a href="../../../getting_started/"><span class="nav-title">Getting Started</span></a>
+<a href="../../../getting_started/"><span class="nav-title">快速上手</span></a>
 
 
   
@@ -83,7 +83,7 @@
 <li class="nav-item">
   
   
-<a href="../../../packages/"><span class="nav-title">Ranim Packages</span></a>
+<a href="../../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
 
 
   
@@ -94,7 +94,7 @@
 <li class="nav-item">
   
   
-<a href="../../../cli/"><span class="nav-title">命令行入口</span></a>
+<a href="../../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
 
 
   
@@ -102,46 +102,35 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">理解 Ranim</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/core/"><span class="nav-title">核心概念</span></a>
+<a href="../../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 核心概念"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
   
   
-<a href="../../../understand/core/anim/"><span class="nav-title">动画系统</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/core/extract/"><span class="nav-title">完整求值帧与渲染提取</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/core/transformed/"><span class="nav-title">Transformed&lt;T&gt;</span></a>
+<a href="../../../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
 
 
   
@@ -156,18 +145,8 @@
 
 <li class="nav-item">
   
-  <div class="nav-label">
-<a href="../../../understand/rendering/"><span class="nav-title">渲染表示与物件插件</span></a>
-
-</div>
-  <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 渲染表示与物件插件"></summary>
-    <ul class="nav-children">
-
-<li class="nav-item">
   
-  
-<a href="../../../understand/rendering/vitem/"><span class="nav-title">RenderVItem</span></a>
+<a href="../../../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
 
 
   
@@ -178,7 +157,61 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/rendering/mesh_item/"><span class="nav-title">RenderMeshItem</span></a>
+<a href="../../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
 
 
   
@@ -191,33 +224,18 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">KDL</span></li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../kdl/"><span class="nav-title">KDL</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-part"><span role="heading" aria-level="2">Items</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../"><span class="nav-title">Items</span></a>
+<a href="../../"><span class="nav-title">内置物件（ranim-items）</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Items"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -234,11 +252,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../"><span class="nav-title">VItem 类</span></a>
+<a href="../"><span class="nav-title">VItem 矢量族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle VItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -255,7 +273,7 @@
 <li class="nav-item">
   
   
-<a href="../geometry/"><span class="nav-title">几何构造器</span></a>
+<a href="../geometry/"><span class="nav-title">几何原语与锚点</span></a>
 
 
   
@@ -266,7 +284,7 @@
 <li class="nav-item">
   
   
-<a href="./" aria-current="page"><span class="nav-title">SvgItem</span></a>
+<a href="./" aria-current="page"><span class="nav-title">SvgItem 与场景树 Node</span></a>
 
 
   
@@ -277,7 +295,7 @@
 <li class="nav-item">
   
   
-<a href="../text/"><span class="nav-title">文字物件</span></a>
+<a href="../text/"><span class="nav-title">文字与公式物件</span></a>
 
 
   
@@ -293,11 +311,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../mesh/"><span class="nav-title">MeshItem 类</span></a>
+<a href="../../mesh/"><span class="nav-title">MeshItem 网格族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle MeshItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -314,7 +332,7 @@
 <li class="nav-item">
   
   
-<a href="../../mesh/surface/"><span class="nav-title">Surface</span></a>
+<a href="../../mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
 
 
   
@@ -325,7 +343,18 @@
 <li class="nav-item">
   
   
-<a href="../../mesh/sphere/"><span class="nav-title">Sphere</span></a>
+<a href="../../mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
 
 
   
@@ -338,6 +367,17 @@
 
 </ul>
   </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
   
 </li>
 
@@ -436,31 +476,49 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Items</a></li><li><a href="../">VItem 类</a></li><li><span aria-current="page">SvgItem</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">内置物件（ranim-items）</a></li><li><a href="../">VItem 矢量族</a></li><li><span aria-current="page">SvgItem 与场景树 Node</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#svgitem">SvgItem</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#svgitem-%E4%B8%8E%E5%9C%BA%E6%99%AF%E6%A0%91-node">SvgItem 与场景树 Node</a></li><li data-level="2"><a data-outline-link href="#1-%E9%80%9A%E7%94%A8%E5%9C%BA%E6%99%AF%E6%A0%91-hierarchy-node-i-g">1. 通用场景树：hierarchy::Node&lt;I, G&gt;</a></li><li data-level="2"><a data-outline-link href="#2-svgitem-%E4%BF%9D%E7%95%99%E5%B1%82%E7%BA%A7%E7%9A%84-svg-%E7%89%A9%E4%BB%B6">2. SvgItem：保留层级的 SVG 物件</a></li></ol>
       </details>
       
-      <article class="prose"><section id="svgitem"><h1><code>SvgItem</code></h1><blockquote><p>[!caution] ai 生成，可能叙事逻辑和表述并不是很好，仅供参考。</p></blockquote><p>从 SVG 构造的矢量物件，定义于 <code>ranim_items::vitem::svg</code>。</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">SvgItem</span></span><span class="z-meta z-struct z-rust"><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-generic z-rust">Transformed<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-meta z-generic z-rust">Node<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>VItem<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>, DAffine3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span></span><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+      <article class="prose"><section id="svgitem-与场景树-node"><h1><code>SvgItem</code> 与场景树 <code>Node</code></h1><p>复杂的矢量插画（SVG）或三维装配体（glTF）天然具有分组层级。<code>ranim_items::hierarchy::Node</code> 提供通用的树状组合结构，而 <code>SvgItem</code> 则是建立在其之上的 SVG 矢量物件。</p><section id="1-通用场景树-hierarchy-node-i-g"><h2>1. 通用场景树：<code>hierarchy::Node&lt;I, G&gt;</code></h2><p><code>Node</code> 将“定位只存在于 <code>Transformed</code>”的原则从单个物件推广到树上：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-generic z-rust"><span class="z-entity z-name z-struct z-rust">Node</span><span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>I, G = DAffine3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span></span></span><span class="z-meta z-struct z-rust"> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">id</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Option</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-support z-type z-rust">String</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
+    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">item</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Option</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>I<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
+    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">children</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-meta z-generic z-rust">Transformed<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-meta z-generic z-rust">Node<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>I, G<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>, G<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></code></pre><notist-components-pele-diagram notist-content="block" data-props="{&quot;source&quot;:&quot;flowchart TB\n    R[\&quot;外层定位：Transformed&amp;lt;Node, G&amp;gt;\&quot;] --&gt; N0[\&quot;根 Node（id: root, item: None）\&quot;]\n    N0 --&gt;|\&quot;Transformed 边（组位姿）\&quot;| G1[\&quot;子组 Node（id: arm）\&quot;]\n    N0 --&gt;|\&quot;Transformed 边\&quot;| L1[\&quot;叶子 Node（item: Some(body)）\&quot;]\n    G1 --&gt;|\&quot;Transformed 边\&quot;| L2[\&quot;叶子 Node（id: hand, item: Some(hand)）\&quot;]&quot;}" notist-source="flowchart TB
+    R[&quot;外层定位：Transformed&amp;lt;Node, G&amp;gt;&quot;] --&gt; N0[&quot;根 Node（id: root, item: None）&quot;]
+    N0 --&gt;|&quot;Transformed 边（组位姿）&quot;| G1[&quot;子组 Node（id: arm）&quot;]
+    N0 --&gt;|&quot;Transformed 边&quot;| L1[&quot;叶子 Node（item: Some(body)）&quot;]
+    G1 --&gt;|&quot;Transformed 边&quot;| L2[&quot;叶子 Node（id: hand, item: Some(hand)）&quot;]"></notist-components-pele-diagram><ul><li><strong>位姿全部住在边上</strong>：<code>Node</code> 本身只表达拓扑结构与局部载荷 <code>item</code>；每个子节点的局部到父空间变换存储在 <code>children</code> 列表元素的 <code>Transformed</code> 包装器中。对整棵树做移动或旋转只需在根外包一层 <code>Transformed&lt;Node&lt;I, G&gt;, G&gt;</code>，复杂度为 <notist-components-typst-math notist-content="inline" data-props="{&quot;text&quot;:&quot;O(1)&quot;}" notist-text="O(1)"></notist-components-typst-math>，不改写任何叶子的点数据。</li><li><p><strong>构造与寻址 API</strong>：</p><ul><li>构造器：<code>Node::leaf(item)</code>（纯叶子）、<code>Node::group(children)</code>（纯分组帧）、<code>Node::branch(item, children)</code>，配合 <code>.with_id("name")</code> 标记名称；</li><li>索引路径寻址：<code>node.get(&amp;[0, 2])</code> / <code>get_mut(&amp;[0, 2])</code> 返回对应子节点的 <code>&amp;Transformed&lt;Node&lt;I, G&gt;, G&gt;</code>（同时拿到该子树的位姿与内部结构）；</li><li>名称寻址：<code>node.by_id("hand")</code> / <code>by_id_mut("hand")</code>（深度优先前序首个匹配）、<code>by_ids("part")</code>（全部匹配迭代器）、<code>by_id_path(&amp;["arm", "hand"])</code>（按层级名称路径精确定位）；</li><li>扁平遍历：<code>placed_tree.leaves()</code>（<code>PlacedLeaves</code> trait）深度优先产出所有 <code>(DAffine3 世界矩阵, &amp;I)</code> 对。</li></ul></li><li><strong>跨结构动画插值</strong>：<code>Node</code> 实现了 <code>Alignable</code>、<code>Interpolatable</code>、<code>Opacity</code>、<code>Partial</code>、<code>Empty</code> 与样式转发。两棵结构不同的树在 <code>Morph</code> 对齐时，缺席的 payload 或多出的子分支会自动用对侧的全透明克隆补齐，实现平滑的子部件淡入淡出，且各子节点的局部关节位姿独立插值。</li></ul></section><section id="2-svgitem-保留层级的-svg-物件"><h2>2. <code>SvgItem</code>：保留层级的 SVG 物件</h2><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">SvgItem</span></span><span class="z-meta z-struct z-rust"><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-generic z-rust">Transformed<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-meta z-generic z-rust">Node<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>VItem<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>, DAffine3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span></span><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><p><code>SvgItem</code> 解析 SVG 文本（基于 <code>usvg</code>），将 <code>&lt;g&gt;</code> 映射为分组 <code>Node</code>、<code>&lt;path&gt;</code> 映射为 <code>VItem</code> 叶子，并将每个分组相对于父级的变换存放在边上：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">color<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">palette<span class="z-punctuation z-accessor z-rust">::</span></span>css<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">svg<span class="z-punctuation z-accessor z-rust">::</span></span>SvgItem<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 
-<span class="z-storage z-type z-rust">let</span> svg <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">SvgItem<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>svg_str</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span> <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> svg_str: impl AsRef&lt;str&gt;
-</span></span></code></pre><p>内部按 SVG 分组保存放置树：每条路径是 <code>VItem</code> payload，组变换保存在边上的 <code>Transformed</code> 中。<code>tree()</code> / <code>tree_mut()</code> / <code>into_tree()</code> 提供树访问， <code>by_id</code> 可按 SVG 元素 ID 寻址。</p><p>动画直接输出 <code>SvgItem</code> 时，它在类型化帧中占一项，内部放置树完整保留。 注册 <code>ranim_render::extract::ExtractPlugin&lt;SvgItem&gt;</code> 后，值级 <code>Extract</code> 按深度 优先顺序生成多个 <code>RenderVItem</code> 实体，并通过 <code>ExtractContext</code> 累积树内变换。 若输出是外层 <code>Transformed&lt;SvgItem, G&gt;</code>，需注册这个完整类型，其变换也通过 同一个上下文组合。每个实体使用同一个来源 <code>order</code> 和不同的输出子序号，再 统一解析为 <code>SceneOrder</code>。 <code>inspect frame</code> 的 <code>part</code> 仍表示这个 SVG 输入的位置，多个图元保存在 它的 CPU 投影分组中。</p></section></article>
+<span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> svg <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">SvgItem<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-macro z-rust">include_str!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>logo.svg<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 按 SVG 元素 id 直接定位并修改局部颜色：
+</span><span class="z-keyword z-control z-rust">if</span> <span class="z-storage z-type z-rust">let</span> <span class="z-support z-type z-rust">Some</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>wing</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span> <span class="z-keyword z-operator z-assignment z-rust">=</span> svg<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">by_id_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>left-wing<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span> <span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    wing<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_fill_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">css<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">ORANGE</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 整树平移与缩放只组合根矩阵，不重写上百条贝塞尔路径点：
+</span>svg<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">shift</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span>X <span class="z-keyword z-operator z-arithmetic z-rust">*</span> <span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">scale_uniform</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">8</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><ul><li><strong><code>SvgItem::new(svg_str)</code> vs <code>SvgItem::from_tree(&amp;usvg_tree)</code></strong>： <code>SvgItem::new</code> 会自动计算包围盒中心，并在根 <code>Transformed</code> 上组合一次居中平移与绕 X 轴翻转 <notist-components-typst-math notist-content="inline" data-props="{&quot;text&quot;:&quot;pi&quot;}" notist-text="pi"></notist-components-typst-math>（将 SVG 标准的 Y 轴向下坐标系转为 Ranim 的 Y 轴向上坐标系）；<code>from_tree</code> 则保持原始 SVG 坐标不做归一化。</li><li><p><strong>访问底层树或烘平为 <code>Vec&lt;VItem&gt;</code></strong>：</p><ul><li><code>svg.tree()</code> / <code>svg.tree_mut()</code> / <code>svg.into_tree()</code> 直接返回 <code>&amp;Transformed&lt;Node&lt;VItem&gt;, DAffine3&gt;</code>，可用于精细驱动某个 <code>&lt;g&gt;</code> 子组的关节旋转动画；</li><li><code>Vec::&lt;VItem&gt;::from(svg)</code> 按深度优先画家算法顺序把累积仿射矩阵烘进每条路径，适合需要把整个 SVG 打散做逐路径交错 <code>Write</code>（配合 <code>.into_lagged(...)</code>）的场景。</li></ul></li><li><strong>渲染配置</strong>：裸 <code>SvgItem</code> 已由默认的 <code>VItemPlugin</code> 覆盖；若你取出 <code>into_tree()</code> 直接把 <code>Transformed&lt;Node&lt;VItem&gt;, DAffine3&gt;</code> 作为帧输出，在 <code>RenderSetup</code> 中注册 <code>ExtractPlugin::&lt;Transformed&lt;Node&lt;VItem&gt;, DAffine3&gt;&gt;::default()</code> 即可。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
-        <a rel="prev" href="../geometry/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">几何构造器</span></a>
-        <a rel="next" href="../text/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">文字物件</span></a>
+        <a rel="prev" href="../geometry/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">几何原语与锚点</span></a>
+        <a rel="next" href="../text/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">文字与公式物件</span></a>
       </nav>
       
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#svgitem">SvgItem</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#svgitem-%E4%B8%8E%E5%9C%BA%E6%99%AF%E6%A0%91-node">SvgItem 与场景树 Node</a></li><li data-level="2"><a data-outline-link href="#1-%E9%80%9A%E7%94%A8%E5%9C%BA%E6%99%AF%E6%A0%91-hierarchy-node-i-g">1. 通用场景树：hierarchy::Node&lt;I, G&gt;</a></li><li data-level="2"><a data-outline-link href="#2-svgitem-%E4%BF%9D%E7%95%99%E5%B1%82%E7%BA%A7%E7%9A%84-svg-%E7%89%A9%E4%BB%B6">2. SvgItem：保留层级的 SVG 物件</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
   </div>
-  
+  <script type="module" src="../../../_notist/components.js"></script>
 </body>
 </html>

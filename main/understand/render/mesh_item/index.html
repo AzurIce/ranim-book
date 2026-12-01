@@ -1,0 +1,518 @@
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>内置管线剖析：RenderMeshItem · Ranim Book</title>
+  <link rel="home" href="../../../">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const root = document.documentElement;
+      const theme = localStorage.getItem('notist-theme');
+      root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : 'auto';
+      const home = document.querySelector('link[rel="home"]').href;
+      const width = Number(localStorage.getItem(`notist-book-width:${home}`));
+      if (Number.isFinite(width) && width > 0) root.style.setProperty('--navigation-user-width', `${width}px`);
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../../../book.css">
+  <link rel="stylesheet" href="../../../status.css">
+  <link rel="stylesheet" href="../../../_notist/highlight.css">
+  <script src="../../../book.js" defer></script>
+  <link rel="stylesheet" href="../../../version-select.css">
+  <script src="../../../version-select.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"><span></span></div>
+  <header class="book-header">
+    <div class="header-inner">
+      <a class="book-brand" href="../../../">Ranim Book</a>
+      <button id="nav-toggle" class="text-button" type="button" aria-label="Open contents" aria-controls="book-nav" aria-expanded="false">Contents</button>
+      <button id="theme-toggle" class="text-button" type="button" aria-label="Toggle color theme" title="Toggle color theme"><span class="theme-label">Theme</span></button>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop" hidden aria-hidden="true"></div>
+  <div class="book-layout">
+    <nav id="book-nav" class="book-navigation" aria-label="Contents">
+      <div class="rail-heading"><p class="rail-label">Contents</p><button id="nav-close" class="text-button" type="button" aria-label="Close contents">Close</button></div>
+      <ul class="navigation-tree">
+
+
+<li class="nav-item">
+  
+  
+<a href="../../.././"><span class="nav-title">首页</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../getting_started/"><span class="nav-title">快速上手</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../project-entry/"><span class="nav-title">项目入口：场景库与跨平台宿主</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="./" aria-current="page"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../../items/"><span class="nav-title">内置物件（ranim-items）</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../../items/vitem/"><span class="nav-title">VItem 矢量族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/vitem/vitem/"><span class="nav-title">VItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/vitem/text/"><span class="nav-title">文字与公式物件</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../../items/mesh/"><span class="nav-title">MeshItem 网格族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/mesh/mesh_item/"><span class="nav-title">MeshItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-separator" role="presentation"><hr></li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">News</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../news/v0.1/"><span class="nav-title">v0.1</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../news/v0.2/"><span class="nav-title">v0.2</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../news/v0.3/"><span class="nav-title">v0.3</span></a>
+
+
+  
+</li>
+
+</ul>
+    </nav>
+    <script>// Runs directly after the complete navigation, before deferred reader enhancements.
+(() => {
+  const navigation = document.querySelector('#book-nav');
+  if (!navigation) return;
+  const home = document.querySelector('link[rel="home"]')?.href || document.querySelector('.book-brand')?.href;
+  const key = `notist-book-scroll:${home}`;
+  let saved = null;
+  let pending = null;
+  try { saved = JSON.parse(sessionStorage.getItem(key)); } catch (_) {}
+  const visible = () => navigation.getClientRects().length > 0;
+  const offset = link => link.getBoundingClientRect().top - navigation.getBoundingClientRect().top;
+  const save = (link = pending) => {
+    if (!visible()) return;
+    saved = { top: navigation.scrollTop };
+    if (link) saved.anchor = { url: link.href, offset: offset(link) };
+    try { sessionStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+  };
+  const restore = () => {
+    if (!visible()) return;
+    if (Number.isFinite(saved?.top) && saved.top >= 0) navigation.scrollTop = saved.top;
+    const anchor = saved?.anchor;
+    const link = anchor && Number.isFinite(anchor.offset)
+      ? [...navigation.querySelectorAll('a[href]')].find(link => link.href === anchor.url) : null;
+    if (link) navigation.scrollTop += offset(link) - anchor.offset;
+    const current = navigation.querySelector('[aria-current="page"]');
+    if (!current) return;
+    const bounds = current.getBoundingClientRect();
+    const rail = navigation.getBoundingClientRect();
+    const start = rail.top + (navigation.querySelector('.rail-heading')?.getBoundingClientRect().height || 0);
+    if (bounds.bottom > rail.bottom) navigation.scrollTop += bounds.bottom - rail.bottom + 24;
+    else if (bounds.top < start) navigation.scrollTop += bounds.top - start - 24;
+  };
+  navigation.addEventListener('scroll', () => save(), { passive: true });
+  // Capture before the mobile reader closes the drawer. A pending link anchor must
+  // survive pagehide and any scroll event caused by restoring its position.
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !link.hasAttribute('download') && (!link.target || link.target === '_self')) {
+      const target = new URL(link.href);
+      if (target.origin === location.origin && target.pathname !== location.pathname) pending = link;
+    }
+    save(pending);
+  }, true);
+  window.addEventListener('pagehide', () => save(pending));
+  // Hidden mobile drawers restore immediately when made visible, before painting.
+  new MutationObserver(restore).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new ResizeObserver(restore).observe(navigation);
+  restore();
+})();
+</script>
+    <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
+    <main id="page-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Render：求值帧、提取与 Schedule 管线</a></li><li><span aria-current="page">内置管线剖析：RenderMeshItem</span></li></ol></nav>
+      
+      <details class="mobile-outline">
+        <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%AE%A1%E7%BA%BF%E5%89%96%E6%9E%90-rendermeshitem">内置管线剖析：RenderMeshItem</a></li><li data-level="2"><a data-outline-link href="#1-%E6%B8%B2%E6%9F%93%E7%BB%84%E4%BB%B6-rendermeshitem">1. 渲染组件：RenderMeshItem</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9C%A8-renderschedule-%E4%B8%8A%E7%9A%84%E6%8C%82%E8%BD%BD%E9%93%BE%E8%B7%AF">2. 在 RenderSchedule 上的挂载链路</a></li></ol>
+      </details>
+      
+      <article class="prose"><section id="内置管线剖析-rendermeshitem"><h1>内置管线剖析：<code>RenderMeshItem</code></h1><p><code>ranim_items::mesh::MeshItemPlugin</code> 是三维三角网格的合批渲染插件。与 <code>VItemPlugin</code> 共存于同一个渲染 <code>SubApp</code> 时，二者通过共享的 <code>ViewPhase::Depth</code>、<code>ViewPhase::Color</code> 与 <code>ViewPhase::Resolve</code> 实现三维网格与矢量图形之间的精确穿插遮挡和半透明混合。</p><section id="1-渲染组件-rendermeshitem"><h2>1. 渲染组件：<code>RenderMeshItem</code></h2><p>定义于 <code>ranim_items::mesh::render</code>（需开启 items 的 <code>render</code> feature）：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">RenderMeshItem</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 局部空间顶点坐标
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">points</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Vec3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 三角形顶点索引（每 3 个构成一个面片）
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">triangle_indices</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-type z-rust">u32</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 局部到世界的变换矩阵
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">transform</span><span class="z-punctuation z-separator z-type z-rust">:</span> Mat4,
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 逐顶点颜色
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">vertex_colors</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Rgba<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 逐顶点法线；全零或为空时自动回退到 flat shading
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">vertex_normals</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Vec3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></code></pre><ul><li><strong>局部顶点 + 实例矩阵</strong>：逻辑层 <a href="../../../items/mesh/mesh_item/"><code>MeshItem</code></a>、<code>Surface</code> 或 <code>Sphere</code> 提取时将 <code>f64</code> 局部几何转换为 <code>f32</code>，外层 <code>Transformed</code> 累积的矩阵写入 <code>transform: Mat4</code>。对网格做刚体运动或缩放时，使用 <code>Transformed&lt;MeshItem, G&gt;</code> 可避免在 CPU 上逐帧变换成千上万个顶点；</li><li><strong>平滑着色与平面着色自动切换</strong>：当 <code>vertex_normals</code> 提供了非零法线（如调用了 <code>Surface::with_smooth_normals()</code>）时，顶点着色器按 <code>transform</code> 的伴随矩阵（cofactor）变换法线做平滑光照；若 <code>vertex_normals</code> 全零（默认），片元着色器使用屏幕空间偏导 <code>dpdx</code> / <code>dpdy</code> 计算面片几何法线，呈现利落的多面体硬边效果（flat shading）。</li></ul></section><section id="2-在-renderschedule-上的挂载链路"><h2>2. 在 <code>RenderSchedule</code> 上的挂载链路</h2><notist-components-pele-diagram notist-content="block" data-props="{&quot;source&quot;:&quot;flowchart LR\n    EX[\&quot;Extract&lt;br/&gt;MeshItem / Surface / Sphere&lt;br/&gt;──► RenderMeshItem 组件\&quot;] --&gt; PR[\&quot;Prepare&lt;br/&gt;按 SceneOrder 排序合并顶点与索引&lt;br/&gt;写入 MeshItemsBuffer（附 mesh_id）\&quot;]\n    PR --&gt; DP[\&quot;ViewPhase::Depth&lt;br/&gt;单次 draw_indexed&lt;br/&gt;不透明面片写共享深度缓冲\&quot;]\n    DP --&gt; CL[\&quot;ViewPhase::Color&lt;br/&gt;单次 draw_indexed&lt;br/&gt;光照着色 + 半透明面片写入共享 OIT\&quot;]&quot;}" notist-source="flowchart LR
+    EX[&quot;Extract&lt;br/&gt;MeshItem / Surface / Sphere&lt;br/&gt;──► RenderMeshItem 组件&quot;] --&gt; PR[&quot;Prepare&lt;br/&gt;按 SceneOrder 排序合并顶点与索引&lt;br/&gt;写入 MeshItemsBuffer（附 mesh_id）&quot;]
+    PR --&gt; DP[&quot;ViewPhase::Depth&lt;br/&gt;单次 draw_indexed&lt;br/&gt;不透明面片写共享深度缓冲&quot;]
+    DP --&gt; CL[&quot;ViewPhase::Color&lt;br/&gt;单次 draw_indexed&lt;br/&gt;光照着色 + 半透明面片写入共享 OIT&quot;]"></notist-components-pele-diagram><ol><li><strong><code>RenderSchedule::Extract</code></strong>：<code>MeshItemPlugin</code> 注册裸 <code>MeshItem</code>、<code>Surface</code> 与 <code>Sphere</code> 的提取器（<code>Node&lt;MeshItem&gt;</code> 或 <code>Transformed&lt;MeshItem, G&gt;</code> 则在宿主注册对应完整类型的 <code>ExtractPlugin</code> 后递归落到同一提取逻辑）。</li><li><strong><code>RenderSchedule::Prepare</code>（<code>prepare_mesh_items</code>）</strong>：查询所有 <code>(&amp;SceneOrder, &amp;RenderMeshItem)</code>，按 <code>SceneOrder</code> 升序将所有网格的顶点、颜色、法线、重映射后的全局三角形索引合并进 <code>MeshItemsBuffer</code>，并为每个顶点记录所属 <code>mesh_id</code>（索引对应的 <code>transform</code> 矩阵与 <code>scene_order</code> 深度偏置）。</li><li><strong><code>ViewPhase::Depth</code> &amp; <code>ViewPhase::Color</code></strong>：分别以 <code>mesh::depth</code> 和 <code>mesh::color</code> 计时域发起单次合批 <code>draw_indexed(0..total_indices, 0, 0..1)</code>。因为所有插件的 <code>Depth</code> 均先于 <code>Color</code> 执行，三维球体能够准确遮挡后方的矢量文字，半透明布料曲面也能与半透明矢量圆盘在 <code>ViewPhase::Resolve</code> 中按真实像素深度正确混合。</li></ol></section></section></article>
+      
+      <nav class="adjacent" aria-label="Page navigation">
+        <a rel="prev" href="../vitem/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">内置管线剖析：RenderVItem</span></a>
+        <a rel="next" href="../../../items/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">内置物件（ranim-items）</span></a>
+      </nav>
+      
+    </main>
+    
+    <aside class="page-outline" aria-label="On this page">
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%AE%A1%E7%BA%BF%E5%89%96%E6%9E%90-rendermeshitem">内置管线剖析：RenderMeshItem</a></li><li data-level="2"><a data-outline-link href="#1-%E6%B8%B2%E6%9F%93%E7%BB%84%E4%BB%B6-rendermeshitem">1. 渲染组件：RenderMeshItem</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9C%A8-renderschedule-%E4%B8%8A%E7%9A%84%E6%8C%82%E8%BD%BD%E9%93%BE%E8%B7%AF">2. 在 RenderSchedule 上的挂载链路</a></li></ol></nav>
+    </aside>
+    
+    <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
+  </div>
+  <script type="module" src="../../../_notist/components.js"></script>
+</body>
+</html>

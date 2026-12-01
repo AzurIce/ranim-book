@@ -61,7 +61,7 @@
 <li class="nav-item">
   
   
-<a href="../getting_started/"><span class="nav-title">Getting Started</span></a>
+<a href="../getting_started/"><span class="nav-title">快速上手</span></a>
 
 
   
@@ -83,7 +83,7 @@
 <li class="nav-item">
   
   
-<a href="../packages/"><span class="nav-title">Ranim Packages</span></a>
+<a href="../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
 
 
   
@@ -94,7 +94,7 @@
 <li class="nav-item">
   
   
-<a href="../cli/"><span class="nav-title">命令行入口</span></a>
+<a href="../cli/"><span class="nav-title">命令行与自检工作流</span></a>
 
 
   
@@ -102,46 +102,35 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">理解 Ranim</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../understand/core/"><span class="nav-title">核心概念</span></a>
+<a href="../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 核心概念"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
   
   
-<a href="../understand/core/anim/"><span class="nav-title">动画系统</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../understand/core/extract/"><span class="nav-title">完整求值帧与渲染提取</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../understand/core/transformed/"><span class="nav-title">Transformed&lt;T&gt;</span></a>
+<a href="../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
 
 
   
@@ -156,18 +145,8 @@
 
 <li class="nav-item">
   
-  <div class="nav-label">
-<a href="../understand/rendering/"><span class="nav-title">渲染表示与物件插件</span></a>
-
-</div>
-  <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 渲染表示与物件插件"></summary>
-    <ul class="nav-children">
-
-<li class="nav-item">
   
-  
-<a href="../understand/rendering/vitem/"><span class="nav-title">RenderVItem</span></a>
+<a href="../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
 
 
   
@@ -178,7 +157,61 @@
 <li class="nav-item">
   
   
-<a href="../understand/rendering/mesh_item/"><span class="nav-title">RenderMeshItem</span></a>
+<a href="../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
 
 
   
@@ -191,33 +224,18 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">KDL</span></li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../kdl/"><span class="nav-title">KDL</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-part"><span role="heading" aria-level="2">Items</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../items/"><span class="nav-title">Items</span></a>
+<a href="../items/"><span class="nav-title">内置物件（ranim-items）</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Items"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -234,11 +252,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../items/vitem/"><span class="nav-title">VItem 类</span></a>
+<a href="../items/vitem/"><span class="nav-title">VItem 矢量族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle VItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -255,7 +273,7 @@
 <li class="nav-item">
   
   
-<a href="../items/vitem/geometry/"><span class="nav-title">几何构造器</span></a>
+<a href="../items/vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
 
 
   
@@ -266,7 +284,7 @@
 <li class="nav-item">
   
   
-<a href="../items/vitem/svg/"><span class="nav-title">SvgItem</span></a>
+<a href="../items/vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
 
 
   
@@ -277,7 +295,7 @@
 <li class="nav-item">
   
   
-<a href="../items/vitem/text/"><span class="nav-title">文字物件</span></a>
+<a href="../items/vitem/text/"><span class="nav-title">文字与公式物件</span></a>
 
 
   
@@ -293,11 +311,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../items/mesh/"><span class="nav-title">MeshItem 类</span></a>
+<a href="../items/mesh/"><span class="nav-title">MeshItem 网格族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle MeshItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -314,7 +332,7 @@
 <li class="nav-item">
   
   
-<a href="../items/mesh/surface/"><span class="nav-title">Surface</span></a>
+<a href="../items/mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
 
 
   
@@ -325,7 +343,18 @@
 <li class="nav-item">
   
   
-<a href="../items/mesh/sphere/"><span class="nav-title">Sphere</span></a>
+<a href="../items/mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
 
 
   
@@ -338,6 +367,17 @@
 
 </ul>
   </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
   
 </li>
 
@@ -525,7 +565,7 @@
     app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">add_plugins</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">my_animation<span class="z-punctuation z-accessor z-rust">::</span></span>ScenesPlugin</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
     app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">build</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
-</span></code></pre><p>Plugin 封装的是注册和项目配置，不是新的场景编写格式。它也可以携带配置， 或安装自定义 <code>RenderSetup</code>。启用内置 <code>items</code> 时，普通内置场景使用默认渲染配置即可； 复合输出或自定义类型的装配见<a href="../understand/core/extract/">完整求值帧与渲染提取</a>。</p></section><section id="仓库的-example-仍然是-example"><h2>仓库的 example 仍然是 example</h2><p>仓库的 <code>[[example]]</code> target 把共享代码放在 <code>scenes.rs</code> 模块，而不是 lib：</p><pre><code class="language-text">examples/hello_ranim/
+</span></code></pre><p>Plugin 封装的是注册和项目配置，不是新的场景编写格式。它也可以携带配置， 或安装自定义 <code>RenderSetup</code>。启用内置 <code>items</code> 时，普通内置场景使用默认渲染配置即可； 复合输出或自定义类型的装配见<a href="../understand/render/extract/">EvaluatedFrame 与值级 Extract</a>。</p></section><section id="仓库的-example-仍然是-example"><h2>仓库的 example 仍然是 example</h2><p>仓库的 <code>[[example]]</code> target 把共享代码放在 <code>scenes.rs</code> 模块，而不是 lib：</p><pre><code class="language-text">examples/hello_ranim/
 ├── main.rs     # native main() / WASM 空 main() 和 app() 导出
 └── scenes.rs   # 场景与可选 ScenesPlugin
 </code></pre><p>这是示例的组织选择，不是框架要求。普通项目把同样的场景和 Plugin 放进 lib 后， 入口只需把 <code>scenes::ScenesPlugin</code> 换成库导出的插件，例如 <code>my_animation::ScenesPlugin</code>。 无需复制场景，也无需给 example 添加独立 Cargo 项目。</p></section><section id="热重载不会改变场景库与宿主的边界"><h2>热重载不会改变场景库与宿主的边界</h2><p>可选的 <code>subsecond</code> feature 给场景 constructor 增加热调用边界。native 预览收到 补丁后重新构建当前场景，在原播放位置暂停；它不会重跑整个项目的 Plugin 注册。</p><p><strong>场景能放在 lib 中，与特定版本 dx 能否热补丁这个 lib，是两个问题。</strong> 普通编译、渲染与预览支持上述 lib + bin 布局。修改库中场景能否无需重启生效， 取决于 dx 的 workspace 补丁支持；不能把工具限制写成场景必须在 <code>main.rs</code> 中的 API 约束。 项目注册、配置、依赖和类型布局改变后仍应重新构建并重启。</p><p>本仓库 flake 固定的 dx main 包含 0.7.10 缺少的 workspace 级联筛选修复； 该 main CLI 与当前 0.7 Subsecond runtime 的端到端兼容性尚待验证。</p><section id="启动与工具版本"><h3>启动与工具版本</h3><p>同时启用 <code>cmd-preview</code> 与 <code>subsecond</code>。普通二进制的 dx 0.7.10 工作流：</p><pre><code class="language-sh"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> install dioxus-cli<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>version</span> 0.7.10<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>locked</span></span>

@@ -1,0 +1,524 @@
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Render：求值帧、提取与 Schedule 管线 · Ranim Book</title>
+  <link rel="home" href="../../">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const root = document.documentElement;
+      const theme = localStorage.getItem('notist-theme');
+      root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : 'auto';
+      const home = document.querySelector('link[rel="home"]').href;
+      const width = Number(localStorage.getItem(`notist-book-width:${home}`));
+      if (Number.isFinite(width) && width > 0) root.style.setProperty('--navigation-user-width', `${width}px`);
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../../book.css">
+  <link rel="stylesheet" href="../../status.css">
+  <link rel="stylesheet" href="../../_notist/highlight.css">
+  <script src="../../book.js" defer></script>
+  <link rel="stylesheet" href="../../version-select.css">
+  <script src="../../version-select.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"><span></span></div>
+  <header class="book-header">
+    <div class="header-inner">
+      <a class="book-brand" href="../../">Ranim Book</a>
+      <button id="nav-toggle" class="text-button" type="button" aria-label="Open contents" aria-controls="book-nav" aria-expanded="false">Contents</button>
+      <button id="theme-toggle" class="text-button" type="button" aria-label="Toggle color theme" title="Toggle color theme"><span class="theme-label">Theme</span></button>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop" hidden aria-hidden="true"></div>
+  <div class="book-layout">
+    <nav id="book-nav" class="book-navigation" aria-label="Contents">
+      <div class="rail-heading"><p class="rail-label">Contents</p><button id="nav-close" class="text-button" type="button" aria-label="Close contents">Close</button></div>
+      <ul class="navigation-tree">
+
+
+<li class="nav-item">
+  
+  
+<a href="../.././"><span class="nav-title">首页</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../getting_started/"><span class="nav-title">快速上手</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../project-entry/"><span class="nav-title">项目入口：场景库与跨平台宿主</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="./" aria-current="page"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../items/"><span class="nav-title">内置物件（ranim-items）</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../items/vitem/"><span class="nav-title">VItem 矢量族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../items/vitem/vitem/"><span class="nav-title">VItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/vitem/text/"><span class="nav-title">文字与公式物件</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../items/mesh/"><span class="nav-title">MeshItem 网格族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/mesh_item/"><span class="nav-title">MeshItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-separator" role="presentation"><hr></li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">News</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.1/"><span class="nav-title">v0.1</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.2/"><span class="nav-title">v0.2</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.3/"><span class="nav-title">v0.3</span></a>
+
+
+  
+</li>
+
+</ul>
+    </nav>
+    <script>// Runs directly after the complete navigation, before deferred reader enhancements.
+(() => {
+  const navigation = document.querySelector('#book-nav');
+  if (!navigation) return;
+  const home = document.querySelector('link[rel="home"]')?.href || document.querySelector('.book-brand')?.href;
+  const key = `notist-book-scroll:${home}`;
+  let saved = null;
+  let pending = null;
+  try { saved = JSON.parse(sessionStorage.getItem(key)); } catch (_) {}
+  const visible = () => navigation.getClientRects().length > 0;
+  const offset = link => link.getBoundingClientRect().top - navigation.getBoundingClientRect().top;
+  const save = (link = pending) => {
+    if (!visible()) return;
+    saved = { top: navigation.scrollTop };
+    if (link) saved.anchor = { url: link.href, offset: offset(link) };
+    try { sessionStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+  };
+  const restore = () => {
+    if (!visible()) return;
+    if (Number.isFinite(saved?.top) && saved.top >= 0) navigation.scrollTop = saved.top;
+    const anchor = saved?.anchor;
+    const link = anchor && Number.isFinite(anchor.offset)
+      ? [...navigation.querySelectorAll('a[href]')].find(link => link.href === anchor.url) : null;
+    if (link) navigation.scrollTop += offset(link) - anchor.offset;
+    const current = navigation.querySelector('[aria-current="page"]');
+    if (!current) return;
+    const bounds = current.getBoundingClientRect();
+    const rail = navigation.getBoundingClientRect();
+    const start = rail.top + (navigation.querySelector('.rail-heading')?.getBoundingClientRect().height || 0);
+    if (bounds.bottom > rail.bottom) navigation.scrollTop += bounds.bottom - rail.bottom + 24;
+    else if (bounds.top < start) navigation.scrollTop += bounds.top - start - 24;
+  };
+  navigation.addEventListener('scroll', () => save(), { passive: true });
+  // Capture before the mobile reader closes the drawer. A pending link anchor must
+  // survive pagehide and any scroll event caused by restoring its position.
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !link.hasAttribute('download') && (!link.target || link.target === '_self')) {
+      const target = new URL(link.href);
+      if (target.origin === location.origin && target.pathname !== location.pathname) pending = link;
+    }
+    save(pending);
+  }, true);
+  window.addEventListener('pagehide', () => save(pending));
+  // Hidden mobile drawers restore immediately when made visible, before painting.
+  new MutationObserver(restore).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new ResizeObserver(restore).observe(navigation);
+  restore();
+})();
+</script>
+    <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
+    <main id="page-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Render：求值帧、提取与 Schedule 管线</span></li></ol></nav>
+      
+      <details class="mobile-outline">
+        <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#render-%E6%B1%82%E5%80%BC%E5%B8%A7-%E6%8F%90%E5%8F%96%E4%B8%8E-schedule-%E7%AE%A1%E7%BA%BF">Render：求值帧、提取与 Schedule 管线</a></li><li data-level="2"><a data-outline-link href="#1-%E5%AE%BF%E4%B8%BB%E8%A3%85%E9%85%8D%E4%B8%8E%E4%B8%A4%E7%A7%8D%E9%A9%B1%E5%8A%A8%E6%96%B9%E5%BC%8F">1. 宿主装配与两种驱动方式</a></li><li data-level="3"><a data-outline-link href="#%E6%8C%82%E5%85%A5%E9%A1%B9%E7%9B%AE-app-install_render_app">挂入项目 App：install_render_app</a></li><li data-level="3"><a data-outline-link href="#%E7%8B%AC%E7%AB%8B%E6%89%8B%E5%8A%A8%E9%A9%B1%E5%8A%A8-build_render_app-renderappext">独立手动驱动：build_render_app + RenderAppExt</a></li><li data-level="2"><a data-outline-link href="#2-rendersetup-%E4%B8%8E%E5%86%85%E7%BD%AE%E7%89%A9%E4%BB%B6%E6%8F%92%E4%BB%B6">2. RenderSetup 与内置物件插件</a></li><li data-level="2"><a data-outline-link href="#%E7%AB%A0%E8%8A%82%E5%AF%BC%E8%88%AA">章节导航</a></li></ol>
+      </details>
+      
+      <article class="prose"><section id="render-求值帧-提取与-schedule-管线"><h1>Render：求值帧、提取与 Schedule 管线</h1><p>Ranim 的核心层（<code>ranim-core</code>）完全不依赖 GPU，场景与动画逻辑也不驻留在 ECS World 中。渲染器（<code>ranim-render</code>）则是一个<strong>独立的 Bevy <code>SubApp</code></strong>——它只在帧边界接收类型化的求值结果 <code>EvaluatedFrame</code>，在内部渲染世界中完成实体提取、全局排序、GPU 缓冲准备与多阶段绘制编码。</p><notist-components-pele-diagram notist-content="block" data-props="{&quot;source&quot;:&quot;flowchart LR\n    subgraph Main[\&quot;项目主层（无 GPU 耦合）\&quot;]\n        S[\&quot;SealedRanimScene&lt;br/&gt;SceneEvaluator::sample_at\&quot;] --&gt; EF[\&quot;EvaluatedFrame&lt;br/&gt;按 TypeId 保存完整 Output\&quot;]\n        RS[\&quot;RenderSetup Resource&lt;br/&gt;可重放的渲染插件配置\&quot;]\n    end\n    subgraph Sub[\&quot;独立渲染 SubApp（RanimRenderApp）\&quot;]\n        EX[\&quot;RenderSchedule::Extract&lt;br/&gt;ExtractPlugin&amp;lt;T&amp;gt;\&quot;] --&gt; SO[\&quot;resolve_scene_order&lt;br/&gt;生成连续 SceneOrder\&quot;]\n        SO --&gt; PR[\&quot;RenderSchedule::Prepare&lt;br/&gt;打包上传 GPU Buffer\&quot;]\n        PR --&gt; VW[\&quot;RenderSchedule::View&lt;br/&gt;Clear → Compute → Depth → Color → Resolve\&quot;]\n    end\n    EF &lt;--&gt;|\&quot;swap 零拷贝交换批次\&quot;| EX\n    RS -.-&gt;|\&quot;每次初始化 GPU 时重放安装\&quot;| Sub&quot;}" notist-source="flowchart LR
+    subgraph Main[&quot;项目主层（无 GPU 耦合）&quot;]
+        S[&quot;SealedRanimScene&lt;br/&gt;SceneEvaluator::sample_at&quot;] --&gt; EF[&quot;EvaluatedFrame&lt;br/&gt;按 TypeId 保存完整 Output&quot;]
+        RS[&quot;RenderSetup Resource&lt;br/&gt;可重放的渲染插件配置&quot;]
+    end
+    subgraph Sub[&quot;独立渲染 SubApp（RanimRenderApp）&quot;]
+        EX[&quot;RenderSchedule::Extract&lt;br/&gt;ExtractPlugin&amp;lt;T&amp;gt;&quot;] --&gt; SO[&quot;resolve_scene_order&lt;br/&gt;生成连续 SceneOrder&quot;]
+        SO --&gt; PR[&quot;RenderSchedule::Prepare&lt;br/&gt;打包上传 GPU Buffer&quot;]
+        PR --&gt; VW[&quot;RenderSchedule::View&lt;br/&gt;Clear → Compute → Depth → Color → Resolve&quot;]
+    end
+    EF &lt;--&gt;|&quot;swap 零拷贝交换批次&quot;| EX
+    RS -.-&gt;|&quot;每次初始化 GPU 时重放安装&quot;| Sub"></notist-components-pele-diagram><section id="1-宿主装配与两种驱动方式"><h2>1. 宿主装配与两种驱动方式</h2><p>渲染层没有单体的 <code>Renderer</code> 结构体，而是围绕 <code>bevy_app::SubApp</code> 提供两套入口：</p><section id="挂入项目-app-install_render_app"><h3>挂入项目 App：<code>install_render_app</code></h3><p>交互预览宿主使用 <code>ranim_render::install_render_app</code> 构建渲染 <code>SubApp</code>，应用项目的 <code>RenderSetup</code> 插件配置，并以 <code>RanimRenderApp</code> 标签挂进项目 <code>App</code>：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-path z-rust">ranim_render<span class="z-punctuation z-accessor z-rust">::</span></span>install_render_app<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-keyword z-operator z-bitwise z-rust">&amp;</span><span class="z-storage z-modifier z-rust">mut</span> app<span class="z-punctuation z-separator z-rust">,</span> <span class="z-keyword z-operator z-bitwise z-rust">&amp;</span>ctx<span class="z-punctuation z-separator z-rust">,</span> width<span class="z-punctuation z-separator z-rust">,</span> height<span class="z-punctuation z-separator z-rust">,</span> oit_layers<span class="z-punctuation z-separator z-rust">,</span> setup</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><p>安装时会自动设置 Bevy <code>SubApp</code> 的 extract 钩子：每次主 <code>App::update()</code> 结束后，主世界的 <code>EvaluatedFrame</code> 与渲染世界的 <code>EvaluatedFrame</code> 直接通过 <code>std::mem::swap</code> 交换——零克隆传输数据，且两边各自复用已分配的批次内存。</p></section><section id="独立手动驱动-build_render_app-renderappext"><h3>独立手动驱动：<code>build_render_app</code> + <code>RenderAppExt</code></h3><p>离线视频导出（<code>RenderWorker</code>）与浏览器 WASM 预览不需要完整的主世界更新循环，因此直接构建独立的 <code>SubApp</code> 并使用扩展 Trait <code>RenderAppExt</code> 逐帧驱动：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim_render<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>RenderAppExt<span class="z-punctuation z-separator z-rust">,</span> build_render_app</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> render_app <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-support z-function z-rust">build_render_app</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-keyword z-operator z-bitwise z-rust">&amp;</span>ctx<span class="z-punctuation z-separator z-rust">,</span> width<span class="z-punctuation z-separator z-rust">,</span> height<span class="z-punctuation z-separator z-rust">,</span> oit_layers</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+render_app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">add_plugins</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>setup</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+render_app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">finish</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+render_app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">cleanup</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 临时将 frame 交换进渲染世界执行一次完整渲染调度，完成后归还 frame 及其批次容量：
+</span>render_app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">render_frame</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-keyword z-operator z-bitwise z-rust">&amp;</span><span class="z-storage z-modifier z-rust">mut</span> render_textures<span class="z-punctuation z-separator z-rust">,</span> clear_color<span class="z-punctuation z-separator z-rust">,</span> <span class="z-keyword z-operator z-bitwise z-rust">&amp;</span><span class="z-storage z-modifier z-rust">mut</span> frame</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre></section></section><section id="2-rendersetup-与内置物件插件"><h2>2. <code>RenderSetup</code> 与内置物件插件</h2><p><code>ranim_render::RenderSetup</code> 同时实现了 Bevy <code>Resource</code> 与 <code>Plugin</code>（<code>is_unique = false</code>）。它只保存一个 <code>|render_app: &amp;mut App| { ... }</code> 装配闭包，<strong>注册进主 <code>App</code> 时不创建任何 GPU 对象</strong>——纯 CPU 的 <code>inspect</code> 命令完全不会触发它；而在预览切换分辨率或开启多个后台导出线程时，每个 GPU 实例都会重放同一份 <code>RenderSetup</code>。</p><p>内置物件的渲染实现全部位于 <code>ranim-items</code>（需开启 <code>render</code> feature），由三个互不耦合的插件组成，并由 <strong><code>RanimItemsPlugin</code></strong> 捆绑为一：</p><table><thead><tr><th>插件</th><th>注册的默认帧输入类型</th><th>安装的 GPU 管线与系统</th></tr></thead><tbody><tr><td><code>CameraFramePlugin</code></td><td><code>CameraFrame</code></td><td><code>Prepare</code> 阶段计算视图/投影矩阵与深度偏置步长，更新 <code>ViewportGpuPacket</code></td></tr><tr><td><code>VItemPlugin</code></td><td><code>VItem</code>、<code>Vec&lt;VItem&gt;</code>、全部 <code>geometry</code> 原语、<code>SvgItem</code>，以及 <code>typst</code> 下的 <code>TextItem</code> / <code>TypstText</code></td><td><code>VItemsBuffer</code>；<code>Prepare</code> 合并上传；<code>ViewPhase::{Compute, Depth, Color}</code> SDF 矢量管线</td></tr><tr><td><code>MeshItemPlugin</code></td><td><code>MeshItem</code>、<code>Surface</code>、<code>Sphere</code></td><td><code>MeshItemsBuffer</code>；<code>Prepare</code> 合并上传；<code>ViewPhase::{Depth, Color}</code> 3D 网格管线</td></tr></tbody></table><blockquote><p>[!WARNING] <code>RanimItemsPlugin</code> 与上述三个单件插件在同一个渲染 <code>SubApp</code> 中互斥（Bevy 默认要求同一 Plugin 类型唯一，重复添加会 panic）。自定义 <code>RenderSetup</code> 时，要么直接添加 <code>RanimItemsPlugin</code> 再追加额外的 <code>ExtractPlugin&lt;T&gt;</code>，要么只按需挑选单件插件。</p></blockquote><p>启用顶层 <code>ranim</code> 的 <code>items</code> feature 且未显式插入 <code>RenderSetup</code> 时，预览与导出默认回退到仅含 <code>RanimItemsPlugin</code> 的配置；关闭 <code>items</code> 时默认配置为空，渲染宿主本身不硬编码任何具体图元。</p></section><section id="章节导航"><h2>章节导航</h2><ul><li><strong><a href="extract/">EvaluatedFrame 与值级 Extract</a></strong>：帧批次存储、递归值级提取、<code>ExtractContext</code> 实体持久化与 <code>ExtractPlugin&lt;T&gt;</code> 的精确类型注册规则。</li><li><strong><a href="schedule/">Schedule 渲染管线与自定义扩展</a></strong>：<code>RenderSchedule</code> 与 <code>ViewPhase</code> 的完整生命周期、渲染世界内置资源表，以及从“组合图元”到“自定义 WGSL Pass”的三层扩展指南。</li><li><strong><a href="vitem/">内置管线剖析：RenderVItem</a></strong> 与 <strong><a href="mesh_item/">RenderMeshItem</a></strong>：剖析内置矢量与三维网格插件是如何构建在这套 Schedule 之上的。</li></ul></section></section></article>
+      
+      <nav class="adjacent" aria-label="Page navigation">
+        <a rel="prev" href="../anim/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Anim：保留式定义、绑定与编排</span></a>
+        <a rel="next" href="extract/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">EvaluatedFrame 与值级 Extract</span></a>
+      </nav>
+      
+    </main>
+    
+    <aside class="page-outline" aria-label="On this page">
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#render-%E6%B1%82%E5%80%BC%E5%B8%A7-%E6%8F%90%E5%8F%96%E4%B8%8E-schedule-%E7%AE%A1%E7%BA%BF">Render：求值帧、提取与 Schedule 管线</a></li><li data-level="2"><a data-outline-link href="#1-%E5%AE%BF%E4%B8%BB%E8%A3%85%E9%85%8D%E4%B8%8E%E4%B8%A4%E7%A7%8D%E9%A9%B1%E5%8A%A8%E6%96%B9%E5%BC%8F">1. 宿主装配与两种驱动方式</a></li><li data-level="3"><a data-outline-link href="#%E6%8C%82%E5%85%A5%E9%A1%B9%E7%9B%AE-app-install_render_app">挂入项目 App：install_render_app</a></li><li data-level="3"><a data-outline-link href="#%E7%8B%AC%E7%AB%8B%E6%89%8B%E5%8A%A8%E9%A9%B1%E5%8A%A8-build_render_app-renderappext">独立手动驱动：build_render_app + RenderAppExt</a></li><li data-level="2"><a data-outline-link href="#2-rendersetup-%E4%B8%8E%E5%86%85%E7%BD%AE%E7%89%A9%E4%BB%B6%E6%8F%92%E4%BB%B6">2. RenderSetup 与内置物件插件</a></li><li data-level="2"><a data-outline-link href="#%E7%AB%A0%E8%8A%82%E5%AF%BC%E8%88%AA">章节导航</a></li></ol></nav>
+    </aside>
+    
+    <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
+  </div>
+  <script type="module" src="../../_notist/components.js"></script>
+</body>
+</html>

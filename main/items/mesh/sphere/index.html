@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Sphere · Ranim Book</title>
+  <title>Sphere 球体 · Ranim Book</title>
   <link rel="home" href="../../../">
   <script>
     document.documentElement.classList.add('js');
@@ -61,7 +61,7 @@
 <li class="nav-item">
   
   
-<a href="../../../getting_started/"><span class="nav-title">Getting Started</span></a>
+<a href="../../../getting_started/"><span class="nav-title">快速上手</span></a>
 
 
   
@@ -83,7 +83,7 @@
 <li class="nav-item">
   
   
-<a href="../../../packages/"><span class="nav-title">Ranim Packages</span></a>
+<a href="../../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
 
 
   
@@ -94,7 +94,7 @@
 <li class="nav-item">
   
   
-<a href="../../../cli/"><span class="nav-title">命令行入口</span></a>
+<a href="../../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
 
 
   
@@ -102,46 +102,35 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">理解 Ranim</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/core/"><span class="nav-title">核心概念</span></a>
+<a href="../../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 核心概念"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
   
   
-<a href="../../../understand/core/anim/"><span class="nav-title">动画系统</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/core/extract/"><span class="nav-title">完整求值帧与渲染提取</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/core/transformed/"><span class="nav-title">Transformed&lt;T&gt;</span></a>
+<a href="../../../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
 
 
   
@@ -156,18 +145,8 @@
 
 <li class="nav-item">
   
-  <div class="nav-label">
-<a href="../../../understand/rendering/"><span class="nav-title">渲染表示与物件插件</span></a>
-
-</div>
-  <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 渲染表示与物件插件"></summary>
-    <ul class="nav-children">
-
-<li class="nav-item">
   
-  
-<a href="../../../understand/rendering/vitem/"><span class="nav-title">RenderVItem</span></a>
+<a href="../../../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
 
 
   
@@ -178,7 +157,61 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/rendering/mesh_item/"><span class="nav-title">RenderMeshItem</span></a>
+<a href="../../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
 
 
   
@@ -191,33 +224,18 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">KDL</span></li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../../kdl/"><span class="nav-title">KDL</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-part"><span role="heading" aria-level="2">Items</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../"><span class="nav-title">Items</span></a>
+<a href="../../"><span class="nav-title">内置物件（ranim-items）</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Items"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -234,11 +252,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../vitem/"><span class="nav-title">VItem 类</span></a>
+<a href="../../vitem/"><span class="nav-title">VItem 矢量族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle VItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -255,7 +273,7 @@
 <li class="nav-item">
   
   
-<a href="../../vitem/geometry/"><span class="nav-title">几何构造器</span></a>
+<a href="../../vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
 
 
   
@@ -266,7 +284,7 @@
 <li class="nav-item">
   
   
-<a href="../../vitem/svg/"><span class="nav-title">SvgItem</span></a>
+<a href="../../vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
 
 
   
@@ -277,7 +295,7 @@
 <li class="nav-item">
   
   
-<a href="../../vitem/text/"><span class="nav-title">文字物件</span></a>
+<a href="../../vitem/text/"><span class="nav-title">文字与公式物件</span></a>
 
 
   
@@ -293,11 +311,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../"><span class="nav-title">MeshItem 类</span></a>
+<a href="../"><span class="nav-title">MeshItem 网格族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle MeshItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -314,7 +332,7 @@
 <li class="nav-item">
   
   
-<a href="../surface/"><span class="nav-title">Surface</span></a>
+<a href="../surface/"><span class="nav-title">Surface 参数曲面</span></a>
 
 
   
@@ -325,7 +343,18 @@
 <li class="nav-item">
   
   
-<a href="./" aria-current="page"><span class="nav-title">Sphere</span></a>
+<a href="./" aria-current="page"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../gltf/"><span class="nav-title">glTF 场景导入</span></a>
 
 
   
@@ -338,6 +367,17 @@
 
 </ul>
   </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
   
 </li>
 
@@ -436,30 +476,40 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Items</a></li><li><a href="../">MeshItem 类</a></li><li><span aria-current="page">Sphere</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">内置物件（ranim-items）</a></li><li><a href="../">MeshItem 网格族</a></li><li><span aria-current="page">Sphere 球体</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#sphere">Sphere</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#sphere-%E7%90%83%E4%BD%93">Sphere 球体</a></li><li data-level="2"><a data-outline-link href="#%E6%9E%84%E9%80%A0-%E5%B9%B3%E6%BB%91%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%BD%AC%E6%8D%A2">构造、平滑法线与转换</a></li></ol>
       </details>
       
-      <article class="prose"><section id="sphere"><h1><code>Sphere</code></h1><blockquote><p>[!caution] ai 生成，可能叙事逻辑和表述并不是很好，仅供参考。</p></blockquote><p>球体便捷构造，定义于 <code>ranim_items::mesh</code>。</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> sphere <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">Sphere<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">6</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>                    <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 半径，默认分辨率 (101, 51)
-</span>    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_resolution</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-integer z-decimal z-rust">31</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">16</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
-    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_fill_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">YELLOW_C</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-<span class="z-storage z-type z-rust">let</span> mesh <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">MeshItem<span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>sphere</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>               <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> Sphere → Surface → MeshItem
-</span><span class="z-storage z-type z-rust">let</span> placed <span class="z-keyword z-operator z-assignment z-rust">=</span> mesh<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">transformed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">DAffine3<span class="z-punctuation z-accessor z-rust">::</span></span>from_translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><p><code>Sphere</code> 是 canonical local primitive：球心固定在 local 原点，半径定义 其 local 尺寸。需要场景 placement 时，应像上面的示例一样使用外层 <code>Transformed</code>，而不是给 <code>Sphere</code> 增加中心字段。球面按 <code>u ∈ [0, 2π]</code>、 <code>v ∈ [0, π]</code> 参数化。 <code>From&lt;Sphere&gt; for Surface</code> 默认 flat shading；需要平滑效果时先转 <code>Surface</code> 再 <code>with_smooth_normals()</code>：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> mesh <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">MeshItem<span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Surface<span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>sphere</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_smooth_normals</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre></section></article>
+      <article class="prose"><section id="sphere-球体"><h1><code>Sphere</code> 球体</h1><p><code>ranim_items::mesh::Sphere</code> 是球心固定在局部原点 <code>(0, 0, 0)</code> 的规范局部球体原语：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-meta z-path z-rust">color<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">palettes<span class="z-punctuation z-accessor z-rust">::</span></span>manim<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span>dvec3<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">mesh<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>MeshItem<span class="z-punctuation z-separator z-rust">,</span> Sphere<span class="z-punctuation z-separator z-rust">,</span> Surface</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 默认分辨率 (101, 51)，通过外层 Transformed 放置球心位置：
+</span><span class="z-storage z-type z-rust">let</span> ball <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">Sphere<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">8</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_resolution</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-integer z-decimal z-rust">48</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">24</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_fill_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">RED_C</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">transformed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><section id="构造-平滑法线与转换"><h2>构造、平滑法线与转换</h2><ul><li><strong>构造器</strong>：<code>Sphere::new(radius)</code> 或单位球 <code>Sphere::unit()</code>（等价于 <code>Sphere::new(1.0)</code>）。球面按经度 <code>u ∈ [0, 2π]</code>、极角 <code>v ∈ [0, π]</code> 参数化（公开了 <code>Sphere::points_uv_func(u, v, r)</code> 与 <code>normals_uv_func(u, v)</code>）。</li><li><p><strong>开启光滑着色</strong>：<code>From&lt;Sphere&gt; for Surface</code> 默认生成零法线（多面体经纬格外观）；若需要光滑球面高光，先转为 <code>Surface</code> 调用 <code>.with_smooth_normals()</code>：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> smooth_ball <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">Surface<span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>
+    <span class="z-meta z-path z-rust">Sphere<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_fill_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">BLUE_C</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_smooth_normals</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre></li><li><strong>渲染配置</strong>：裸 <code>Sphere</code> 与 <code>Surface</code> 均已包含在默认的 <code>MeshItemPlugin</code> 中；若像上例那样直接将 <code>Transformed&lt;Sphere, Translation&gt;</code> 作为帧输出，需在 <code>RenderSetup</code> 中注册 <code>ExtractPlugin::&lt;Transformed&lt;Sphere, Translation&gt;&gt;::default()</code>（或先转为 <code>MeshItem</code> 烘入位移）。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
-        <a rel="prev" href="../surface/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Surface</span></a>
-        <a rel="next" href="../../../news/v0.1/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">v0.1</span></a>
+        <a rel="prev" href="../surface/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Surface 参数曲面</span></a>
+        <a rel="next" href="../gltf/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">glTF 场景导入</span></a>
       </nav>
       
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#sphere">Sphere</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#sphere-%E7%90%83%E4%BD%93">Sphere 球体</a></li><li data-level="2"><a data-outline-link href="#%E6%9E%84%E9%80%A0-%E5%B9%B3%E6%BB%91%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%BD%AC%E6%8D%A2">构造、平滑法线与转换</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

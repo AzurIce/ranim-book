@@ -61,7 +61,7 @@
 <li class="nav-item">
   
   
-<a href="../getting_started/"><span class="nav-title">Getting Started</span></a>
+<a href="../getting_started/"><span class="nav-title">快速上手</span></a>
 
 
   
@@ -83,7 +83,7 @@
 <li class="nav-item">
   
   
-<a href="../packages/"><span class="nav-title">Ranim Packages</span></a>
+<a href="../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
 
 
   
@@ -94,7 +94,7 @@
 <li class="nav-item">
   
   
-<a href="./" aria-current="page"><span class="nav-title">命令行入口</span></a>
+<a href="./" aria-current="page"><span class="nav-title">命令行与自检工作流</span></a>
 
 
   
@@ -102,46 +102,35 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">理解 Ranim</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../understand/core/"><span class="nav-title">核心概念</span></a>
+<a href="../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 核心概念"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
   
   
-<a href="../understand/core/anim/"><span class="nav-title">动画系统</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../understand/core/extract/"><span class="nav-title">完整求值帧与渲染提取</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../understand/core/transformed/"><span class="nav-title">Transformed&lt;T&gt;</span></a>
+<a href="../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
 
 
   
@@ -156,18 +145,8 @@
 
 <li class="nav-item">
   
-  <div class="nav-label">
-<a href="../understand/rendering/"><span class="nav-title">渲染表示与物件插件</span></a>
-
-</div>
-  <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 渲染表示与物件插件"></summary>
-    <ul class="nav-children">
-
-<li class="nav-item">
   
-  
-<a href="../understand/rendering/vitem/"><span class="nav-title">RenderVItem</span></a>
+<a href="../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
 
 
   
@@ -178,7 +157,61 @@
 <li class="nav-item">
   
   
-<a href="../understand/rendering/mesh_item/"><span class="nav-title">RenderMeshItem</span></a>
+<a href="../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
 
 
   
@@ -191,33 +224,18 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">KDL</span></li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../kdl/"><span class="nav-title">KDL</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-part"><span role="heading" aria-level="2">Items</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../items/"><span class="nav-title">Items</span></a>
+<a href="../items/"><span class="nav-title">内置物件（ranim-items）</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Items"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -234,11 +252,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../items/vitem/"><span class="nav-title">VItem 类</span></a>
+<a href="../items/vitem/"><span class="nav-title">VItem 矢量族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle VItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -255,7 +273,7 @@
 <li class="nav-item">
   
   
-<a href="../items/vitem/geometry/"><span class="nav-title">几何构造器</span></a>
+<a href="../items/vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
 
 
   
@@ -266,7 +284,7 @@
 <li class="nav-item">
   
   
-<a href="../items/vitem/svg/"><span class="nav-title">SvgItem</span></a>
+<a href="../items/vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
 
 
   
@@ -277,7 +295,7 @@
 <li class="nav-item">
   
   
-<a href="../items/vitem/text/"><span class="nav-title">文字物件</span></a>
+<a href="../items/vitem/text/"><span class="nav-title">文字与公式物件</span></a>
 
 
   
@@ -293,11 +311,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../items/mesh/"><span class="nav-title">MeshItem 类</span></a>
+<a href="../items/mesh/"><span class="nav-title">MeshItem 网格族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle MeshItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -314,7 +332,7 @@
 <li class="nav-item">
   
   
-<a href="../items/mesh/surface/"><span class="nav-title">Surface</span></a>
+<a href="../items/mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
 
 
   
@@ -325,7 +343,18 @@
 <li class="nav-item">
   
   
-<a href="../items/mesh/sphere/"><span class="nav-title">Sphere</span></a>
+<a href="../items/mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
 
 
   
@@ -338,6 +367,17 @@
 
 </ul>
   </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
   
 </li>
 
@@ -436,11 +476,11 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">命令行入口</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">命令行与自检工作流</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%85%A5%E5%8F%A3">命令行入口</a></li><li data-level="2"><a data-outline-link href="#%E9%A1%B9%E7%9B%AE%E8%A3%85%E9%85%8D">项目装配</a></li><li data-level="2"><a data-outline-link href="#preview-scene">preview [SCENE]</a></li><li data-level="2"><a data-outline-link href="#output-scenes">output [SCENES...]</a></li><li data-level="2"><a data-outline-link href="#render-scene">render &lt;SCENE&gt;</a></li><li data-level="2"><a data-outline-link href="#inspect">inspect</a></li><li data-level="3"><a data-outline-link href="#inspect-scenes">inspect scenes</a></li><li data-level="3"><a data-outline-link href="#inspect-tree-scene">inspect tree [SCENE]</a></li><li data-level="3"><a data-outline-link href="#inspect-frame-scene-at-sec">inspect frame &lt;SCENE&gt; --at &lt;sec&gt;</a></li><li data-level="2"><a data-outline-link href="#%E6%8E%A8%E8%8D%90%E5%B7%A5%E4%BD%9C%E6%B5%81">推荐工作流</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%85%A5%E5%8F%A3">命令行入口</a></li><li data-level="2"><a data-outline-link href="#%E9%A1%B9%E7%9B%AE%E8%A3%85%E9%85%8D">项目装配</a></li><li data-level="2"><a data-outline-link href="#preview-scene">preview [SCENE]</a></li><li data-level="2"><a data-outline-link href="#output-scenes">output [SCENES...]</a></li><li data-level="2"><a data-outline-link href="#render-scene">render &lt;SCENE&gt;</a></li><li data-level="3"><a data-outline-link href="#%E6%8C%89%E6%97%B6%E9%97%B4%E6%88%96%E5%B8%A7%E5%8F%B7%E5%AF%BC%E5%87%BA-png">按时间或帧号导出 PNG</a></li><li data-level="2"><a data-outline-link href="#inspect">inspect</a></li><li data-level="3"><a data-outline-link href="#inspect-scenes">inspect scenes</a></li><li data-level="3"><a data-outline-link href="#inspect-tree-scene">inspect tree [SCENE]</a></li><li data-level="3"><a data-outline-link href="#inspect-frame-scene-at-sec">inspect frame &lt;SCENE&gt; --at &lt;sec&gt;</a></li><li data-level="2"><a data-outline-link href="#%E6%8E%A8%E8%8D%90%E5%B7%A5%E4%BD%9C%E6%B5%81">推荐工作流</a></li></ol>
       </details>
       
       <article class="prose"><section id="命令行入口"><h1>命令行入口</h1><p>CLI 是 Ranim 项目的 <strong>native 二进制入口</strong>，不是场景定义本身。 场景仍可定义在 <code>src/lib.rs</code> 或独立的库 crate 中；二进制选择要暴露的场景， 组装成一个 bevy App（<code>ranim::App</code> 就是 <code>bevy_app::App</code> 的再导出）。 WASM 不运行这套 CLI，而由宿主导出 <code>app() -&gt; WasmApp</code>，供 JavaScript 显式创建预览。 两种入口与场景库的完整关系见<a href="../project-entry/">项目入口</a>。</p><p>native 的 <code>main</code> 装配 <code>App</code> 后用 <code>app.build()</code> （<code>AppExt</code>，prelude 导出）定稿插件构建——断言插件就绪、执行一次 bevy 的 <code>finish()</code> / <code>cleanup()</code>——得到 <code>ranim::RanimApp</code>，把它交给自由 函数 <code>ranim::cmd::run_cli</code>（native + <code>cmd-render</code> feature 门控；命名刻意避开 bevy App 自带的 <code>run()</code> runner 入口）：它安装 tracing、解析进程参数， 随即分发子命令，并将命令执行错误通过 <code>Result&lt;()&gt;</code> 返回给调用者处理：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-terminator z-rust">;</span>
@@ -454,7 +494,7 @@
 </span></code></pre><pre><code class="language-text">&lt;project&gt; &lt;command&gt;
 ├── preview   启动交互预览 app（需要 cmd-preview feature）
 ├── output    渲染场景声明的所有 #[output(...)]（成片输出）
-├── render    用默认输出设置快速渲染一个场景一次（冒烟）
+├── render    按默认设置渲染一个场景的视频，或导出指定帧的 PNG
 ├── app       浏览和检查已注册场景（需要 cmd-app feature）
 └── inspect   不渲染，纯 CPU 检查场景 / 动画树 / 单帧物件
 </code></pre><p>在自己的项目中以 <code>cargo run -- &lt;command&gt;</code> 调用；在本仓库中运行示例：</p><pre><code class="language-bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> run<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>example</span> <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>example<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-punctuation z-terminator z-file-descriptor z-shell">-</span>- <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>command<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> ...</span>
@@ -489,7 +529,9 @@
 </span></code></pre><p>一个场景可以声明多个 <code>#[output(...)]</code>（例如同时输出 mp4 和 gif）。</p><p>产物位置（以 <code>dir = "./output"</code>、场景名 <code>hello</code> 为例）：</p><pre><code class="language-text">output/hello_1920x1080_60.mp4            视频：&lt;dir&gt;/&lt;模板展开的主名&gt;.&lt;ext&gt;
 output/hello_1920x1080_60-frames/NNNN.png 帧序列（save_frames = true 时）
 output/hello_1920x1080_60/&lt;filename&gt;     TimeMark::Capture 截图
-</code></pre><p>场景中通过 <code>r.insert_time_mark(sec, TimeMark::Capture("x.png".to_string()))</code> 声明的截图，在主视频渲染完成后统一处理。</p><p><code>--buffer-count &lt;N&gt;</code>（默认 2）控制 GPU readback 缓冲数量：越大并行度越高，但占用 更多显存。</p><p>需要 GPU 与 ffmpeg；PATH 中找不到 ffmpeg 时会尝试在当前目录查找或下载。</p></section><section id="render-scene"><h2><code>render &lt;SCENE&gt;</code></h2><p>用固定默认设置（<code>1920x1080</code>、60 fps、mp4）把单个场景快速渲染一次，输出到 <code>./output/&lt;scene&gt;_1920x1080_60.mp4</code>。</p><p>它<strong>不读取</strong>任何 <code>#[output(...)]</code> 声明，也<strong>不处理</strong> <code>TimeMark::Capture</code>。适合 迭代中只想快速看整体效果的情况；正式验收仍应使用 <code>output</code>。</p></section><section id="inspect"><h2><code>inspect</code></h2><p>纯 CPU 检查，不创建 GPU context，可以在无 GPU 的环境运行。所有子命令支持 <code>--format text|json</code>（默认 <code>text</code>；JSON 输出顶层含 <code>schema_version</code>，适合脚本化）。</p><section id="inspect-scenes"><h3><code>inspect scenes</code></h3><pre><code class="language-bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> run<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>example</span> hello_ranim<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>no-default-features</span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>features</span> anims,cmd-render<span class="z-keyword z-operator z-end-of-options z-shell"> --</span></span><span class="z-meta z-function-call z-arguments z-shell"> inspect scenes</span>
+</code></pre><p>场景中通过 <code>r.insert_time_mark(sec, TimeMark::Capture("x.png".to_string()))</code> 声明的截图，在主视频渲染完成后统一处理。</p><p><code>--buffer-count &lt;N&gt;</code>（默认 2）控制 GPU readback 缓冲数量：越大并行度越高，但占用 更多显存。</p><p>需要 GPU 与 ffmpeg；PATH 中找不到 ffmpeg 时会尝试在当前目录查找或下载。</p></section><section id="render-scene"><h2><code>render &lt;SCENE&gt;</code></h2><p>用固定默认设置（<code>1920x1080</code>、60 fps、mp4）把单个场景快速渲染一次，输出到 <code>./output/&lt;scene&gt;_1920x1080_60.mp4</code>。</p><p>它<strong>不读取</strong>任何 <code>#[output(...)]</code> 声明，也<strong>不处理</strong> <code>TimeMark::Capture</code>。适合 迭代中只想快速看整体效果的情况；正式验收仍应使用 <code>output</code>。</p><section id="按时间或帧号导出-png"><h3>按时间或帧号导出 PNG</h3><pre><code class="language-bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> run<span class="z-keyword z-operator z-end-of-options z-shell"> --</span></span><span class="z-meta z-function-call z-arguments z-shell"> render hello --at 1.5 -o check.png</span>
+<span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> run<span class="z-keyword z-operator z-end-of-options z-shell"> --</span></span><span class="z-meta z-function-call z-arguments z-shell"> render hello --frame 90</span>
+</span></code></pre><p><code>--at</code> 直接采样指定秒数，接受从 0 到场景结束时刻（含）的有限值。 <code>--frame</code> 对应默认 60 fps 视频中从 0 开始的帧号，例如第 90 号帧对应 1.5 秒。 两者择一。帧号越界会报错；要查看时间线的精确结束状态可用 <code>--at</code>。</p><p>单帧模式使用项目的渲染插件和一个 GPU 回读缓冲，只渲染一张 1920×1080 PNG，无需 ffmpeg。 成功后标准输出给出图片路径，可直接交给图片查看工具。 <code>-o</code> / <code>--output</code> 接受相对当前工作目录或绝对的 <code>.png</code> 路径，自动创建父目录。 上例分别写入 <code>check.png</code> 和 <code>./output/hello_frame_0090.png</code>。 按时间导出的默认路径为 <code>./output/hello_at_1.5s.png</code>。</p></section></section><section id="inspect"><h2><code>inspect</code></h2><p>纯 CPU 检查，不创建 GPU context，可以在无 GPU 的环境运行。所有子命令支持 <code>--format text|json</code>（默认 <code>text</code>；JSON 输出顶层含 <code>schema_version</code>，适合脚本化）。</p><section id="inspect-scenes"><h3><code>inspect scenes</code></h3><pre><code class="language-bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> run<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>example</span> hello_ranim<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>no-default-features</span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>features</span> anims,cmd-render<span class="z-keyword z-operator z-end-of-options z-shell"> --</span></span><span class="z-meta z-function-call z-arguments z-shell"> inspect scenes</span>
 </span></code></pre><p>列出 App 中注册的场景及其 <code>#[output(...)]</code> 摘要（尺寸、fps、格式、输出目录、 <code>name_template</code>、<code>save_frames</code>），不调用场景构造函数。 适合开工第一步：确认场景名拼写、场景是否注册成功、输出配置是否符合预期。</p></section><section id="inspect-tree-scene"><h3><code>inspect tree [SCENE]</code></h3><pre><code class="language-bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> run<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>example</span> hello_ranim<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>no-default-features</span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>features</span> anims,cmd-render<span class="z-keyword z-operator z-end-of-options z-shell"> --</span></span><span class="z-meta z-function-call z-arguments z-shell"> inspect tree hello_ranim</span>
 </span></code></pre><p>构建场景定义并输出层级 Def 树，不展开配方 build 出的运行子树，也不烘焙音频。 JSON 转换仅发生在输出边界。每个节点包含：DFS <code>path</code>、<code>kind</code> （anim/children/audio）、<code>anim_name</code>、父局部坐标下的 <code>range</code>、 <code>content_duration_secs</code>、<code>rate_func</code>、<code>enabled</code> 与 <code>children</code>；iterative 节点 额外包含 <code>sim_step</code>（<code>with_steps(N)</code> 声明的进度步长 <code>1/N</code>，未声明时为默认值）。 当项目里只有一个场景时 <code>[SCENE]</code> 可省略。</p><p>注意 <code>range</code> 是<strong>父局部坐标</strong>，不要直接当成全局时间。未显式覆盖的播放默认值 可以通过临时 build 查询；这不会消费定义或把运行时子节点加入定义树。</p></section><section id="inspect-frame-scene-at-sec"><h3><code>inspect frame &lt;SCENE&gt; --at &lt;sec&gt;</code></h3><pre><code class="language-bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> run<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>example</span> hello_ranim<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>no-default-features</span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>features</span> anims,cmd-render<span class="z-keyword z-operator z-end-of-options z-shell"> --</span></span><span class="z-meta z-function-call z-arguments z-shell"> inspect frame hello_ranim --at 1.5 --verbose</span>
 </span></code></pre><p>在 <code>&lt;sec&gt;</code> 直接采样类型化帧；迭代动画使用各自声明的内容步长。JSON frame 输出的 <code>schema_version</code> 为 <code>2</code>。每个输入包含 <code>order</code>（完整输出的全局插入 顺序）、<code>id</code> / <code>animation_id</code> / <code>part</code>、<code>input_type</code> 与来源根动画 <code>source</code>。 已支持的裸内置类型还提供 CPU 投影数据：矢量、网格、相机，或 SVG / 文字的 图元分组；<code>--verbose</code> 追加完整几何数据。未提供检查适配的复合或自定义类型 保留为 opaque 输入元数据，不需要 GPU 或该类型的渲染插件。</p><p>用于渲染前定位「某时刻物件不对 / 位置不对 / z-order 不对 / 颜色不对」等问题， 避免直接上 GPU 盲调。已知局限（如实输出，不要误读）：</p><ul><li><code>source</code> 只能回溯到根动画的 <code>animation_id</code>，不能定位树内叶子节点；</li><li><code>part</code> 是根动画中完整求值输出的序号，跨活跃叶子与类型连续递增；容器成员 不单独占用输入序号。一个 <code>SvgItem</code> 或 <code>TypstText</code> 是一条输入，其 CPU 投影 数据可以包含多个图元；</li><li><code>order</code> 是输入顺序。渲染器在提取后还会按 <code>SourceOrder { order, part }</code> 排序 生成最终 <code>SceneOrder</code>，不能把输入序号直接当作 render entity 数量或最终 rank。</li></ul></section></section><section id="推荐工作流"><h2>推荐工作流</h2><pre><code class="language-text">inspect scenes   确认场景与输出配置
@@ -498,6 +540,8 @@ inspect tree     确认动画组织、时间范围、rate_func / enabled
       │
 inspect frame    在关键时刻确认物件、几何、z-order 与颜色（不上 GPU）
       │
+render --at      对照同一时刻的 PNG，确认实际画面
+      │
 render           快速冒烟，看整体效果
       │
 output           最终验证：成片、帧序列与 Capture 截图
@@ -505,13 +549,13 @@ output           最终验证：成片、帧序列与 Capture 截图
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../packages/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Packages</span></a>
-        <a rel="next" href="../understand/core/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">核心概念</span></a>
+        <a rel="next" href="../understand/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">架构总览：从数据到画面</span></a>
       </nav>
       
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%85%A5%E5%8F%A3">命令行入口</a></li><li data-level="2"><a data-outline-link href="#%E9%A1%B9%E7%9B%AE%E8%A3%85%E9%85%8D">项目装配</a></li><li data-level="2"><a data-outline-link href="#preview-scene">preview [SCENE]</a></li><li data-level="2"><a data-outline-link href="#output-scenes">output [SCENES...]</a></li><li data-level="2"><a data-outline-link href="#render-scene">render &lt;SCENE&gt;</a></li><li data-level="2"><a data-outline-link href="#inspect">inspect</a></li><li data-level="3"><a data-outline-link href="#inspect-scenes">inspect scenes</a></li><li data-level="3"><a data-outline-link href="#inspect-tree-scene">inspect tree [SCENE]</a></li><li data-level="3"><a data-outline-link href="#inspect-frame-scene-at-sec">inspect frame &lt;SCENE&gt; --at &lt;sec&gt;</a></li><li data-level="2"><a data-outline-link href="#%E6%8E%A8%E8%8D%90%E5%B7%A5%E4%BD%9C%E6%B5%81">推荐工作流</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%85%A5%E5%8F%A3">命令行入口</a></li><li data-level="2"><a data-outline-link href="#%E9%A1%B9%E7%9B%AE%E8%A3%85%E9%85%8D">项目装配</a></li><li data-level="2"><a data-outline-link href="#preview-scene">preview [SCENE]</a></li><li data-level="2"><a data-outline-link href="#output-scenes">output [SCENES...]</a></li><li data-level="2"><a data-outline-link href="#render-scene">render &lt;SCENE&gt;</a></li><li data-level="3"><a data-outline-link href="#%E6%8C%89%E6%97%B6%E9%97%B4%E6%88%96%E5%B8%A7%E5%8F%B7%E5%AF%BC%E5%87%BA-png">按时间或帧号导出 PNG</a></li><li data-level="2"><a data-outline-link href="#inspect">inspect</a></li><li data-level="3"><a data-outline-link href="#inspect-scenes">inspect scenes</a></li><li data-level="3"><a data-outline-link href="#inspect-tree-scene">inspect tree [SCENE]</a></li><li data-level="3"><a data-outline-link href="#inspect-frame-scene-at-sec">inspect frame &lt;SCENE&gt; --at &lt;sec&gt;</a></li><li data-level="2"><a data-outline-link href="#%E6%8E%A8%E8%8D%90%E5%B7%A5%E4%BD%9C%E6%B5%81">推荐工作流</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

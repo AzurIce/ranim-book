@@ -1,0 +1,553 @@
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Item：数据、动画能力与局部原语 · Ranim Book</title>
+  <link rel="home" href="../../">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const root = document.documentElement;
+      const theme = localStorage.getItem('notist-theme');
+      root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : 'auto';
+      const home = document.querySelector('link[rel="home"]').href;
+      const width = Number(localStorage.getItem(`notist-book-width:${home}`));
+      if (Number.isFinite(width) && width > 0) root.style.setProperty('--navigation-user-width', `${width}px`);
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../../book.css">
+  <link rel="stylesheet" href="../../status.css">
+  <link rel="stylesheet" href="../../_notist/highlight.css">
+  <script src="../../book.js" defer></script>
+  <link rel="stylesheet" href="../../version-select.css">
+  <script src="../../version-select.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"><span></span></div>
+  <header class="book-header">
+    <div class="header-inner">
+      <a class="book-brand" href="../../">Ranim Book</a>
+      <button id="nav-toggle" class="text-button" type="button" aria-label="Open contents" aria-controls="book-nav" aria-expanded="false">Contents</button>
+      <button id="theme-toggle" class="text-button" type="button" aria-label="Toggle color theme" title="Toggle color theme"><span class="theme-label">Theme</span></button>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop" hidden aria-hidden="true"></div>
+  <div class="book-layout">
+    <nav id="book-nav" class="book-navigation" aria-label="Contents">
+      <div class="rail-heading"><p class="rail-label">Contents</p><button id="nav-close" class="text-button" type="button" aria-label="Close contents">Close</button></div>
+      <ul class="navigation-tree">
+
+
+<li class="nav-item">
+  
+  
+<a href="../.././"><span class="nav-title">首页</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../getting_started/"><span class="nav-title">快速上手</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../project-entry/"><span class="nav-title">项目入口：场景库与跨平台宿主</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="./" aria-current="page"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../items/"><span class="nav-title">内置物件（ranim-items）</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../items/vitem/"><span class="nav-title">VItem 矢量族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../items/vitem/vitem/"><span class="nav-title">VItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/vitem/text/"><span class="nav-title">文字与公式物件</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../items/mesh/"><span class="nav-title">MeshItem 网格族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/mesh_item/"><span class="nav-title">MeshItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-separator" role="presentation"><hr></li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">News</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.1/"><span class="nav-title">v0.1</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.2/"><span class="nav-title">v0.2</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.3/"><span class="nav-title">v0.3</span></a>
+
+
+  
+</li>
+
+</ul>
+    </nav>
+    <script>// Runs directly after the complete navigation, before deferred reader enhancements.
+(() => {
+  const navigation = document.querySelector('#book-nav');
+  if (!navigation) return;
+  const home = document.querySelector('link[rel="home"]')?.href || document.querySelector('.book-brand')?.href;
+  const key = `notist-book-scroll:${home}`;
+  let saved = null;
+  let pending = null;
+  try { saved = JSON.parse(sessionStorage.getItem(key)); } catch (_) {}
+  const visible = () => navigation.getClientRects().length > 0;
+  const offset = link => link.getBoundingClientRect().top - navigation.getBoundingClientRect().top;
+  const save = (link = pending) => {
+    if (!visible()) return;
+    saved = { top: navigation.scrollTop };
+    if (link) saved.anchor = { url: link.href, offset: offset(link) };
+    try { sessionStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+  };
+  const restore = () => {
+    if (!visible()) return;
+    if (Number.isFinite(saved?.top) && saved.top >= 0) navigation.scrollTop = saved.top;
+    const anchor = saved?.anchor;
+    const link = anchor && Number.isFinite(anchor.offset)
+      ? [...navigation.querySelectorAll('a[href]')].find(link => link.href === anchor.url) : null;
+    if (link) navigation.scrollTop += offset(link) - anchor.offset;
+    const current = navigation.querySelector('[aria-current="page"]');
+    if (!current) return;
+    const bounds = current.getBoundingClientRect();
+    const rail = navigation.getBoundingClientRect();
+    const start = rail.top + (navigation.querySelector('.rail-heading')?.getBoundingClientRect().height || 0);
+    if (bounds.bottom > rail.bottom) navigation.scrollTop += bounds.bottom - rail.bottom + 24;
+    else if (bounds.top < start) navigation.scrollTop += bounds.top - start - 24;
+  };
+  navigation.addEventListener('scroll', () => save(), { passive: true });
+  // Capture before the mobile reader closes the drawer. A pending link anchor must
+  // survive pagehide and any scroll event caused by restoring its position.
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !link.hasAttribute('download') && (!link.target || link.target === '_self')) {
+      const target = new URL(link.href);
+      if (target.origin === location.origin && target.pathname !== location.pathname) pending = link;
+    }
+    save(pending);
+  }, true);
+  window.addEventListener('pagehide', () => save(pending));
+  // Hidden mobile drawers restore immediately when made visible, before painting.
+  new MutationObserver(restore).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new ResizeObserver(restore).observe(navigation);
+  restore();
+})();
+</script>
+    <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
+    <main id="page-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Item：数据、动画能力与局部原语</span></li></ol></nav>
+      
+      <details class="mobile-outline">
+        <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#item-%E6%95%B0%E6%8D%AE-%E5%8A%A8%E7%94%BB%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%B1%80%E9%83%A8%E5%8E%9F%E8%AF%AD">Item：数据、动画能力与局部原语</a></li><li data-level="2"><a data-outline-link href="#1-%E5%85%A5%E5%B8%A7%E5%9F%BA%E5%87%86%E7%BA%BF-%E4%BB%BB%E4%BD%95%E5%80%BC%E9%83%BD%E5%8F%AF%E4%BB%A5%E6%98%AF%E5%8A%A8%E7%94%BB%E8%BE%93%E5%87%BA">1. 入帧基准线：任何值都可以是动画输出</a></li><li data-level="2"><a data-outline-link href="#2-%E5%8A%A8%E7%94%BB%E4%B8%8E%E6%A0%B7%E5%BC%8F%E8%83%BD%E5%8A%9B-trait-ranim_core-traits">2. 动画与样式能力 Trait（ranim_core::traits）</a></li><li data-level="3"><a data-outline-link href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E7%BB%84%E5%90%88-item-%E7%A4%BA%E4%BE%8B">自定义组合 Item 示例</a></li><li data-level="2"><a data-outline-link href="#3-%E8%A7%84%E8%8C%83%E5%B1%80%E9%83%A8%E5%8E%9F%E8%AF%AD-vs-%E8%87%AA%E7%94%B1%E7%82%B9%E9%9B%86-%E7%BD%91%E6%A0%BC">3. 规范局部原语 vs 自由点集/网格</a></li><li data-level="3"><a data-outline-link href="#%E8%A7%84%E8%8C%83%E5%B1%80%E9%83%A8%E5%8E%9F%E8%AF%AD-%E5%AE%9A%E4%BD%8D%E5%8F%AA%E5%AD%98%E5%9C%A8%E4%BA%8E-transformed">规范局部原语：定位只存在于 Transformed</a></li><li data-level="3"><a data-outline-link href="#%E5%A4%9A%E9%83%A8%E4%BB%B6%E5%B1%82%E7%BA%A7-hierarchy-node">多部件层级：hierarchy::Node</a></li></ol>
+      </details>
+      
+      <article class="prose"><section id="item-数据-动画能力与局部原语"><h1>Item：数据、动画能力与局部原语</h1><p>在 Ranim 中，<strong>不存在一个所有物件都必须实现的 <code>trait Item</code> 基类</strong>。</p><p>一个“物件（Item）”只是一个普通的 Rust 值。它能参与哪些操作，完全取决于它在各个阶段按需实现了哪些正交的 Trait：</p><ol><li><strong>成为动画求值输出</strong>：只需满足 <code>Clone + Send + Sync + 'static</code>；</li><li><strong>使用内置动画配方</strong>：按需实现插值、对齐、透明度或部分切片等能力 Trait（支持宏派生）；</li><li><strong>在空间中定位与变换</strong>：区分固有局部几何与外挂的 <a href="../transformed/"><code>Transformed&lt;T, G&gt;</code></a>；</li><li><strong>被 GPU 渲染</strong>：在开启渲染时实现值级 <a href="../render/extract/"><code>Extract</code></a>。</li></ol><section id="1-入帧基准线-任何值都可以是动画输出"><h2>1. 入帧基准线：任何值都可以是动画输出</h2><p>动画求值叶子的输出约束只有：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-path z-rust">E<span class="z-punctuation z-accessor z-rust">::</span></span>Output<span class="z-punctuation z-separator z-rust">:</span> <span class="z-support z-type z-rust">Clone</span> <span class="z-keyword z-operator z-arithmetic z-rust">+</span> <span class="z-support z-type z-rust">Send</span> <span class="z-keyword z-operator z-arithmetic z-rust">+</span> <span class="z-support z-type z-rust">Sync</span> <span class="z-keyword z-operator z-arithmetic z-rust">+</span> <span class="z-storage z-modifier z-lifetime z-rust">&#39;static</span>
+</span></code></pre><ul><li><code>Clone</code> 供 <code>AnimSequence::hold</code> 和 <code>AnimLagged</code> 的边缘静态填充捕获并重放快照；</li><li><code>Send + Sync + 'static</code> 供求值帧 <a href="../render/extract/"><code>EvaluatedFrame</code></a> 存入类型擦除批次并跨线程送往渲染 Worker。</li></ul><p>这意味着求值输出<strong>不必</strong>是单个内置图形：</p><ul><li>可以是标准容器或异构元组，如 <code>Vec&lt;Circle&gt;</code>、<code>(Square, Vec&lt;Line&gt;)</code>；</li><li>可以是层级场景树 <code>Node&lt;MeshItem&gt;</code>；</li><li>也可以是物理模拟的内部状态（例如 <code>SpringState</code> 或三体模拟的 <code>NBodyState</code>），甚至无需在纯 CPU 测试和 <code>inspect</code> 中引入任何渲染依赖。</li></ul></section><section id="2-动画与样式能力-trait-ranim_core-traits"><h2>2. 动画与样式能力 Trait（<code>ranim_core::traits</code>）</h2><p>内置动画配方（<a href="../../anims/"><code>ranim-anims</code></a>）不针对具体图形硬编码，而是对细粒度的能力 Trait 泛型化。<code>ranim-macros</code> 为绝大多数字段级转发提供了同名 <code>#[derive(...)]</code> 宏：</p><table><thead><tr><th>Trait</th><th>核心方法</th><th>解锁的内置配方 / 用途</th><th>可派生（<code>ranim_macros</code>）</th></tr></thead><tbody><tr><td><code>Interpolatable</code></td><td><code>lerp(&amp;self, target, t) -&gt; Self</code></td><td>所有过渡动画的基础（数值、向量、四元数、颜色、数组、元组、<code>Vec&lt;T&gt;</code> 已内置实现）</td><td><code>#[derive(Interpolatable)]</code></td></tr><tr><td><code>Alignable</code></td><td><code>is_aligned</code> / <code>align_with(&amp;mut self, &amp;mut other)</code></td><td>在插值前将两端结构对齐到相同拓扑长度（如不同点数的 <code>VItem</code>、不同字符的 <code>TypstText</code>）；配合 <code>Interpolatable</code> 解锁 <strong><code>Morph</code></strong></td><td><code>#[derive(Alignable)]</code></td></tr><tr><td><code>Opacity</code></td><td><code>set_opacity(&amp;mut self, opacity)</code></td><td>配合 <code>Interpolatable</code> 解锁 <strong><code>FadeIn</code> / <code>FadeOut</code></strong></td><td><code>#[derive(Opacity)]</code></td></tr><tr><td><code>Partial</code> + <code>Empty</code></td><td><code>get_partial(range)</code> / <code>get_partial_closed(range)</code> / <code>empty()</code></td><td>截取 <code>[0, 1]</code> 范围内的部分几何与空占位；配合 <code>Interpolatable</code> 解锁 <strong><code>Create</code> / <code>UnCreate</code></strong></td><td><code>#[derive(Partial, Empty)]</code></td></tr><tr><td><code>FillColor</code> / <code>StrokeColor</code> / <code>StrokeWidth</code></td><td>读写填充色、描边色与线宽（同时实现前两者自动获得 <code>Color::set_color</code>）</td><td>样式编辑；配合 <code>CreationRequirement</code> 解锁先描边后填充的 <strong><code>Write</code> / <code>Unwrite</code></strong></td><td><code>#[derive(Fill, Stroke)]</code>（聚合派生）</td></tr><tr><td><code>Aabb</code> + <code>Locate&lt;A&gt;</code></td><td><code>aabb() -&gt; [DVec3; 2]</code> / <code>locate(&amp;self, &amp;T) -&gt; DVec3</code></td><td>计算轴对齐包围盒与语义锚点（<code>AabbPoint</code>、<code>Centroid</code>、<code>Origin</code>、<code>Focus</code>），供排版（<code>ArrangeSlice</code> / <code>AlignSlice</code>）与定点旋转使用</td><td>手动或委托内部几何</td></tr><tr><td><code>ApplyTransform&lt;G&gt;</code></td><td><code>apply(&amp;mut self, transform: G)</code></td><td>将变换群 <code>G</code> 原地烘入物件数据；自动派生 <code>ShiftTransform</code>、<code>RotateTransform</code>、<code>UniformScaleTransform</code>、<code>ScaleTransform</code>，并配合 <code>Locate</code> 解锁 <strong><code>Rotate</code></strong></td><td>派生细粒度 <code>ShiftTransform</code> 等</td></tr><tr><td><code>PointsFunc</code></td><td><code>apply_points_func</code>（附带 <code>apply_point_map</code> / <code>apply_complex_map</code> 等扩展）</td><td>直接对底层 <code>DVec3</code> 控制点做非线性映射或复平面变换</td><td><code>#[derive(PointsFunc)]</code></td></tr></tbody></table><section id="自定义组合-item-示例"><h3>自定义组合 Item 示例</h3><p>把多个现有物件组合成一个新语义物件时，直接派生所需能力即可接入全部内置动画：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-meta z-path z-rust">anims<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">fading<span class="z-punctuation z-accessor z-rust">::</span></span>FadeIn<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">morph<span class="z-punctuation z-accessor z-rust">::</span></span>Morph</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">color<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">palettes<span class="z-punctuation z-accessor z-rust">::</span></span>manim<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>VItem<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">geometry<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>Circle<span class="z-punctuation z-separator z-rust">,</span> Line</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim_macros<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>Alignable<span class="z-punctuation z-separator z-rust">,</span> Interpolatable<span class="z-punctuation z-separator z-rust">,</span> Opacity</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-meta z-annotation z-rust"><span class="z-punctuation z-definition z-annotation z-rust">#</span><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-variable z-annotation z-rust">derive</span><span class="z-meta z-annotation z-parameters z-rust"><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span></span><span class="z-meta z-annotation z-parameters z-rust"><span class="z-meta z-group z-rust">Clone<span class="z-punctuation z-separator z-rust">,</span> Interpolatable<span class="z-punctuation z-separator z-rust">,</span> Alignable<span class="z-punctuation z-separator z-rust">,</span> Opacity</span></span><span class="z-meta z-annotation z-parameters z-rust"><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-punctuation z-section z-group z-end z-rust">]</span></span>
+<span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">LabeledPin</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">head</span><span class="z-punctuation z-separator z-type z-rust">:</span> VItem,
+    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">stem</span><span class="z-punctuation z-separator z-type z-rust">:</span> VItem,
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+
+<span class="z-meta z-impl z-rust"><span class="z-storage z-type z-impl z-rust">impl</span> </span><span class="z-meta z-impl z-rust"><span class="z-entity z-name z-impl z-rust">LabeledPin</span> </span><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">new</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-variable z-parameter z-rust">height</span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-storage z-type z-rust">f64</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> <span class="z-meta z-function z-return-type z-rust"><span class="z-punctuation z-separator z-rust">-&gt;</span> <span class="z-storage z-type z-rust">Self</span></span> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+        <span class="z-storage z-type z-rust">let</span> head <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">VItem<span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Circle<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">25</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">|</span></span></span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-variable z-parameter z-rust">c</span><span class="z-punctuation z-section z-parameters z-end z-rust">|</span></span> </span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+            c<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">RED_C</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_fill_opacity</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">8</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+        </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+        <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">|</span></span></span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-variable z-parameter z-rust">v</span><span class="z-punctuation z-section z-parameters z-end z-rust">|</span></span> </span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+            v<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">shift</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span>Y <span class="z-keyword z-operator z-arithmetic z-rust">*</span> height</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+        </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+        <span class="z-storage z-type z-rust">let</span> stem <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">VItem<span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Line<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>
+            <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">ZERO</span><span class="z-punctuation z-separator z-rust">,</span>
+            <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span>Y <span class="z-keyword z-operator z-arithmetic z-rust">*</span> <span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>height <span class="z-keyword z-operator z-arithmetic z-rust">-</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">25</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+        </span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+        <span class="z-storage z-type z-rust">Self</span> <span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span> head<span class="z-punctuation z-separator z-rust">,</span> stem </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+    </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> LabeledPin 现在可以直接使用 FadeIn、FadeOut 与 Morph：
+</span><span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> pin <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">LabeledPin<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-storage z-type z-rust">let</span> intro <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-support z-macro z-rust">seq!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>
+    pin<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_ref</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>FadeIn</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    pin<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Morph<span class="z-punctuation z-accessor z-rust">::</span></span>to<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">LabeledPin<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><p>若该类型需要直接送入渲染器，再为其实现 4 行代码的 <a href="../render/extract/"><code>Extract</code></a> 委托给 <code>self.head</code> 和 <code>self.stem</code>，并在 <code>RenderSetup</code> 中注册 <code>ExtractPlugin::&lt;LabeledPin&gt;::default()</code> 即可。</p></section></section><section id="3-规范局部原语-vs-自由点集-网格"><h2>3. 规范局部原语 vs 自由点集/网格</h2><p>Ranim 的内置几何物件按**“数据自身能否闭合承载空间变换”**分为两类：</p><notist-components-pele-diagram notist-content="block" data-props="{&quot;source&quot;:&quot;flowchart LR\n    subgraph C[\&quot;规范局部原语（Canonical Local Primitives）\&quot;]\n        C1[\&quot;Circle / Ellipse / Arc / EllipticArc&lt;br/&gt;Square / Rectangle / RegularPolygon&lt;br/&gt;Sphere / TextItem\&quot;]\n    end\n    subgraph P[\&quot;点集与网格数据（Point &amp;amp; Mesh Data）\&quot;]\n        P1[\&quot;VItem / Polygon / Line / Parallelogram&lt;br/&gt;MeshItem / Surface / TypstText\&quot;]\n    end\n    C --&gt;|\&quot;From / Into 采样展开\&quot;| P\n    C --&gt;|\&quot;外挂位姿 .transformed(G)\&quot;| W[\&quot;Transformed&amp;lt;T, G&amp;gt;\&quot;]\n    P --&gt;|\&quot;外挂位姿 .transformed(G)&lt;br/&gt;或直接 .apply(G) 烘入顶点\&quot;| W&quot;}" notist-source="flowchart LR
+    subgraph C[&quot;规范局部原语（Canonical Local Primitives）&quot;]
+        C1[&quot;Circle / Ellipse / Arc / EllipticArc&lt;br/&gt;Square / Rectangle / RegularPolygon&lt;br/&gt;Sphere / TextItem&quot;]
+    end
+    subgraph P[&quot;点集与网格数据（Point &amp;amp; Mesh Data）&quot;]
+        P1[&quot;VItem / Polygon / Line / Parallelogram&lt;br/&gt;MeshItem / Surface / TypstText&quot;]
+    end
+    C --&gt;|&quot;From / Into 采样展开&quot;| P
+    C --&gt;|&quot;外挂位姿 .transformed(G)&quot;| W[&quot;Transformed&amp;lt;T, G&amp;gt;&quot;]
+    P --&gt;|&quot;外挂位姿 .transformed(G)&lt;br/&gt;或直接 .apply(G) 烘入顶点&quot;| W"></notist-components-pele-diagram><section id="规范局部原语-定位只存在于-transformed"><h3>规范局部原语：定位只存在于 <code>Transformed</code></h3><p><code>Circle</code>、<code>Square</code>、<code>Rectangle</code>、<code>Sphere</code>、<code>TextItem</code> 等参数化形状只保存<strong>以局部原点为基准的固有几何参数</strong>（例如 <code>Circle { radius, ... }</code>、<code>Rectangle { size, ... }</code>），不包含 <code>center</code>、<code>origin</code> 或旋转轴字段。</p><p>这样设计的原因在于<strong>几何语义闭包</strong>：</p><ul><li>对一个 <code>Circle</code> 施加非均匀缩放或剪切，几何上得到的是椭圆而非圆；如果强行在 <code>Circle</code> 上提供通用空间变换，要么丢失拉伸变形，要么只能偷偷退化类型。</li><li>把形状固有参数留在 <code>T</code> 内、把空间位姿外挂在 <a href="../transformed/"><code>Transformed&lt;T, G&gt;</code></a> 上，<code>Circle::new(2.0).transformed(Translation(pos))</code> 既保留了清晰的圆参数（可对半径做 <code>Interpolatable</code> 插值），又能在渲染侧施加任意平移、旋转乃至仿射拉伸。</li></ul><p>因此，裸的规范局部原语不实现 <code>ApplyTransform</code>（不能直接调用 <code>.shift(...)</code> 或 <code>.rotate_on_z(...)</code>）。要移动或旋转它们，有两种明确路径：</p><ol><li><p><strong>外挂变换（推荐，保留原语类型与刚体位姿路径）</strong>：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> sq <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">Square<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">transformed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Rigid<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">IDENTITY</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+sq<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">rotate_on_z</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">shift</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre></li><li><p><strong>降级为点集/网格（需要逐点变形 Morph 时）</strong>：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> vitem <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">VItem<span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Square<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+vitem<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">rotate_on_z</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">shift</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre></li></ol></section><section id="多部件层级-hierarchy-node"><h3>多部件层级：<code>hierarchy::Node</code></h3><p>当物件由多层子部件构成（如 SVG 分组或 glTF 3D 模型装配体）时，<code>ranim_items::hierarchy::Node&lt;I, G&gt;</code> 将这一法则推广到树上：节点自身只存 <code>id</code> 与局部 <code>item: Option&lt;I&gt;</code>，每个子节点的局部到父级位姿统一存放在边上的 <code>Transformed&lt;Node&lt;I, G&gt;, G&gt;</code> 中。详见 <a href="../../items/vitem/svg/">SvgItem 与场景树 Node</a>。</p></section></section></section></article>
+      
+      <nav class="adjacent" aria-label="Page navigation">
+        <a rel="prev" href="../" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">架构总览：从数据到画面</span></a>
+        <a rel="next" href="../transformed/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
+      </nav>
+      
+    </main>
+    
+    <aside class="page-outline" aria-label="On this page">
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#item-%E6%95%B0%E6%8D%AE-%E5%8A%A8%E7%94%BB%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%B1%80%E9%83%A8%E5%8E%9F%E8%AF%AD">Item：数据、动画能力与局部原语</a></li><li data-level="2"><a data-outline-link href="#1-%E5%85%A5%E5%B8%A7%E5%9F%BA%E5%87%86%E7%BA%BF-%E4%BB%BB%E4%BD%95%E5%80%BC%E9%83%BD%E5%8F%AF%E4%BB%A5%E6%98%AF%E5%8A%A8%E7%94%BB%E8%BE%93%E5%87%BA">1. 入帧基准线：任何值都可以是动画输出</a></li><li data-level="2"><a data-outline-link href="#2-%E5%8A%A8%E7%94%BB%E4%B8%8E%E6%A0%B7%E5%BC%8F%E8%83%BD%E5%8A%9B-trait-ranim_core-traits">2. 动画与样式能力 Trait（ranim_core::traits）</a></li><li data-level="3"><a data-outline-link href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E7%BB%84%E5%90%88-item-%E7%A4%BA%E4%BE%8B">自定义组合 Item 示例</a></li><li data-level="2"><a data-outline-link href="#3-%E8%A7%84%E8%8C%83%E5%B1%80%E9%83%A8%E5%8E%9F%E8%AF%AD-vs-%E8%87%AA%E7%94%B1%E7%82%B9%E9%9B%86-%E7%BD%91%E6%A0%BC">3. 规范局部原语 vs 自由点集/网格</a></li><li data-level="3"><a data-outline-link href="#%E8%A7%84%E8%8C%83%E5%B1%80%E9%83%A8%E5%8E%9F%E8%AF%AD-%E5%AE%9A%E4%BD%8D%E5%8F%AA%E5%AD%98%E5%9C%A8%E4%BA%8E-transformed">规范局部原语：定位只存在于 Transformed</a></li><li data-level="3"><a data-outline-link href="#%E5%A4%9A%E9%83%A8%E4%BB%B6%E5%B1%82%E7%BA%A7-hierarchy-node">多部件层级：hierarchy::Node</a></li></ol></nav>
+    </aside>
+    
+    <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
+  </div>
+  <script type="module" src="../../_notist/components.js"></script>
+</body>
+</html>

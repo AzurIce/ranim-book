@@ -61,7 +61,7 @@
 <li class="nav-item">
   
   
-<a href="../../getting_started/"><span class="nav-title">Getting Started</span></a>
+<a href="../../getting_started/"><span class="nav-title">快速上手</span></a>
 
 
   
@@ -83,7 +83,7 @@
 <li class="nav-item">
   
   
-<a href="../../packages/"><span class="nav-title">Ranim Packages</span></a>
+<a href="../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
 
 
   
@@ -94,7 +94,7 @@
 <li class="nav-item">
   
   
-<a href="../../cli/"><span class="nav-title">命令行入口</span></a>
+<a href="../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
 
 
   
@@ -102,46 +102,35 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">理解 Ranim</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../understand/core/"><span class="nav-title">核心概念</span></a>
+<a href="../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 核心概念"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
   
   
-<a href="../../understand/core/anim/"><span class="nav-title">动画系统</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../understand/core/extract/"><span class="nav-title">完整求值帧与渲染提取</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../understand/core/transformed/"><span class="nav-title">Transformed&lt;T&gt;</span></a>
+<a href="../../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
 
 
   
@@ -156,18 +145,8 @@
 
 <li class="nav-item">
   
-  <div class="nav-label">
-<a href="../../understand/rendering/"><span class="nav-title">渲染表示与物件插件</span></a>
-
-</div>
-  <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 渲染表示与物件插件"></summary>
-    <ul class="nav-children">
-
-<li class="nav-item">
   
-  
-<a href="../../understand/rendering/vitem/"><span class="nav-title">RenderVItem</span></a>
+<a href="../../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
 
 
   
@@ -178,7 +157,61 @@
 <li class="nav-item">
   
   
-<a href="../../understand/rendering/mesh_item/"><span class="nav-title">RenderMeshItem</span></a>
+<a href="../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
 
 
   
@@ -191,33 +224,18 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">KDL</span></li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../kdl/"><span class="nav-title">KDL</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-part"><span role="heading" aria-level="2">Items</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../items/"><span class="nav-title">Items</span></a>
+<a href="../../items/"><span class="nav-title">内置物件（ranim-items）</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Items"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -234,11 +252,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../items/vitem/"><span class="nav-title">VItem 类</span></a>
+<a href="../../items/vitem/"><span class="nav-title">VItem 矢量族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle VItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -255,7 +273,7 @@
 <li class="nav-item">
   
   
-<a href="../../items/vitem/geometry/"><span class="nav-title">几何构造器</span></a>
+<a href="../../items/vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
 
 
   
@@ -266,7 +284,7 @@
 <li class="nav-item">
   
   
-<a href="../../items/vitem/svg/"><span class="nav-title">SvgItem</span></a>
+<a href="../../items/vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
 
 
   
@@ -277,7 +295,7 @@
 <li class="nav-item">
   
   
-<a href="../../items/vitem/text/"><span class="nav-title">文字物件</span></a>
+<a href="../../items/vitem/text/"><span class="nav-title">文字与公式物件</span></a>
 
 
   
@@ -293,11 +311,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../items/mesh/"><span class="nav-title">MeshItem 类</span></a>
+<a href="../../items/mesh/"><span class="nav-title">MeshItem 网格族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle MeshItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -314,7 +332,7 @@
 <li class="nav-item">
   
   
-<a href="../../items/mesh/surface/"><span class="nav-title">Surface</span></a>
+<a href="../../items/mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
 
 
   
@@ -325,7 +343,18 @@
 <li class="nav-item">
   
   
-<a href="../../items/mesh/sphere/"><span class="nav-title">Sphere</span></a>
+<a href="../../items/mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
 
 
   
@@ -338,6 +367,17 @@
 
 </ul>
   </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
   
 </li>
 
@@ -457,7 +497,7 @@
         P --&gt; R3[&quot;wgpu&quot;]
     end
     E1 -- &quot;#15 引入 vello&quot; --&gt; E2
-    E2 -- &quot;#22 弃用 vello&quot; --&gt; E3"></notist-components-pele-diagram><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/15">#15</a></strong>：世界变成 3D，2D 内容住进 <code>Canvas</code>（"basically a 2d scene"）。手写 wgpu 2D 与 Vello 并存：vello 渲到透明纹理再叠加混合——"所有 vello 渲染的东西都叠在别人上面"；<code>Entity</code> trait 取代过于僵硬的 <code>Rabject</code> 管线;</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/18">#18</a></strong>：删掉全部手写 wgpu 2D 路径（<code>rabject2d/vpath/*</code> 与三个 vpath shader，-2647 行），2D 完全交给 vello，3D 留在 wgpu;</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/22">#22</a></strong>：范式定音——完全弃用 vello（diff -7967 行），所有 VItem 经<strong>单一 SDF 片元管线</strong>渲染：storage buffer 存点（xy 坐标 + <code>is_closed</code>）、填/描色与描边宽度，<code>distance_bezier</code> 解三次方程求精确最近点，<code>SubpathAttr</code> 做绕行/内部判定，<code>ANTI_ALIAS_WIDTH = 0.015</code> 反走样。今天的 <code>vitem.wgsl</code> 仍是这条路线。</li></ul></section><section id="动画-相机与坐标系"><h2>动画、相机与坐标系</h2><p>相关 PR：<a href="https://github.com/AzurIce/ranim/pull/25">#25</a>、<a href="https://github.com/AzurIce/ranim/pull/28">#28</a>、<a href="https://github.com/AzurIce/ranim/pull/44">#44</a></p><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/25">#25</a></strong>：动画二分为 <code>Dynamic</code>（每帧 <code>prepare_alpha</code> 重备实例）与 <code>Static</code>（一次性准备，如 creation/freeze）；clip box 从 CPU 边界框搬进 compute shader 用 <code>atomicMin</code>/<code>atomicMax</code> 维护——这个思路后来在 v0.2 的 GPU-driven 合批（<a href="https://github.com/AzurIce/ranim/pull/138">#138</a>/#issue("142")）里长成主角；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/28">#28</a></strong>：timeline 与 eval 泛化到任意类型（<code>TimelineTrait</code>/<code>Evaluator</code>/<code>ChainedAnimation</code>），<code>CameraFrame</code> 成为普通可动画 item（相机动画自此可能），"stacked" 动画（同一 item 的多条 timeline 经 <code>sync()</code> 同步），宏拆入 <code>packages/ranim-macros</code>；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/44">#44</a></strong>：<code>CameraFrame { pos, up, facing, scale, fovy, near, far, perspective_blend }</code> 完全可插值——<code>perspective_blend</code> 在正交与透视投影矩阵间按 <notist-math notist-content="inline" notist-text="P(b) = (1 - b) P_&quot;ortho&quot; + b P_&quot;persp&quot;"></notist-math> 连续混合（closes <a href="https://github.com/AzurIce/ranim/pull/43">#43</a>）；坐标改为分辨率无关的恒定 <code>frame_height = 8.0</code>（closes <a href="https://github.com/AzurIce/ranim/pull/37">#37</a>），示例全部重写。</li></ul></section><section id="preview-app"><h2>Preview App</h2><p><a href="https://github.com/AzurIce/ranim/pull/53">#53</a>（closes issue <a href="https://github.com/AzurIce/ranim/pull/52">#52</a>）</p><p>egui 0.31 + winit <code>ApplicationHandler</code> 手写集成（当时还不是 eframe），场景经专用 <code>AppPipeline</code> 渲到 wgpu surface 的视口矩形，egui 时间轴控件（<code>TimelineState</code>）对 sealed timeline 做任意时刻 scrub；GPU profiling（wgpu-profiler/puffin）藏在 <code>profiling</code> feature 后。</p><p><img src="assets/preview-app-prototype.gif" alt="Preview App 原型（）：winit 窗口内预览 bubble_sort 示例，底部时间轴拖动 scrub"></p><p>这个原型后来长出 wasm 网页版（<a href="https://github.com/AzurIce/ranim/pull/64">#64</a>）与热重载（<a href="https://github.com/AzurIce/ranim/pull/77">#77</a>），并在 v0.2 换用 eframe（<a href="https://github.com/AzurIce/ranim/pull/114">#114</a>）。</p></section><section id="item-体系成型"><h2>Item 体系成型</h2><p>相关 PR：<a href="https://github.com/AzurIce/ranim/pull/57">#57</a>、<a href="https://github.com/AzurIce/ranim/pull/60">#60</a>、<a href="https://github.com/AzurIce/ranim/pull/64">#64</a>、<a href="https://github.com/AzurIce/ranim/pull/69">#69</a></p><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/57">#57</a></strong>：typed timeline handle（<code>TimelineItem&lt;'t, Mark&gt;</code> + marker 类型），<code>insert(item)</code> 返回带类型的句柄；per-item Extract 成形（<code>VItemPrimitiveData</code>）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/60">#60</a></strong>：组合物件——为元组/数组实现 <code>Renderable</code>，<code>Arrow { tip, line }</code> 作为整体存进实例池。设计上<strong>明确拒绝父子层级</strong>："如果 tip 淡出了只剩线，它还是箭头吗？"——拆分交给 <code>decompose</code>；（这一立场直到 v0.3 的场景图 <code>hierarchy::Node</code> 才被系统性重审，见 v0.3 篇。）</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/64">#64</a>（本时代最大 PR，+35k 行）</strong>：item 与时间线大重构——<code>Extract</code> 提取到关联 <code>Target</code>；<code>Renderable</code> 改名 <code>RenderCommand</code>、旧 <code>Primitive</code> 改名 <code>RenderResource</code>、新的 <code>Primitive</code> trait 声明 <code>type RenderInstance</code>；<code>VisualItem</code> 串起 <code>Extract → Renderable → RenderInstance</code> 流水；Blueprint 系统移除。时间线侧 <code>RanimTimeline</code>→<code>RanimScene</code>、<code>RabjectTimeline</code>→<code>ItemTimeline</code>、<code>Rabject</code>→<code>TimelineId</code>。同 PR 关闭 <a href="https://github.com/AzurIce/ranim/pull/67">#67</a>（预览上 wasm）与 <a href="https://github.com/AzurIce/ranim/pull/54">#54</a>：website 改造为 mdbook book + rustdoc + 每个示例内嵌 wasm 预览；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/69">#69</a></strong>：<code>DynTimeline</code> 类型擦除——一个 item 的 timeline 集合可容纳多种动画类型，<code>map&lt;T, E&gt;</code> 在 item 状态类型变化时转换 timeline（closes <a href="https://github.com/AzurIce/ranim/pull/68">#68</a>）。</li></ul></section><section id="工程化-dylib-拆分与流水线"><h2>工程化：dylib、拆分与流水线</h2><p>相关 PR：<a href="https://github.com/AzurIce/ranim/pull/73">#73</a>、<a href="https://github.com/AzurIce/ranim/pull/77">#77</a>、<a href="https://github.com/AzurIce/ranim/pull/87">#87</a>、<a href="https://github.com/AzurIce/ranim/pull/94">#94</a>、<a href="https://github.com/AzurIce/ranim/pull/96">#96</a></p><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/73">#73</a></strong>：wasm 示例进 CI 构建，仓库里提交的 <code>pkg/</code> 产物删除（-24.5k 行）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/77">#77</a>（ranim-cli 诞生，v0.1.0）</strong>：<code>#[scene]</code>/<code>#[output]</code> 宏经 <code>linkme</code> distributed slice 收集 <code>&amp;'static Scene</code>，CLI 把用户 crate 构建成 dylib、复制到临时路径后 <code>libloading</code> 加载——<code>ranim preview</code> 监听重建热重载，<code>ranim render</code> 构建并渲染。<code>SceneConstructor</code> 从此就是 <code>fn(&amp;mut RanimScene)</code>；输出路径规范为 <code>&lt;dir&gt;/&lt;场景名&gt;_&lt;宽&gt;x&lt;高&gt;_&lt;fps&gt;.mp4</code>（closes <a href="https://github.com/AzurIce/ranim/pull/76">#76</a>）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/87">#87</a></strong>：每个 example 变成独立 cdylib（<code>examples/&lt;name&gt;/lib.rs</code>），一次构建同时服务 render 与 preview，与用户项目的 dylib 故事一致；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/94">#94</a>（crate 拆分）</strong>：单体 crate 按职责拆为 ranim-core / ranim-items / ranim-anims / ranim-render / ranim-app（+ 既有 ranim-cli/ranim-macros），façade <code>ranim</code> 再导出 <code>core</code>/<code>items</code>/<code>anims</code>/<code>render</code>——用户 dylib 只依赖轻量 crate（为 issue <a href="https://github.com/AzurIce/ranim/pull/84">#84</a> 的编译时间与二进制体积）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/96">#96</a>（v0.1.5 收官）</strong>：三件套——<code>CoreItemStore</code> 作为场景求值的交换格式；<code>RenderPool</code>（slotmap + 按 <code>TypeId</code> 回收）复用 GPU 实例；专用渲染 worker 线程（<code>async_channel</code> bounded(1)）让第 N 帧在 GPU 上渲染时主线程求值第 N+1 帧。CPU 求值与 GPU 渲染自此解耦。</li></ul><notist-components-pele-diagram notist-content="block" data-props="{&quot;source&quot;:&quot;sequenceDiagram\n    participant M as 主线程（求值）\n    participant W as worker 线程（渲染）\n    Note over M,W: async_channel bounded(1) 同步\n    M-&gt;&gt;W: 提交第 N 帧（CoreItemStore）\n    W-&gt;&gt;W: 复用 RenderPool 实例，渲染第 N 帧\n    M-&gt;&gt;M: 与渲染并行：求值第 N+1 帧\n    W--&gt;&gt;M: 第 N 帧完成\n    M-&gt;&gt;W: 提交第 N+1 帧&quot;}" notist-source="sequenceDiagram
+    E2 -- &quot;#22 弃用 vello&quot; --&gt; E3"></notist-components-pele-diagram><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/15">#15</a></strong>：世界变成 3D，2D 内容住进 <code>Canvas</code>（"basically a 2d scene"）。手写 wgpu 2D 与 Vello 并存：vello 渲到透明纹理再叠加混合——"所有 vello 渲染的东西都叠在别人上面"；<code>Entity</code> trait 取代过于僵硬的 <code>Rabject</code> 管线;</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/18">#18</a></strong>：删掉全部手写 wgpu 2D 路径（<code>rabject2d/vpath/*</code> 与三个 vpath shader，-2647 行），2D 完全交给 vello，3D 留在 wgpu;</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/22">#22</a></strong>：范式定音——完全弃用 vello（diff -7967 行），所有 VItem 经<strong>单一 SDF 片元管线</strong>渲染：storage buffer 存点（xy 坐标 + <code>is_closed</code>）、填/描色与描边宽度，<code>distance_bezier</code> 解三次方程求精确最近点，<code>SubpathAttr</code> 做绕行/内部判定，<code>ANTI_ALIAS_WIDTH = 0.015</code> 反走样。今天的 <code>vitem.wgsl</code> 仍是这条路线。</li></ul></section><section id="动画-相机与坐标系"><h2>动画、相机与坐标系</h2><p>相关 PR：<a href="https://github.com/AzurIce/ranim/pull/25">#25</a>、<a href="https://github.com/AzurIce/ranim/pull/28">#28</a>、<a href="https://github.com/AzurIce/ranim/pull/44">#44</a></p><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/25">#25</a></strong>：动画二分为 <code>Dynamic</code>（每帧 <code>prepare_alpha</code> 重备实例）与 <code>Static</code>（一次性准备，如 creation/freeze）；clip box 从 CPU 边界框搬进 compute shader 用 <code>atomicMin</code>/<code>atomicMax</code> 维护——这个思路后来在 v0.2 的 GPU-driven 合批（<a href="https://github.com/AzurIce/ranim/pull/138">#138</a>/#issue("142")）里长成主角；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/28">#28</a></strong>：timeline 与 eval 泛化到任意类型（<code>TimelineTrait</code>/<code>Evaluator</code>/<code>ChainedAnimation</code>），<code>CameraFrame</code> 成为普通可动画 item（相机动画自此可能），"stacked" 动画（同一 item 的多条 timeline 经 <code>sync()</code> 同步），宏拆入 <code>packages/ranim-macros</code>；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/44">#44</a></strong>：<code>CameraFrame { pos, up, facing, scale, fovy, near, far, perspective_blend }</code> 完全可插值——<code>perspective_blend</code> 在正交与透视投影矩阵间按 <notist-components-typst-math notist-content="inline" data-props="{&quot;text&quot;:&quot;P(b) = (1 - b) P_\&quot;ortho\&quot; + b P_\&quot;persp\&quot;&quot;}" notist-text="P(b) = (1 - b) P_&quot;ortho&quot; + b P_&quot;persp&quot;"></notist-components-typst-math> 连续混合（closes <a href="https://github.com/AzurIce/ranim/pull/43">#43</a>）；坐标改为分辨率无关的恒定 <code>frame_height = 8.0</code>（closes <a href="https://github.com/AzurIce/ranim/pull/37">#37</a>），示例全部重写。</li></ul></section><section id="preview-app"><h2>Preview App</h2><p><a href="https://github.com/AzurIce/ranim/pull/53">#53</a>（closes issue <a href="https://github.com/AzurIce/ranim/pull/52">#52</a>）</p><p>egui 0.31 + winit <code>ApplicationHandler</code> 手写集成（当时还不是 eframe），场景经专用 <code>AppPipeline</code> 渲到 wgpu surface 的视口矩形，egui 时间轴控件（<code>TimelineState</code>）对 sealed timeline 做任意时刻 scrub；GPU profiling（wgpu-profiler/puffin）藏在 <code>profiling</code> feature 后。</p><p><img src="assets/preview-app-prototype.gif" alt="Preview App 原型（）：winit 窗口内预览 bubble_sort 示例，底部时间轴拖动 scrub" loading="lazy" decoding="async"></p><p>这个原型后来长出 wasm 网页版（<a href="https://github.com/AzurIce/ranim/pull/64">#64</a>）与热重载（<a href="https://github.com/AzurIce/ranim/pull/77">#77</a>），并在 v0.2 换用 eframe（<a href="https://github.com/AzurIce/ranim/pull/114">#114</a>）。</p></section><section id="item-体系成型"><h2>Item 体系成型</h2><p>相关 PR：<a href="https://github.com/AzurIce/ranim/pull/57">#57</a>、<a href="https://github.com/AzurIce/ranim/pull/60">#60</a>、<a href="https://github.com/AzurIce/ranim/pull/64">#64</a>、<a href="https://github.com/AzurIce/ranim/pull/69">#69</a></p><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/57">#57</a></strong>：typed timeline handle（<code>TimelineItem&lt;'t, Mark&gt;</code> + marker 类型），<code>insert(item)</code> 返回带类型的句柄；per-item Extract 成形（<code>VItemPrimitiveData</code>）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/60">#60</a></strong>：组合物件——为元组/数组实现 <code>Renderable</code>，<code>Arrow { tip, line }</code> 作为整体存进实例池。设计上<strong>明确拒绝父子层级</strong>："如果 tip 淡出了只剩线，它还是箭头吗？"——拆分交给 <code>decompose</code>；（这一立场直到 v0.3 的场景图 <code>hierarchy::Node</code> 才被系统性重审，见 v0.3 篇。）</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/64">#64</a>（本时代最大 PR，+35k 行）</strong>：item 与时间线大重构——<code>Extract</code> 提取到关联 <code>Target</code>；<code>Renderable</code> 改名 <code>RenderCommand</code>、旧 <code>Primitive</code> 改名 <code>RenderResource</code>、新的 <code>Primitive</code> trait 声明 <code>type RenderInstance</code>；<code>VisualItem</code> 串起 <code>Extract → Renderable → RenderInstance</code> 流水；Blueprint 系统移除。时间线侧 <code>RanimTimeline</code>→<code>RanimScene</code>、<code>RabjectTimeline</code>→<code>ItemTimeline</code>、<code>Rabject</code>→<code>TimelineId</code>。同 PR 关闭 <a href="https://github.com/AzurIce/ranim/pull/67">#67</a>（预览上 wasm）与 <a href="https://github.com/AzurIce/ranim/pull/54">#54</a>：website 改造为 mdbook book + rustdoc + 每个示例内嵌 wasm 预览；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/69">#69</a></strong>：<code>DynTimeline</code> 类型擦除——一个 item 的 timeline 集合可容纳多种动画类型，<code>map&lt;T, E&gt;</code> 在 item 状态类型变化时转换 timeline（closes <a href="https://github.com/AzurIce/ranim/pull/68">#68</a>）。</li></ul></section><section id="工程化-dylib-拆分与流水线"><h2>工程化：dylib、拆分与流水线</h2><p>相关 PR：<a href="https://github.com/AzurIce/ranim/pull/73">#73</a>、<a href="https://github.com/AzurIce/ranim/pull/77">#77</a>、<a href="https://github.com/AzurIce/ranim/pull/87">#87</a>、<a href="https://github.com/AzurIce/ranim/pull/94">#94</a>、<a href="https://github.com/AzurIce/ranim/pull/96">#96</a></p><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/73">#73</a></strong>：wasm 示例进 CI 构建，仓库里提交的 <code>pkg/</code> 产物删除（-24.5k 行）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/77">#77</a>（ranim-cli 诞生，v0.1.0）</strong>：<code>#[scene]</code>/<code>#[output]</code> 宏经 <code>linkme</code> distributed slice 收集 <code>&amp;'static Scene</code>，CLI 把用户 crate 构建成 dylib、复制到临时路径后 <code>libloading</code> 加载——<code>ranim preview</code> 监听重建热重载，<code>ranim render</code> 构建并渲染。<code>SceneConstructor</code> 从此就是 <code>fn(&amp;mut RanimScene)</code>；输出路径规范为 <code>&lt;dir&gt;/&lt;场景名&gt;_&lt;宽&gt;x&lt;高&gt;_&lt;fps&gt;.mp4</code>（closes <a href="https://github.com/AzurIce/ranim/pull/76">#76</a>）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/87">#87</a></strong>：每个 example 变成独立 cdylib（<code>examples/&lt;name&gt;/lib.rs</code>），一次构建同时服务 render 与 preview，与用户项目的 dylib 故事一致；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/94">#94</a>（crate 拆分）</strong>：单体 crate 按职责拆为 ranim-core / ranim-items / ranim-anims / ranim-render / ranim-app（+ 既有 ranim-cli/ranim-macros），façade <code>ranim</code> 再导出 <code>core</code>/<code>items</code>/<code>anims</code>/<code>render</code>——用户 dylib 只依赖轻量 crate（为 issue <a href="https://github.com/AzurIce/ranim/pull/84">#84</a> 的编译时间与二进制体积）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/96">#96</a>（v0.1.5 收官）</strong>：三件套——<code>CoreItemStore</code> 作为场景求值的交换格式；<code>RenderPool</code>（slotmap + 按 <code>TypeId</code> 回收）复用 GPU 实例；专用渲染 worker 线程（<code>async_channel</code> bounded(1)）让第 N 帧在 GPU 上渲染时主线程求值第 N+1 帧。CPU 求值与 GPU 渲染自此解耦。</li></ul><notist-components-pele-diagram notist-content="block" data-props="{&quot;source&quot;:&quot;sequenceDiagram\n    participant M as 主线程（求值）\n    participant W as worker 线程（渲染）\n    Note over M,W: async_channel bounded(1) 同步\n    M-&gt;&gt;W: 提交第 N 帧（CoreItemStore）\n    W-&gt;&gt;W: 复用 RenderPool 实例，渲染第 N 帧\n    M-&gt;&gt;M: 与渲染并行：求值第 N+1 帧\n    W--&gt;&gt;M: 第 N 帧完成\n    M-&gt;&gt;W: 提交第 N+1 帧&quot;}" notist-source="sequenceDiagram
     participant M as 主线程（求值）
     participant W as worker 线程（渲染）
     Note over M,W: async_channel bounded(1) 同步
@@ -468,7 +508,7 @@
     M-&gt;&gt;W: 提交第 N+1 帧"></notist-components-pele-diagram></section><section id="其余小特性与修复"><h2>其余小特性与修复</h2><ul><li><strong><a href="https://github.com/AzurIce/ranim/pull/23">#23</a></strong>：第一个 zola 生成的网站（后由 <a href="https://github.com/AzurIce/ranim/pull/64">#64</a> 的 mdbook + wasm 方案取代）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/62">#62</a></strong>：wgpu 24 → 25（合并顺序与 PR 号无关，见文首注）;</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/63">#63</a></strong>：<code>serde</code> feature 与 <code>derive_more</code> 去样板——<strong>首个外部贡献</strong>（MilkBlock）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/71">#71</a></strong>：修零长向量叉积归一化的 NaN（closes <a href="https://github.com/AzurIce/ranim/pull/70">#70</a>），测试重写为精确 <code>PI</code> 断言；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/90">#90</a></strong>：<code>#[scene(clear_color = "#...")]</code> 可配清屏色；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/91">#91</a></strong>：修 <code>Alignable</code> 对 <code>VPointComponentVec</code>/<code>VItem</code>/<code>Group&lt;T&gt;</code> 的对齐（双侧补齐到最大长度，<code>resize_preserving_order</code>）；</li><li><strong><a href="https://github.com/AzurIce/ranim/pull/93">#93</a></strong>：<code>TypstText</code> item——Typst 源码经 <code>typst_svg</code> 转字形轮廓，<code>Alignable</code> 按<strong>字符级 diff</strong> 实现，文本变换动画按匹配/插入/删除的字符 morph。</li></ul><p>v0.1.1–v0.1.3（2025-08-10 → 2025-08-20）是未经 PR 的小修复版本；v0.1.4 带 <a href="https://github.com/AzurIce/ranim/pull/90">#90</a>/#issue("91")；v0.1.5（2025-10-18）以 <a href="https://github.com/AzurIce/ranim/pull/93">#93</a>/#issue("94")/#issue("96") 收官——单 crate 时代就此结束，接力棒交给 v0.2。</p></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
-        <a rel="prev" href="../../items/mesh/sphere/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Sphere</span></a>
+        <a rel="prev" href="../../anims/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">内置动画配方（ranim-anims）</span></a>
         <a rel="next" href="../v0.2/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">v0.2</span></a>
       </nav>
       
@@ -480,6 +520,6 @@
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
   </div>
-  <script type="module" src="../../_notist/pages/news/v0.1/README.js"></script>
+  <script type="module" src="../../_notist/components.js"></script>
 </body>
 </html>

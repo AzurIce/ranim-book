@@ -1,0 +1,510 @@
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>架构总览：从数据到画面 · Ranim Book</title>
+  <link rel="home" href="../">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const root = document.documentElement;
+      const theme = localStorage.getItem('notist-theme');
+      root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : 'auto';
+      const home = document.querySelector('link[rel="home"]').href;
+      const width = Number(localStorage.getItem(`notist-book-width:${home}`));
+      if (Number.isFinite(width) && width > 0) root.style.setProperty('--navigation-user-width', `${width}px`);
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../book.css">
+  <link rel="stylesheet" href="../status.css">
+  <link rel="stylesheet" href="../_notist/highlight.css">
+  <script src="../book.js" defer></script>
+  <link rel="stylesheet" href="../version-select.css">
+  <script src="../version-select.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"><span></span></div>
+  <header class="book-header">
+    <div class="header-inner">
+      <a class="book-brand" href="../">Ranim Book</a>
+      <button id="nav-toggle" class="text-button" type="button" aria-label="Open contents" aria-controls="book-nav" aria-expanded="false">Contents</button>
+      <button id="theme-toggle" class="text-button" type="button" aria-label="Toggle color theme" title="Toggle color theme"><span class="theme-label">Theme</span></button>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop" hidden aria-hidden="true"></div>
+  <div class="book-layout">
+    <nav id="book-nav" class="book-navigation" aria-label="Contents">
+      <div class="rail-heading"><p class="rail-label">Contents</p><button id="nav-close" class="text-button" type="button" aria-label="Close contents">Close</button></div>
+      <ul class="navigation-tree">
+
+
+<li class="nav-item">
+  
+  
+<a href=".././"><span class="nav-title">首页</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../getting_started/"><span class="nav-title">快速上手</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../project-entry/"><span class="nav-title">项目入口：场景库与跨平台宿主</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../cli/"><span class="nav-title">命令行与自检工作流</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="./" aria-current="page"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../items/"><span class="nav-title">内置物件（ranim-items）</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../items/vitem/"><span class="nav-title">VItem 矢量族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../items/vitem/vitem/"><span class="nav-title">VItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/vitem/text/"><span class="nav-title">文字与公式物件</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../items/mesh/"><span class="nav-title">MeshItem 网格族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../items/mesh/mesh_item/"><span class="nav-title">MeshItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-separator" role="presentation"><hr></li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">News</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../news/v0.1/"><span class="nav-title">v0.1</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../news/v0.2/"><span class="nav-title">v0.2</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../news/v0.3/"><span class="nav-title">v0.3</span></a>
+
+
+  
+</li>
+
+</ul>
+    </nav>
+    <script>// Runs directly after the complete navigation, before deferred reader enhancements.
+(() => {
+  const navigation = document.querySelector('#book-nav');
+  if (!navigation) return;
+  const home = document.querySelector('link[rel="home"]')?.href || document.querySelector('.book-brand')?.href;
+  const key = `notist-book-scroll:${home}`;
+  let saved = null;
+  let pending = null;
+  try { saved = JSON.parse(sessionStorage.getItem(key)); } catch (_) {}
+  const visible = () => navigation.getClientRects().length > 0;
+  const offset = link => link.getBoundingClientRect().top - navigation.getBoundingClientRect().top;
+  const save = (link = pending) => {
+    if (!visible()) return;
+    saved = { top: navigation.scrollTop };
+    if (link) saved.anchor = { url: link.href, offset: offset(link) };
+    try { sessionStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+  };
+  const restore = () => {
+    if (!visible()) return;
+    if (Number.isFinite(saved?.top) && saved.top >= 0) navigation.scrollTop = saved.top;
+    const anchor = saved?.anchor;
+    const link = anchor && Number.isFinite(anchor.offset)
+      ? [...navigation.querySelectorAll('a[href]')].find(link => link.href === anchor.url) : null;
+    if (link) navigation.scrollTop += offset(link) - anchor.offset;
+    const current = navigation.querySelector('[aria-current="page"]');
+    if (!current) return;
+    const bounds = current.getBoundingClientRect();
+    const rail = navigation.getBoundingClientRect();
+    const start = rail.top + (navigation.querySelector('.rail-heading')?.getBoundingClientRect().height || 0);
+    if (bounds.bottom > rail.bottom) navigation.scrollTop += bounds.bottom - rail.bottom + 24;
+    else if (bounds.top < start) navigation.scrollTop += bounds.top - start - 24;
+  };
+  navigation.addEventListener('scroll', () => save(), { passive: true });
+  // Capture before the mobile reader closes the drawer. A pending link anchor must
+  // survive pagehide and any scroll event caused by restoring its position.
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !link.hasAttribute('download') && (!link.target || link.target === '_self')) {
+      const target = new URL(link.href);
+      if (target.origin === location.origin && target.pathname !== location.pathname) pending = link;
+    }
+    save(pending);
+  }, true);
+  window.addEventListener('pagehide', () => save(pending));
+  // Hidden mobile drawers restore immediately when made visible, before painting.
+  new MutationObserver(restore).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new ResizeObserver(restore).observe(navigation);
+  restore();
+})();
+</script>
+    <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
+    <main id="page-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">架构总览：从数据到画面</span></li></ol></nav>
+      
+      <details class="mobile-outline">
+        <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%9E%B6%E6%9E%84%E6%80%BB%E8%A7%88-%E4%BB%8E%E6%95%B0%E6%8D%AE%E5%88%B0%E7%94%BB%E9%9D%A2">架构总览：从数据到画面</a></li><li data-level="2"><a data-outline-link href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C">五层职责与隔离边界</a></li><li data-level="2"><a data-outline-link href="#%E9%98%85%E8%AF%BB%E8%B7%AF%E5%BE%84">阅读路径</a></li></ol>
+      </details>
+      
+      <article class="prose"><section id="架构总览-从数据到画面"><h1>架构总览：从数据到画面</h1><p>Ranim 将“写一个几何或模拟状态”“在进度上求值”“在时间轴上编排动画”与“在 GPU 上绘制”拆分为五层单向衔接的边界：</p><notist-components-pele-diagram notist-content="block" data-props="{&quot;source&quot;:&quot;flowchart TB\n    I[\&quot;1. Item（纯数据 + 按需能力 Trait）&lt;br/&gt;Circle / VItem / MeshItem / Transformed&amp;lt;T, G&amp;gt; / 自定义状态\&quot;]\n    E[\&quot;2. Eval（归一化进度求值）&lt;br/&gt;Eval::eval_alpha(&amp;amp;self, alpha ∈ [0, 1]) -&amp;gt; Output&lt;br/&gt;Static / Pure / Iterative / 自定义求值器\&quot;]\n    A[\&quot;3. Anim（保留式定义与时间编排）&lt;br/&gt;AnimDef&amp;lt;T, R&amp;gt; + seq! / stack! / lagged!&lt;br/&gt;AnimDefNode（开放定义树） ──build(&amp;amp;self)──► AnimNode（封闭运行树）\&quot;]\n    F[\&quot;4. EvaluatedFrame（CPU 帧交界）&lt;br/&gt;SceneEvaluator::sample_at(sec, &amp;amp;mut frame)&lt;br/&gt;按具体 TypeId 分批保留完整 Output\&quot;]\n    R[\&quot;5. Render SubApp（Bevy Schedule 渲染管线）&lt;br/&gt;Extract ──► SceneOrder ──► Prepare ──► View (Clear → Compute → Depth → Color → Resolve)\&quot;]\n\n    I --&gt; E --&gt; A --&gt; F --&gt; R&quot;}" notist-source="flowchart TB
+    I[&quot;1. Item（纯数据 + 按需能力 Trait）&lt;br/&gt;Circle / VItem / MeshItem / Transformed&amp;lt;T, G&amp;gt; / 自定义状态&quot;]
+    E[&quot;2. Eval（归一化进度求值）&lt;br/&gt;Eval::eval_alpha(&amp;amp;self, alpha ∈ [0, 1]) -&amp;gt; Output&lt;br/&gt;Static / Pure / Iterative / 自定义求值器&quot;]
+    A[&quot;3. Anim（保留式定义与时间编排）&lt;br/&gt;AnimDef&amp;lt;T, R&amp;gt; + seq! / stack! / lagged!&lt;br/&gt;AnimDefNode（开放定义树） ──build(&amp;amp;self)──► AnimNode（封闭运行树）&quot;]
+    F[&quot;4. EvaluatedFrame（CPU 帧交界）&lt;br/&gt;SceneEvaluator::sample_at(sec, &amp;amp;mut frame)&lt;br/&gt;按具体 TypeId 分批保留完整 Output&quot;]
+    R[&quot;5. Render SubApp（Bevy Schedule 渲染管线）&lt;br/&gt;Extract ──► SceneOrder ──► Prepare ──► View (Clear → Compute → Depth → Color → Resolve)&quot;]
+
+    I --&gt; E --&gt; A --&gt; F --&gt; R"></notist-components-pele-diagram><section id="五层职责与隔离边界"><h2>五层职责与隔离边界</h2><table><thead><tr><th>层级</th><th>所在 Crate</th><th>核心职责</th><th>刻意隔离的关注点（不知道什么）</th></tr></thead><tbody><tr><td><strong><a href="item/">Item</a></strong></td><td><code>ranim-core</code>（Trait 与 <code>Transformed</code>）<code>ranim-items</code>（内置物件）</td><td>表达局部几何或业务状态，按需实现插值、对齐、颜色、切片或变换能力</td><td>不绑定 ECS Entity，不感知时间轴，纯 CPU 求值时不依赖 wgpu</td></tr><tr><td><strong><a href="eval/">Eval</a></strong></td><td><code>ranim-core::animation::eval</code></td><td>定义内容在自身归一化进度 <code>alpha ∈ [0, 1]</code> 处的纯查询（闭式或步进积分）</td><td>看不到全局秒数、帧率、起点或缓动函数；不负责改写外部变量</td></tr><tr><td><strong><a href="anim/">Anim</a></strong></td><td><code>ranim-core::animation</code><code>ranim-anims</code>（内置配方）</td><td>保存初始快照与动画配方（<code>AnimDef</code>），管理输入写回、播放参数、时间排布与声画运行树</td><td>不拆解求值输出的具体几何结构，不关心 GPU 管线如何绘制该输出</td></tr><tr><td><strong><a href="render/extract/">EvaluatedFrame</a></strong></td><td><code>ranim-core::frame</code></td><td>承载某一时刻所有活跃叶子的完整 <code>Eval::Output</code>（按精确 <code>TypeId</code> 分批复用内存）</td><td>没有封闭的 <code>CoreItem</code> 枚举；容器、元组、<code>Transformed</code> 原样保留</td></tr><tr><td><strong><a href="render/">Render</a></strong></td><td><code>ranim-render</code><code>ranim-items</code>（<code>render</code> feature）</td><td>在独立的 Bevy <code>SubApp</code> 中经值级 <code>Extract</code> 生成渲染实体，按 <code>RenderSchedule</code> 与 <code>ViewPhase</code> 编码提交 GPU 命令</td><td>不反向侵入用户场景逻辑或求值树；物件管线完全通过插件挂载</td></tr></tbody></table></section><section id="阅读路径"><h2>阅读路径</h2><ul><li>想了解<strong>什么类型可以做动画、如何定义自己的物件或理解空间变换</strong>：阅读 <a href="item/">Item：数据、动画能力与局部原语</a> 与 <a href="transformed/"><code>Transformed&lt;T, G&gt;</code></a>。</li><li>想编写<strong>自定义函数动画、物理模拟或理解进度求值契约</strong>：阅读 <a href="eval/">Eval：归一化进度与求值器</a>。</li><li>想深入理解 <strong><code>anim</code> / <code>anim_ref</code> / <code>anim_mut</code>、自定义动画配方、时间容器代数以及定义树与运行树的边界</strong>：阅读 <a href="anim/">Anim：保留式定义、绑定与编排</a>。</li><li>想渲染<strong>复合/自定义类型，或向渲染管线插入自定义 Compute / Render Pass</strong>：阅读 <a href="render/">Render：求值帧、提取与 Schedule 管线</a> 及其子章节。</li></ul></section></section></article>
+      
+      <nav class="adjacent" aria-label="Page navigation">
+        <a rel="prev" href="../cli/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">命令行入口</span></a>
+        <a rel="next" href="item/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Item：数据、动画能力与局部原语</span></a>
+      </nav>
+      
+    </main>
+    
+    <aside class="page-outline" aria-label="On this page">
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%9E%B6%E6%9E%84%E6%80%BB%E8%A7%88-%E4%BB%8E%E6%95%B0%E6%8D%AE%E5%88%B0%E7%94%BB%E9%9D%A2">架构总览：从数据到画面</a></li><li data-level="2"><a data-outline-link href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C">五层职责与隔离边界</a></li><li data-level="2"><a data-outline-link href="#%E9%98%85%E8%AF%BB%E8%B7%AF%E5%BE%84">阅读路径</a></li></ol></nav>
+    </aside>
+    
+    <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
+  </div>
+  <script type="module" src="../_notist/components.js"></script>
+</body>
+</html>

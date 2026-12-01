@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Items · Ranim Book</title>
+  <title>内置物件（ranim-items） · Ranim Book</title>
   <link rel="home" href="../">
   <script>
     document.documentElement.classList.add('js');
@@ -61,7 +61,7 @@
 <li class="nav-item">
   
   
-<a href="../getting_started/"><span class="nav-title">Getting Started</span></a>
+<a href="../getting_started/"><span class="nav-title">快速上手</span></a>
 
 
   
@@ -83,7 +83,7 @@
 <li class="nav-item">
   
   
-<a href="../packages/"><span class="nav-title">Ranim Packages</span></a>
+<a href="../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
 
 
   
@@ -94,7 +94,7 @@
 <li class="nav-item">
   
   
-<a href="../cli/"><span class="nav-title">命令行入口</span></a>
+<a href="../cli/"><span class="nav-title">命令行与自检工作流</span></a>
 
 
   
@@ -102,46 +102,35 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">理解 Ranim</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../understand/core/"><span class="nav-title">核心概念</span></a>
+<a href="../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 核心概念"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
   
   
-<a href="../understand/core/anim/"><span class="nav-title">动画系统</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../understand/core/extract/"><span class="nav-title">完整求值帧与渲染提取</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../understand/core/transformed/"><span class="nav-title">Transformed&lt;T&gt;</span></a>
+<a href="../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
 
 
   
@@ -156,18 +145,8 @@
 
 <li class="nav-item">
   
-  <div class="nav-label">
-<a href="../understand/rendering/"><span class="nav-title">渲染表示与物件插件</span></a>
-
-</div>
-  <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 渲染表示与物件插件"></summary>
-    <ul class="nav-children">
-
-<li class="nav-item">
   
-  
-<a href="../understand/rendering/vitem/"><span class="nav-title">RenderVItem</span></a>
+<a href="../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
 
 
   
@@ -178,7 +157,61 @@
 <li class="nav-item">
   
   
-<a href="../understand/rendering/mesh_item/"><span class="nav-title">RenderMeshItem</span></a>
+<a href="../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
 
 
   
@@ -191,33 +224,18 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">KDL</span></li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../kdl/"><span class="nav-title">KDL</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-part"><span role="heading" aria-level="2">Items</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="./" aria-current="page"><span class="nav-title">Items</span></a>
+<a href="./" aria-current="page"><span class="nav-title">内置物件（ranim-items）</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Items"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -234,11 +252,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="vitem/"><span class="nav-title">VItem 类</span></a>
+<a href="vitem/"><span class="nav-title">VItem 矢量族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle VItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -255,7 +273,7 @@
 <li class="nav-item">
   
   
-<a href="vitem/geometry/"><span class="nav-title">几何构造器</span></a>
+<a href="vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
 
 
   
@@ -266,7 +284,7 @@
 <li class="nav-item">
   
   
-<a href="vitem/svg/"><span class="nav-title">SvgItem</span></a>
+<a href="vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
 
 
   
@@ -277,7 +295,7 @@
 <li class="nav-item">
   
   
-<a href="vitem/text/"><span class="nav-title">文字物件</span></a>
+<a href="vitem/text/"><span class="nav-title">文字与公式物件</span></a>
 
 
   
@@ -293,11 +311,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="mesh/"><span class="nav-title">MeshItem 类</span></a>
+<a href="mesh/"><span class="nav-title">MeshItem 网格族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle MeshItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -314,7 +332,7 @@
 <li class="nav-item">
   
   
-<a href="mesh/surface/"><span class="nav-title">Surface</span></a>
+<a href="mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
 
 
   
@@ -325,7 +343,18 @@
 <li class="nav-item">
   
   
-<a href="mesh/sphere/"><span class="nav-title">Sphere</span></a>
+<a href="mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
 
 
   
@@ -338,6 +367,17 @@
 
 </ul>
   </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
   
 </li>
 
@@ -436,24 +476,24 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Items</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">内置物件（ranim-items）</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#items">Items</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%89%A9%E4%BB%B6-ranim-items">内置物件（ranim-items）</a></li><li data-level="2"><a data-outline-link href="#%E6%A8%A1%E5%9D%97%E7%BB%84%E6%88%90%E4%B8%8E%E8%83%BD%E5%8A%9B%E7%9F%A9%E9%98%B5">模块组成与能力矩阵</a></li><li data-level="2"><a data-outline-link href="#%E8%B0%83%E8%AF%95%E8%BE%85%E5%8A%A9-visualizeaabbitem-t">调试辅助：VisualizeAabbItem&lt;T&gt;</a></li></ol>
       </details>
       
-      <article class="prose"><section id="items"><h1>Items</h1><blockquote><p>[!caution] ai 生成，可能叙事逻辑和表述并不是很好，仅供参考。</p></blockquote><p><code>ranim-items</code> 提供<strong>用户层 item</strong>：编写场景时直接构造和做动画的类型。与 渲染表示（见渲染表示大节）相比，它们用 f64（<code>DVec3</code> / <code>DAffine3</code>）描述、 携带动画所需的辅助结构（如 <code>PointVec</code> 对齐包装），并实现了一批动画/变换 trait（<code>Interpolatable</code>、<code>Alignable</code>、<code>FillColor</code>、<code>ShiftTransform</code> 等），可以 通过 <code>anim</code> / <code>anim_ref</code> / <code>anim_mut</code> 配合 <code>Morph</code>、<code>FadeIn</code> 等操作参数使用。 完整的动画输出原样保存在类型化帧中。 启用 items 的 <code>render</code> feature 后，各物件实现值级 <code>Extract</code>；默认渲染配置 已包含内置物件插件（<code>RanimItemsPlugin</code>），渲染裸内置类型无需装配。渲染未被 覆盖的完整输出（容器、变换 wrapper、自定义类型）时，项目注册自定义 <code>RenderSetup</code>，为实际完整输出安装 <code>ExtractPlugin&lt;T&gt;</code>；容器与变换 wrapper 在渲染侧递归解释（见 <a href="../understand/core/extract/">完整求值帧与渲染提取</a>）。</p><p>可见几何分两类：</p><ul><li><a href="vitem/">VItem 类</a> — <code>vitem</code> 模块：矢量物件。核心是 <code>VItem</code>， 外加几何构造器（<code>geometry</code>）、<code>SvgItem</code>、以及 <code>typst</code> feature 提供的文字 物件。</li><li><a href="mesh/">MeshItem 类</a> — <code>mesh</code> 模块：三维网格物件。核心是 <code>MeshItem</code>，外加参数曲面 <code>Surface</code> 和球体 <code>Sphere</code>。</li></ul><p><a href="camera/">CameraFrame</a> 定义相机数据与投影参数，<code>CameraFramePlugin</code> 负责其 渲染提取与 viewport 准备（默认渲染配置已包含）。</p><p>另有 <code>debug</code> 模块提供调试辅助（如 <code>VisualizeAabbItem&lt;T&gt;</code>：把任意实现了 <code>Aabb</code> 的 item 的包围盒可视化为线框矩形）。</p></section></article>
+      <article class="prose"><section id="内置物件-ranim-items"><h1>内置物件（<code>ranim-items</code>）</h1><p><code>ranim-items</code> 提供编写动画时直接使用的内置物件类型（默认随 <code>ranim</code> 的 <code>items</code> feature 启用，重导出在 <code>ranim::items</code>）。</p><p>与渲染世界的 GPU 组件不同，内置逻辑物件统一使用双精度 <strong><code>f64</code>（<code>DVec3</code> / <code>DAffine3</code>）</strong> 描述几何，并实现了对应的动画能力 Trait，可直接通过 <code>anim</code> / <code>anim_ref</code> / <code>anim_mut</code> 绑定到 <a href="../anims/">内置动画配方</a>。</p><section id="模块组成与能力矩阵"><h2>模块组成与能力矩阵</h2><table><thead><tr><th>物件 / 家族</th><th>模块路径</th><th>几何空间与变换吸收（<code>ApplyTransform</code>）</th><th>原生支持的常用配方</th><th>默认 <code>RanimItemsPlugin</code> 覆盖</th></tr></thead><tbody><tr><td><strong><a href="camera/"><code>CameraFrame</code></a></strong></td><td><code>items::camera</code></td><td>视图/投影参数（吸收 <code>DAffine3</code>）</td><td><code>Morph</code>、<code>Orbit</code></td><td>裸 <code>CameraFrame</code></td></tr><tr><td><strong><a href="vitem/vitem/"><code>VItem</code></a></strong></td><td><code>items::vitem</code></td><td>二次贝塞尔路径（吸收 <code>DAffine3</code>）</td><td><code>Fade*</code>、<code>Morph</code>、<code>Create</code>/<code>UnCreate</code>、<code>Write</code>/<code>Unwrite</code>、<code>Rotate</code></td><td>裸 <code>VItem</code> 与 <code>Vec&lt;VItem&gt;</code></td></tr><tr><td><strong><a href="vitem/geometry/">几何原语</a></strong></td><td><code>items::vitem::geometry</code></td><td>规范局部原语用 <code>Transformed</code> 定位；<code>Polygon</code>/<code>Line</code>/<code>Parallelogram</code> 吸收 <code>DAffine3</code>，<code>ArcBetweenPoints</code> 吸收 <code>Similarity</code></td><td>全部实现 <code>Interpolatable</code> + <code>Opacity</code>（支持 <code>Fade*</code>）；同型 <code>Square</code>/<code>Rectangle</code>/<code>RegularPolygon</code>/<code>Polygon</code> 支持 <code>Morph</code>；<code>Write</code>/<code>Create</code> 需先转 <code>VItem</code></td><td>全部 10 种裸原语类型</td></tr><tr><td><strong><a href="vitem/svg/"><code>SvgItem</code> / <code>Node</code></a></strong></td><td><code>items::vitem::svg</code><code>items::hierarchy</code></td><td>层级放置树（<code>SvgItem</code> 吸收 <code>DAffine3</code>；<code>Node</code> 包裹 <code>Transformed</code> 定位）</td><td><code>SvgItem</code> 支持 <code>Fade*</code>（需 <code>Morph</code>/<code>Write</code> 时转 <code>Vec&lt;VItem&gt;</code> 或使用 <code>Node&lt;VItem&gt;</code> 树）</td><td>裸 <code>SvgItem</code>（直接输出 <code>Node</code> 需注册 <code>ExtractPlugin</code>）</td></tr><tr><td><strong><a href="vitem/text/"><code>TextItem</code> / <code>TypstText</code></a></strong></td><td><code>items::vitem::{text, typst}</code>（需 <code>typst</code> feature）</td><td><code>TextItem</code> 为规范局部原语；<code>TypstText</code> 吸收 <code>DAffine3</code></td><td><code>TypstText</code> 按字符 diff 实现 <code>Alignable</code>，原生支持跨公式 <strong><code>Morph</code></strong> 与 <code>Fade*</code></td><td>裸 <code>TextItem</code> 与 <code>TypstText</code></td></tr><tr><td><strong><a href="mesh/mesh_item/"><code>MeshItem</code></a></strong></td><td><code>items::mesh</code></td><td>三维三角网格（吸收 <code>DAffine3</code> 并逆转置更新法线）</td><td><code>Fade*</code>、<code>Morph</code>、<code>Rotate</code></td><td>裸 <code>MeshItem</code></td></tr><tr><td><strong><a href="mesh/surface/"><code>Surface</code></a> / <a href="mesh/sphere/"><code>Sphere</code></a></strong></td><td><code>items::mesh</code></td><td><code>Surface</code> 吸收 <code>DAffine3</code>；<code>Sphere</code> 为规范局部原语</td><td>同分辨率 <code>Surface</code> / <code>Sphere</code> 支持参数级 <code>Fade*</code>（拓扑变形转 <code>MeshItem</code> 后 <code>Morph</code>）</td><td>裸 <code>Surface</code> 与 <code>Sphere</code></td></tr><tr><td><strong><a href="mesh/gltf/"><code>GltfTree</code></a></strong></td><td><code>items::mesh::gltf</code>（需 <code>gltf</code> feature）</td><td><code>Node&lt;MeshItem&gt;</code> 层级网格树</td><td>整树或单节点 <code>Transformed</code> 位姿插值、<code>Fade*</code>、<code>Morph</code></td><td>需为输出的树类型注册 <code>ExtractPlugin</code></td></tr></tbody></table></section><section id="调试辅助-visualizeaabbitem-t"><h2>调试辅助：<code>VisualizeAabbItem&lt;T&gt;</code></h2><p><code>ranim_items::debug::VisualizeAabbItem&lt;T&gt;(pub T)</code> 可包裹任意实现了 <code>Aabb + Extract</code> 的物件：提取时除了正常绘制内部物件外，还会自动根据 <code>aabb()</code> 追加一个黄色线框矩形，方便在调试排版或锚点时直观查看包围盒边界（需为 <code>VisualizeAabbItem&lt;T&gt;</code> 注册 <code>ExtractPlugin</code>，示例见仓库 <code>examples/aabb</code>）。</p></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
-        <a rel="prev" href="../kdl/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">KDL 表达草案</span></a>
+        <a rel="prev" href="../understand/render/mesh_item/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">内置管线剖析：RenderMeshItem</span></a>
         <a rel="next" href="camera/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">CameraFrame</span></a>
       </nav>
       
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#items">Items</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%89%A9%E4%BB%B6-ranim-items">内置物件（ranim-items）</a></li><li data-level="2"><a data-outline-link href="#%E6%A8%A1%E5%9D%97%E7%BB%84%E6%88%90%E4%B8%8E%E8%83%BD%E5%8A%9B%E7%9F%A9%E9%98%B5">模块组成与能力矩阵</a></li><li data-level="2"><a data-outline-link href="#%E8%B0%83%E8%AF%95%E8%BE%85%E5%8A%A9-visualizeaabbitem-t">调试辅助：VisualizeAabbItem&lt;T&gt;</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

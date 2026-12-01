@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>VItem 类 · Ranim Book</title>
+  <title>VItem 矢量族 · Ranim Book</title>
   <link rel="home" href="../../">
   <script>
     document.documentElement.classList.add('js');
@@ -61,7 +61,7 @@
 <li class="nav-item">
   
   
-<a href="../../getting_started/"><span class="nav-title">Getting Started</span></a>
+<a href="../../getting_started/"><span class="nav-title">快速上手</span></a>
 
 
   
@@ -83,7 +83,7 @@
 <li class="nav-item">
   
   
-<a href="../../packages/"><span class="nav-title">Ranim Packages</span></a>
+<a href="../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
 
 
   
@@ -94,7 +94,7 @@
 <li class="nav-item">
   
   
-<a href="../../cli/"><span class="nav-title">命令行入口</span></a>
+<a href="../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
 
 
   
@@ -102,46 +102,35 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">理解 Ranim</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../understand/core/"><span class="nav-title">核心概念</span></a>
+<a href="../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 核心概念"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
   
   
-<a href="../../understand/core/anim/"><span class="nav-title">动画系统</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../understand/core/extract/"><span class="nav-title">完整求值帧与渲染提取</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../understand/core/transformed/"><span class="nav-title">Transformed&lt;T&gt;</span></a>
+<a href="../../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
 
 
   
@@ -156,18 +145,8 @@
 
 <li class="nav-item">
   
-  <div class="nav-label">
-<a href="../../understand/rendering/"><span class="nav-title">渲染表示与物件插件</span></a>
-
-</div>
-  <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle 渲染表示与物件插件"></summary>
-    <ul class="nav-children">
-
-<li class="nav-item">
   
-  
-<a href="../../understand/rendering/vitem/"><span class="nav-title">RenderVItem</span></a>
+<a href="../../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
 
 
   
@@ -178,7 +157,61 @@
 <li class="nav-item">
   
   
-<a href="../../understand/rendering/mesh_item/"><span class="nav-title">RenderMeshItem</span></a>
+<a href="../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
 
 
   
@@ -191,33 +224,18 @@
 
 
 
-<li class="nav-part"><span role="heading" aria-level="2">KDL</span></li>
-
-
-
-<li class="nav-item">
-  
-  
-<a href="../../kdl/"><span class="nav-title">KDL</span></a>
-
-
-  
-</li>
-
-
-
-<li class="nav-part"><span role="heading" aria-level="2">Items</span></li>
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
 
 
 
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../"><span class="nav-title">Items</span></a>
+<a href="../"><span class="nav-title">内置物件（ranim-items）</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Items"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -234,11 +252,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="./" aria-current="page"><span class="nav-title">VItem 类</span></a>
+<a href="./" aria-current="page"><span class="nav-title">VItem 矢量族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle VItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -255,7 +273,7 @@
 <li class="nav-item">
   
   
-<a href="geometry/"><span class="nav-title">几何构造器</span></a>
+<a href="geometry/"><span class="nav-title">几何原语与锚点</span></a>
 
 
   
@@ -266,7 +284,7 @@
 <li class="nav-item">
   
   
-<a href="svg/"><span class="nav-title">SvgItem</span></a>
+<a href="svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
 
 
   
@@ -277,7 +295,7 @@
 <li class="nav-item">
   
   
-<a href="text/"><span class="nav-title">文字物件</span></a>
+<a href="text/"><span class="nav-title">文字与公式物件</span></a>
 
 
   
@@ -293,11 +311,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../mesh/"><span class="nav-title">MeshItem 类</span></a>
+<a href="../mesh/"><span class="nav-title">MeshItem 网格族</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle MeshItem 类"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -314,7 +332,7 @@
 <li class="nav-item">
   
   
-<a href="../mesh/surface/"><span class="nav-title">Surface</span></a>
+<a href="../mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
 
 
   
@@ -325,7 +343,18 @@
 <li class="nav-item">
   
   
-<a href="../mesh/sphere/"><span class="nav-title">Sphere</span></a>
+<a href="../mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
 
 
   
@@ -338,6 +367,17 @@
 
 </ul>
   </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
   
 </li>
 
@@ -436,14 +476,14 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Items</a></li><li><span aria-current="page">VItem 类</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">内置物件（ranim-items）</a></li><li><span aria-current="page">VItem 矢量族</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-%E7%B1%BB">VItem 类</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-%E7%9F%A2%E9%87%8F%E6%97%8F">VItem 矢量族</a></li><li data-level="2"><a data-outline-link href="#%E5%AE%B6%E6%97%8F%E6%88%90%E5%91%98%E4%B8%8E%E9%80%89%E7%94%A8%E5%BB%BA%E8%AE%AE">家族成员与选用建议</a></li></ol>
       </details>
       
-      <article class="prose"><section id="vitem-类"><h1>VItem 类</h1><blockquote><p>[!caution] ai 生成，可能叙事逻辑和表述并不是很好，仅供参考。</p></blockquote><p><code>ranim_items::vitem</code> 模块：矢量物件。这类物件的点本来就是三维点，可以任意 摆放、旋转在 3D 空间中；只是渲染时假设单个 item 的所有点共面，实际渲染的 是它在投影平面上的投影（共面时投影即其本身），语义细节见 渲染表示的 <a href="../../understand/rendering/vitem/">VItem</a>。</p><p>成员：</p><ul><li><a href="vitem/">VItem</a> — 核心类型：二次贝塞尔路径 + 描边/填充，所有同类物件 最终都转化为它。</li><li><a href="geometry/">几何构造器</a> — <code>Circle</code>、<code>Square</code>、<code>Arc</code> 等数据 struct， 可直接 <code>VItem::from(...)</code>。</li><li><a href="svg/">SvgItem</a> — 从 SVG 构造。</li><li><a href="text/">文字物件</a> — <code>TextItem</code> / <code>TypstText</code>（<code>typst</code> feature）。</li></ul></section></article>
+      <article class="prose"><section id="vitem-矢量族"><h1>VItem 矢量族</h1><p><code>ranim_items::vitem</code> 模块提供所有基于二维轮廓与二次贝塞尔路径的矢量物件。</p><p>虽然矢量图形本质上是平面路径，但它们的控制点与外挂变换都位于完整的三维空间中，可以任意摆放、倾斜或与三维网格穿插遮挡（渲染原理见 <a href="../../understand/render/vitem/">内置管线剖析：RenderVItem</a>）。</p><section id="家族成员与选用建议"><h2>家族成员与选用建议</h2><ul><li><strong><a href="vitem/"><code>VItem</code></a></strong> —— 通用二次贝塞尔矢量路径，支持逐段颜色/线宽、部分截取（<code>Create</code> / <code>Write</code>）与异构形状自动对齐（<code>Morph</code>）。当你需要把圆变成正方形，或使用手写描边动画时，统一通过 <code>VItem::from(...)</code> 转为 <code>VItem</code>。</li><li><strong><a href="geometry/">几何原语与锚点</a></strong> —— <code>Circle</code>、<code>Arc</code>、<code>ArcBetweenPoints</code>、<code>Ellipse</code>、<code>EllipticArc</code>、<code>Square</code>、<code>Rectangle</code>、<code>RegularPolygon</code>、<code>Parallelogram</code>、<code>Line</code>。语义清晰、构造轻量；如果动画只涉及同类型参数变化（如圆半径缩放）、淡入淡出或刚体位姿移动（包裹 <code>Transformed</code>），直接保留原语类型即可，无需提前转为 <code>VItem</code>。</li><li><strong><a href="svg/"><code>SvgItem</code> 与场景树 <code>Node</code></a></strong> —— 解析 SVG 字符串生成保留 <code>&lt;g&gt;</code> 层级与元素 ID 的矢量放置树，支持 <notist-components-typst-math notist-content="inline" data-props="{&quot;text&quot;:&quot;O(1)&quot;}" notist-text="O(1)"></notist-components-typst-math> 整树移动旋转与按 ID 局部改色。</li><li><strong><a href="text/">文字与公式物件</a></strong>（需 <code>typst</code> feature）—— 单行字体排版 <code>TextItem</code> 与完整数学公式/代码高亮排版 <code>TypstText</code>（内置字符级 diff 对齐，可直接做公式推导 <code>Morph</code>）。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../camera/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">CameraFrame</span></a>
@@ -453,11 +493,11 @@
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-%E7%B1%BB">VItem 类</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-%E7%9F%A2%E9%87%8F%E6%97%8F">VItem 矢量族</a></li><li data-level="2"><a data-outline-link href="#%E5%AE%B6%E6%97%8F%E6%88%90%E5%91%98%E4%B8%8E%E9%80%89%E7%94%A8%E5%BB%BA%E8%AE%AE">家族成员与选用建议</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
   </div>
-  
+  <script type="module" src="../../_notist/components.js"></script>
 </body>
 </html>
