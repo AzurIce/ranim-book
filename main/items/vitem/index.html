@@ -200,7 +200,7 @@
 <li class="nav-item">
   
   
-<a href="../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+<a href="../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVPath / RenderVStyle</span></a>
 
 
   
@@ -211,7 +211,7 @@
 <li class="nav-item">
   
   
-<a href="../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
+<a href="../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMesh / RenderMStyle</span></a>
 
 
   
@@ -483,11 +483,11 @@
         <ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-%E7%9F%A2%E9%87%8F%E6%97%8F">VItem 矢量族</a></li><li data-level="2"><a data-outline-link href="#%E5%AE%B6%E6%97%8F%E6%88%90%E5%91%98%E4%B8%8E%E9%80%89%E7%94%A8%E5%BB%BA%E8%AE%AE">家族成员与选用建议</a></li></ol>
       </details>
       
-      <article class="prose"><section id="vitem-矢量族"><h1>VItem 矢量族</h1><p><code>ranim_items::vitem</code> 模块提供所有基于二维轮廓与二次贝塞尔路径的矢量物件。</p><p>虽然矢量图形本质上是平面路径，但它们的控制点与外挂变换都位于完整的三维空间中，可以任意摆放、倾斜或与三维网格穿插遮挡（渲染原理见 <a href="../../understand/render/vitem/">内置管线剖析：RenderVItem</a>）。</p><section id="家族成员与选用建议"><h2>家族成员与选用建议</h2><ul><li><strong><a href="vitem/"><code>VItem</code></a></strong> —— 通用二次贝塞尔矢量路径，支持逐段颜色/线宽、部分截取（<code>Create</code> / <code>Write</code>）与异构形状自动对齐（<code>Morph</code>）。当你需要把圆变成正方形，或使用手写描边动画时，统一通过 <code>VItem::from(...)</code> 转为 <code>VItem</code>。</li><li><strong><a href="geometry/">几何原语与锚点</a></strong> —— <code>Circle</code>、<code>Arc</code>、<code>ArcBetweenPoints</code>、<code>Ellipse</code>、<code>EllipticArc</code>、<code>Square</code>、<code>Rectangle</code>、<code>RegularPolygon</code>、<code>Parallelogram</code>、<code>Line</code>。语义清晰、构造轻量；如果动画只涉及同类型参数变化（如圆半径缩放）、淡入淡出或刚体位姿移动（包裹 <code>Transformed</code>），直接保留原语类型即可，无需提前转为 <code>VItem</code>。</li><li><strong><a href="svg/"><code>SvgItem</code> 与场景树 <code>Node</code></a></strong> —— 解析 SVG 字符串生成保留 <code>&lt;g&gt;</code> 层级与元素 ID 的矢量放置树，支持 <notist-typst-93fe1f7d-math notist-content="inline" notist-text="O(1)"></notist-typst-93fe1f7d-math> 整树移动旋转与按 ID 局部改色。</li><li><strong><a href="text/">文字与公式物件</a></strong>（需 <code>typst</code> feature）—— 单行字体排版 <code>TextItem</code> 与完整数学公式/代码高亮排版 <code>TypstText</code>（内置字符级 diff 对齐，可直接做公式推导 <code>Morph</code>）。</li></ul></section></section></article>
+      <article class="prose"><section id="vitem-矢量族"><h1>VItem 矢量族</h1><p><code>ranim_items::vitem</code> 模块提供所有基于二维轮廓与二次贝塞尔路径的矢量物件。</p><p>虽然矢量图形本质上是平面路径，但它们的控制点与外挂变换都位于完整的三维空间中，可以任意摆放、倾斜或与三维网格穿插遮挡（渲染原理见 <a href="../../understand/render/vitem/">内置管线剖析：<code>RenderVPath</code> 与 <code>RenderVStyle</code></a>）。</p><section id="家族成员与选用建议"><h2>家族成员与选用建议</h2><ul><li><strong><a href="vitem/"><code>VItem</code>（<code>VPath</code> + <code>VStyled&lt;T&gt;</code>）</a></strong> —— 纯几何路径 <code>VPath</code> 与可组合样式 <code>VStyle</code> / <code>VStyled&lt;T&gt;</code>，别名 <code>VItem = VStyled&lt;VPath&gt;</code> 支持逐段颜色/线宽、部分截取（<code>Create</code> / <code>Write</code>）与异构形状自动对齐（<code>Morph</code>）。当你需要把圆变成正方形，或使用手写描边动画时，通过 <code>VItem::from(...)</code> 转为 <code>VItem</code>。</li><li><strong><a href="geometry/">几何原语与锚点</a></strong> —— <code>Circle</code>、<code>Arc</code>、<code>ArcBetweenPoints</code>、<code>Ellipse</code>、<code>EllipticArc</code>、<code>Square</code>、<code>Rectangle</code>、<code>RegularPolygon</code>、<code>Parallelogram</code>、<code>Polygon</code>、<code>Line</code> 共 11 种纯几何原语。语义清晰、构造轻量；搭配 <code>.vstyled()</code> 附加样式、搭配 <code>.transformed(...)</code> 附加位姿即可直接渲染并支持同类型参数 <code>Morph</code>，无需提前展开为 <code>VItem</code>。</li><li><strong><a href="svg/"><code>SvgItem</code> 与场景树 <code>Node</code></a></strong> —— 解析 SVG 字符串生成保留 <code>&lt;g&gt;</code> 层级与元素 ID 的矢量放置树，支持 <notist-typst-93fe1f7d-math notist-content="inline" notist-text="O(1)"></notist-typst-93fe1f7d-math> 整树移动旋转与按 ID 局部改色。</li><li><strong><a href="text/">文字与公式物件</a></strong>（需 <code>typst</code> feature）—— 单行字体排版 <code>TextItem</code> 与完整数学公式/代码高亮排版 <code>TypstText</code>（内置字符级 diff 对齐，可直接做公式推导 <code>Morph</code>）。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../camera/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">CameraFrame</span></a>
-        <a rel="next" href="vitem/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">VItem</span></a>
+        <a rel="next" href="vitem/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">VItem（VPath + VStyled&lt;T&gt;）</span></a>
       </nav>
       
     </main>

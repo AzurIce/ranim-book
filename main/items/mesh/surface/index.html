@@ -200,7 +200,7 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVItem</span></a>
+<a href="../../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVPath / RenderVStyle</span></a>
 
 
   
@@ -211,7 +211,7 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMeshItem</span></a>
+<a href="../../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMesh / RenderMStyle</span></a>
 
 
   
@@ -502,10 +502,10 @@
     <span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">YELLOW_C</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
 <span class="z-punctuation z-section z-group z-end z-rust">]</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
 <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_smooth_normals</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><section id="核心特性与方法"><h2>核心特性与方法</h2><ul><li><strong>局部坐标保持原样</strong>：<code>vertices</code> 按行主序存储（下标 <code>i * nv + j</code> 对应第 <code>i</code> 个 <code>u</code> 采样与第 <code>j</code> 个 <code>v</code> 采样），不会对采样结果做隐式的自动居中。若要在场景中整体摆放曲面，使用 <code>wave_surface.transformed(Translation(...))</code> 外挂位姿。</li><li><p><strong>着色与法线控制</strong>：</p><ul><li><code>with_fill_by_z(&amp;[(color, z_val), ...])</code>：根据每个顶点的 <code>z</code> 坐标在按升序排列的色阶表之间线性插值着色（非常适合地形与函数图像，见 <code>examples/perlin_terrain</code>）；</li><li><code>with_vertex_colors(colors)</code> / <code>set_fill_color(color)</code>：逐顶点自定义或统一纯色；</li><li><code>with_smooth_normals()</code> / <code>update_smooth_normals(&amp;mut self)</code>：计算平滑法线（若在自定义求值器中动态修改了 <code>surface.vertices</code>，调用 <code>update_smooth_normals()</code> 即可刷新光照法线，见 <code>examples/cloth_wrap</code>）。</li></ul></li><li><strong>渲染与转换</strong>：默认的 <code>MeshItemPlugin</code> 已直接支持裸 <code>Surface</code> 的提取；若要与其他非参数网格做不同分辨率的 <code>Morph</code> 变形，通过 <code>MeshItem::from(surface)</code> 转为通用 <code>MeshItem</code>。</li></ul></section></section></article>
+</span></code></pre><section id="核心特性与方法"><h2>核心特性与方法</h2><ul><li><strong>局部坐标保持原样</strong>：<code>vertices</code> 按行主序存储（下标 <code>i * nv + j</code> 对应第 <code>i</code> 个 <code>u</code> 采样与第 <code>j</code> 个 <code>v</code> 采样），不会对采样结果做隐式的自动居中。若要在场景中整体摆放曲面，使用 <code>wave_surface.transformed(Translation(...))</code> 外挂位姿。</li><li><p><strong>着色与法线控制</strong>：</p><ul><li><code>with_fill_by_z(&amp;[(color, z_val), ...]) -&gt; MStyled&lt;Surface&gt;</code>：根据每个顶点的 <code>z</code> 坐标在按升序排列的色阶表之间线性插值着色并包裹为 <code>MStyled&lt;Surface&gt;</code>（非常适合地形与函数图像，见 <code>examples/perlin_terrain</code>）；</li><li><code>with_vertex_colors(colors) -&gt; MStyled&lt;Surface&gt;</code> 或 <code>.mstyled().with_color(color)</code>：逐顶点自定义或统一纯色；</li><li><code>with_smooth_normals()</code> / <code>update_smooth_normals(&amp;mut self)</code>：计算平滑法线（<code>MStyled&lt;Surface&gt;</code> 同样支持链式 <code>.with_smooth_normals()</code>；若在自定义求值器中动态修改了 <code>surface.vertices</code>，调用 <code>update_smooth_normals()</code> 即可刷新光照法线，见 <code>examples/cloth_wrap</code>）。</li></ul></li><li><strong>渲染与转换</strong>：默认的 <code>MeshItemPlugin</code> 已直接支持裸 <code>Surface</code> 的提取；若要与其他非参数网格做不同分辨率的 <code>Morph</code> 变形，通过 <code>MeshItem::from(surface)</code> 转为通用 <code>MeshItem</code>。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
-        <a rel="prev" href="../mesh_item/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">MeshItem</span></a>
+        <a rel="prev" href="../mesh_item/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">MeshItem（Mesh + MStyled&lt;T&gt;）</span></a>
         <a rel="next" href="../sphere/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Sphere 球体</span></a>
       </nav>
       
