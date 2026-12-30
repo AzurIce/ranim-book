@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../status.css">
   <link rel="stylesheet" href="../_notist/highlight.css">
   <script src="../book.js" defer></script>
-  <link rel="stylesheet" href="../version-select.css">
+  <link rel="stylesheet" href="../version-select.css"><link rel="stylesheet" href="../item-tree.css">
   <script src="../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -483,7 +490,7 @@
         <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%89%A9%E4%BB%B6-ranim-items">内置物件（ranim-items）</a></li><li data-level="2"><a data-outline-link href="#%E6%A8%A1%E5%9D%97%E7%BB%84%E6%88%90%E4%B8%8E%E8%83%BD%E5%8A%9B%E7%9F%A9%E9%98%B5">模块组成与能力矩阵</a></li><li data-level="2"><a data-outline-link href="#%E8%B0%83%E8%AF%95%E8%BE%85%E5%8A%A9-visualizeaabbitem-t">调试辅助：VisualizeAabbItem&lt;T&gt;</a></li></ol>
       </details>
       
-      <article class="prose"><section id="内置物件-ranim-items"><h1>内置物件（<code>ranim-items</code>）</h1><p><code>ranim-items</code> 提供编写动画时直接使用的内置物件类型（默认随 <code>ranim</code> 的 <code>items</code> feature 启用，重导出在 <code>ranim::items</code>）。</p><p>与渲染世界的 GPU 组件不同，内置逻辑物件统一使用双精度 <strong><code>f64</code>（<code>DVec3</code> / <code>DAffine3</code>）</strong> 描述几何，并实现了对应的动画能力 Trait，可直接通过 <code>anim</code> / <code>anim_ref</code> / <code>anim_mut</code> 绑定到 <a href="../anims/">内置动画配方</a>。</p><section id="模块组成与能力矩阵"><h2>模块组成与能力矩阵</h2><table><thead><tr><th>物件 / 家族</th><th>模块路径</th><th>几何空间与变换吸收（<code>ApplyTransform</code>）</th><th>原生支持的常用配方</th><th>默认 <code>RanimItemsPlugin</code> 覆盖</th></tr></thead><tbody><tr><td><strong><a href="camera/"><code>CameraFrame</code></a></strong></td><td><code>items::camera</code></td><td>视图/投影参数（吸收 <code>DAffine3</code>）</td><td><code>Morph</code>、<code>Orbit</code></td><td>裸 <code>CameraFrame</code></td></tr><tr><td><strong><a href="vitem/vitem/"><code>VItem</code></a></strong></td><td><code>items::vitem</code></td><td>二次贝塞尔路径（吸收 <code>DAffine3</code>）</td><td><code>Fade*</code>、<code>Morph</code>、<code>Create</code>/<code>UnCreate</code>、<code>Write</code>/<code>Unwrite</code>、<code>Rotate</code></td><td>裸 <code>VItem</code> 与 <code>Vec&lt;VItem&gt;</code></td></tr><tr><td><strong><a href="vitem/geometry/">几何原语</a></strong></td><td><code>items::vitem::geometry</code></td><td>规范局部原语用 <code>Transformed</code> 定位；<code>Polygon</code>/<code>Line</code>/<code>Parallelogram</code> 吸收 <code>DAffine3</code>，<code>ArcBetweenPoints</code> 吸收 <code>Similarity</code></td><td>全部实现 <code>Interpolatable</code> + <code>Opacity</code>（支持 <code>Fade*</code>）；同型 <code>Square</code>/<code>Rectangle</code>/<code>RegularPolygon</code>/<code>Polygon</code> 支持 <code>Morph</code>；<code>Write</code>/<code>Create</code> 需先转 <code>VItem</code></td><td>全部 10 种裸原语类型</td></tr><tr><td><strong><a href="vitem/svg/"><code>SvgItem</code> / <code>Node</code></a></strong></td><td><code>items::vitem::svg</code><code>items::hierarchy</code></td><td>层级放置树（<code>SvgItem</code> 吸收 <code>DAffine3</code>；<code>Node</code> 包裹 <code>Transformed</code> 定位）</td><td>原生支持 <code>Fade*</code>、<code>Create</code>、<code>Write</code> 与 <code>Morph</code></td><td><code>VItemPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="vitem/text/"><code>TextItem</code> / <code>TypstItem</code></a></strong></td><td><code>items::vitem::{text, typst}</code>（需 <code>typst</code> feature）</td><td><code>TextItem</code> 为规范局部原语；<code>TypstItem</code> 吸收 <code>DAffine3</code></td><td>两者均原生支持 <code>Fade*</code>、<code>Create</code>、<code>Write</code> 与 <strong><code>Morph</code></strong>（<code>TypstItem</code> 额外支持 <code>&lt;label&gt;</code> 优先配对）</td><td><code>VItemPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="mesh/mesh_item/"><code>MeshItem</code></a></strong></td><td><code>items::mesh</code></td><td>三维三角网格（吸收 <code>DAffine3</code> 并逆转置更新法线）</td><td><code>Fade*</code>、<code>Morph</code>、<code>Rotate</code></td><td>裸 <code>MeshItem</code></td></tr><tr><td><strong><a href="mesh/surface/"><code>Surface</code></a> / <a href="mesh/sphere/"><code>Sphere</code></a></strong></td><td><code>items::mesh</code></td><td><code>Surface</code> 吸收 <code>DAffine3</code>；<code>Sphere</code> 为规范局部原语</td><td>同分辨率 <code>Surface</code> / <code>Sphere</code> 支持参数级 <code>Fade*</code>（拓扑变形转 <code>MeshItem</code> 后 <code>Morph</code>）</td><td>裸 <code>Surface</code> 与 <code>Sphere</code></td></tr><tr><td><strong><a href="mesh/gltf/"><code>GltfTree</code></a></strong></td><td><code>items::mesh::gltf</code>（需 <code>gltf</code> feature）</td><td><code>Node&lt;MeshItem&gt;</code> 层级网格树</td><td>整树或单节点 <code>Transformed</code> 位姿插值、<code>Fade*</code>、<code>Morph</code></td><td>需为输出的树类型注册 <code>ExtractPlugin</code></td></tr></tbody></table></section><section id="调试辅助-visualizeaabbitem-t"><h2>调试辅助：<code>VisualizeAabbItem&lt;T&gt;</code></h2><p><code>ranim_items::debug::VisualizeAabbItem&lt;T&gt;(pub T)</code> 可包裹任意实现了 <code>Aabb + Extract</code> 的物件：提取时除了正常绘制内部物件外，还会自动根据 <code>aabb()</code> 追加一个黄色线框矩形，方便在调试排版或锚点时直观查看包围盒边界（需为 <code>VisualizeAabbItem&lt;T&gt;</code> 注册 <code>ExtractPlugin</code>，示例见仓库 <code>examples/aabb</code>）。</p></section></section></article>
+      <article class="prose"><section id="内置物件-ranim-items"><h1>内置物件（<code>ranim-items</code>）</h1><p><code>ranim-items</code> 提供编写动画时直接使用的内置物件与修饰器（默认随 <code>ranim</code> 的 <code>items</code> feature 启用，重导出在 <code>ranim::items</code>）。</p><p>与渲染世界的 GPU 组件不同，内置逻辑物件统一使用双精度 <strong><code>f64</code>（<code>DVec3</code> / <code>DAffine3</code>）</strong> 描述几何，并实现了对应的动画能力 Trait，可直接通过 <code>anim</code> / <code>anim_ref</code> / <code>anim_mut</code> 绑定到 <a href="../anims/">内置动画配方</a>。所有内置物件、容器（<code>Vec</code>、元组、<code>Node</code>）与修饰器（<code>Transformed</code>、<code>VStyled</code>、<code>MStyled</code>、<code>Billboard</code>）均通过 <code>Lower</code> 自动拍平，由默认的 <code>RanimItemsPlugin</code>（及渲染底座自带的 <code>WorldTransform</code> / <code>ClearColorPlugin</code>）开箱即用渲染。</p><section id="模块组成与能力矩阵"><h2>模块组成与能力矩阵</h2><table><thead><tr><th>物件 / 修饰器</th><th>模块路径</th><th>几何空间与变换吸收（<code>ApplyTransform</code>）</th><th>原生支持的常用配方 / 用法</th><th>默认渲染覆盖</th></tr></thead><tbody><tr><td><strong><a href="camera/"><code>CameraFrame</code></a></strong></td><td><code>items::camera</code>（prelude）</td><td>视图/投影参数（吸收 <code>DAffine3</code>）</td><td><code>Morph</code>、<code>Orbit</code>、外挂 <code>Transformed</code> / <code>.with_scope(...)</code></td><td><code>CameraFramePlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="modifiers/"><code>Billboard&lt;T&gt;</code></a></strong></td><td><code>items::billboard</code>（prelude）</td><td>朝向相机修饰器（<code>ViewPlane</code> / <code>Spherical</code> / <code>Cylindrical</code>），切分内外变换</td><td><code>.billboard()</code> / <code>.billboard_with(mode)</code>、时间线 <code>.with_scope(mode)</code></td><td><code>BillboardPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="modifiers/"><code>ClearColor</code></a></strong></td><td><code>core::color</code>（prelude）</td><td>全局帧背景清屏色（按 <code>SceneOrder</code> alpha-over 合成）</td><td><code>.show()</code>、<code>Morph</code>、<code>FadeIn</code> / <code>FadeOut</code>、<code>ClearColor::TRANSPARENT</code></td><td><code>ClearColorPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="vitem/vitem/"><code>VItem</code></a></strong></td><td><code>items::vitem</code></td><td><code>VStyled&lt;VPath&gt;</code> 二次贝塞尔路径（吸收 <code>DAffine3</code>），支持虚线与像素线宽</td><td><code>Fade*</code>、<code>Morph</code>、<code>Create</code>/<code>UnCreate</code>、<code>Write</code>/<code>Unwrite</code>、<code>Rotate</code></td><td><code>VItemPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="vitem/geometry/">几何原语</a></strong></td><td><code>items::vitem::geometry</code></td><td>规范局部原语用 <code>Transformed</code> 定位；<code>Polygon</code>/<code>Line</code>/<code>Parallelogram</code> 吸收 <code>DAffine3</code>，<code>ArcBetweenPoints</code> 吸收 <code>Similarity</code></td><td>全部 11 种原语支持参数插值与 <code>.vstyled()</code>；<code>Write</code>/<code>Create</code> 需先转 <code>VItem</code></td><td>全部 11 种原语自动降级到 <code>VPath</code></td></tr><tr><td><strong><a href="vitem/svg/"><code>SvgItem</code> / <code>Node</code></a></strong></td><td><code>items::vitem::svg</code><code>items::hierarchy</code></td><td>层级放置树（<code>SvgItem</code> 吸收 <code>DAffine3</code>；<code>Node</code> 包裹 <code>Transformed</code> 定位）</td><td>原生支持 <code>Fade*</code>、<code>Create</code>、<code>Write</code> 与 <code>Morph</code></td><td><code>VItemPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="vitem/text/"><code>TextItem</code> / <code>TypstItem</code></a></strong></td><td><code>items::vitem::{text, typst}</code>（需 <code>typst</code> feature）</td><td><code>TextItem</code> 为规范局部原语；<code>TypstItem</code> 吸收 <code>DAffine3</code></td><td>两者均原生支持 <code>Fade*</code>、<code>Create</code>、<code>Write</code> 与 <strong><code>Morph</code></strong>（<code>TypstItem</code> 支持 <code>&lt;label&gt;</code> 优先配对）</td><td><code>VItemPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="mesh/mesh_item/"><code>MeshItem</code></a></strong></td><td><code>items::mesh</code></td><td><code>MStyled&lt;Mesh&gt;</code> 三维三角网格（吸收 <code>DAffine3</code> 并逆转置更新法线），支持 <code>flat_shading</code></td><td><code>Fade*</code>、<code>Morph</code>、<code>Rotate</code></td><td><code>MeshItemPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="mesh/surface/"><code>Surface</code></a> / <a href="mesh/sphere/"><code>Sphere</code></a></strong></td><td><code>items::mesh</code></td><td><code>Surface</code> 吸收 <code>DAffine3</code>；<code>Sphere</code> 为规范局部原语（默认解析平滑法线）</td><td>支持 <code>.mstyled()</code>、参数插值与 <code>Fade*</code>（拓扑变形转 <code>MeshItem</code> 后 <code>Morph</code>）</td><td><code>MeshItemPlugin</code> 自动覆盖</td></tr><tr><td><strong><a href="mesh/gltf/"><code>GltfTree</code></a></strong></td><td><code>items::mesh::gltf</code>（需 <code>gltf</code> feature）</td><td><code>Node&lt;MeshItem&gt;</code> 层级网格树（自动 Y-up 转 Z-up）</td><td>整树或单节点 <code>Transformed</code> 位姿插值、<code>.with_scope(...)</code>、<code>Fade*</code>、<code>Morph</code></td><td><code>MeshItemPlugin</code> 自动覆盖（零注册）</td></tr></tbody></table></section><section id="调试辅助-visualizeaabbitem-t"><h2>调试辅助：<code>VisualizeAabbItem&lt;T&gt;</code></h2><p><code>ranim_items::debug::VisualizeAabbItem&lt;T&gt;(pub T)</code> 可包裹任意实现了 <code>Aabb + Lower</code> 的物件：降级时除了正常展开内部物件外，还会自动根据 <code>aabb()</code> 追加一个黄色线框矩形（空几何时安全跳过），无需任何 <code>RenderSetup</code> 注册即可在画面中直观查看包围盒边界（示例见仓库 <code>examples/aabb</code>）。</p></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../understand/render/mesh_item/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">内置管线剖析：RenderMesh 与 RenderMStyle</span></a>

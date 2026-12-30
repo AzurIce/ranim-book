@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../../status.css">
   <link rel="stylesheet" href="../../../_notist/highlight.css">
   <script src="../../../book.js" defer></script>
-  <link rel="stylesheet" href="../../../version-select.css">
+  <link rel="stylesheet" href="../../../version-select.css"><link rel="stylesheet" href="../../../item-tree.css">
   <script src="../../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../../../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../../../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../../../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -480,7 +487,7 @@
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-vpath-vstyled-t">VItem（VPath + VStyled&lt;T&gt;）</a></li><li data-level="2"><a data-outline-link href="#1-%E4%BA%8C%E6%AC%A1%E8%B4%9D%E5%A1%9E%E5%B0%94%E7%82%B9%E5%88%97%E4%B8%8E-pathbuilder">1. 二次贝塞尔点列与 PathBuilder</a></li><li data-level="2"><a data-outline-link href="#2-%E5%B9%B3%E9%9D%A2%E6%B3%95%E5%90%91%E7%BA%A6%E5%AE%9A">2. 平面法向约定</a></li><li data-level="2"><a data-outline-link href="#3-%E5%AE%8C%E6%95%B4%E7%9A%84%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%8F%98%E6%8D%A2%E8%83%BD%E5%8A%9B">3. 完整的动画与变换能力</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-vpath-vstyled-t">VItem（VPath + VStyled&lt;T&gt;）</a></li><li data-level="2"><a data-outline-link href="#1-%E4%BA%8C%E6%AC%A1%E8%B4%9D%E5%A1%9E%E5%B0%94%E7%82%B9%E5%88%97%E4%B8%8E-pathbuilder">1. 二次贝塞尔点列与 PathBuilder</a></li><li data-level="2"><a data-outline-link href="#2-%E8%99%9A%E7%BA%BF%E6%8F%8F%E8%BE%B9-%E5%83%8F%E7%B4%A0%E7%BA%BF%E5%AE%BD%E4%B8%8E%E5%A1%AB%E5%85%85%E8%A7%84%E5%88%99">2. 虚线描边、像素线宽与填充规则</a></li><li data-level="3"><a data-outline-link href="#gpu-%E8%99%9A%E7%BA%BF%E6%8F%8F%E8%BE%B9-strokedash-%E4%B8%8E-dashcap">GPU 虚线描边（StrokeDash 与 DashCap）</a></li><li data-level="3"><a data-outline-link href="#%E5%B1%8F%E5%B9%95%E5%83%8F%E7%B4%A0%E7%BA%BF%E5%AE%BD-strokewidthunit-pixels">屏幕像素线宽（StrokeWidthUnit::Pixels）</a></li><li data-level="3"><a data-outline-link href="#%E5%A1%AB%E5%85%85%E8%A7%84%E5%88%99-fillrule">填充规则（FillRule）</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B9%B3%E9%9D%A2%E6%B3%95%E5%90%91%E7%BA%A6%E5%AE%9A">3. 平面法向约定</a></li><li data-level="2"><a data-outline-link href="#4-%E5%AE%8C%E6%95%B4%E7%9A%84%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%8F%98%E6%8D%A2%E8%83%BD%E5%8A%9B">4. 完整的动画与变换能力</a></li></ol>
       </details>
       
       <article class="prose"><section id="vitem-vpath-vstyled-t"><h1><code>VItem</code>（<code>VPath</code> + <code>VStyled&lt;T&gt;</code>）</h1><p>矢量族将纯几何路径与样式解耦：<code>VPath</code> 仅存二次贝塞尔点列，<code>VStyle</code> 持有样式并作为 <code>LowerScope</code> 修改器由 <code>VStyled&lt;T&gt;</code> 附加到任意原语、路径或容器上。<code>ranim_items::vitem::VItem</code> 是 <code>VStyled&lt;VPath&gt;</code> 的类型别名，任何几何原语或 <code>VStyled&lt;Shape&gt;</code> 都可以通过 <code>VItem::from(...)</code> 转换为它：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">VPath</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
@@ -491,6 +498,7 @@
     <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">normal</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Option</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>DVec3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,               <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 局部投影平面法向；None 时渲染期自动推导
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">fill_rule</span><span class="z-punctuation z-separator z-type z-rust">:</span> FillRule,                 <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> NonZero（默认）/ EvenOdd
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">stroke_width_unit</span><span class="z-punctuation z-separator z-type z-rust">:</span> StrokeWidthUnit,  <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> World（默认）/ Pixels
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">stroke_dash</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Option</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>StrokeDash<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,     <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 可选的 GPU 虚线描边模式（不影响填充）
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">stroke_widths</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust">PointVec<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Width<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,      <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> SmallVec&lt;[Width; 1]&gt;：单值栈上内联，多值逐锚点
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">stroke_rgbas</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust">PointVec<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Rgba<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,        <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> SmallVec&lt;[Rgba; 1]&gt;
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">fill_rgbas</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust">PointVec<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Rgba<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,          <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> SmallVec&lt;[Rgba; 1]&gt;
@@ -522,7 +530,28 @@ builder
         <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_stroke_width</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">03</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
         <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_fill_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">BLUE_C</span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_alpha</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">4</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><p>样式通道（<code>stroke_widths</code>、<code>stroke_rgbas</code>、<code>fill_rgbas</code>）底层均为 <code>PointVec&lt;T&gt;(SmallVec&lt;[T; 1]&gt;)</code>：单一颜色或线宽（<code>len == 1</code>，默认描边宽度 <code>DEFAULT_STROKE_WIDTH = 0.02</code>、白色描边、透明填充）直接栈上内联零堆分配；需要渐变色或可变线宽时再存入多元素逐锚点数组，渲染时自动按段数（<code>vpoints.len().div_ceil(2)</code>）展开。</p><p>常用固有方法：</p><ul><li><code>vpoints()</code> / <code>vpoints_mut()</code>：借用底层 <code>VPointVec</code>；</li><li><code>close()</code>：若首尾未闭合，追加直线段闭合路径；</li><li><code>put_start_and_end_on(start, end)</code>：通过旋转与缩放将路径首尾精确对齐到给定的两个三维点；</li><li><code>with_normal(n)</code> / <code>set_normal(n)</code>：显式覆盖局部投影平面法向；</li><li><code>shrink()</code>：将所有控制点坍缩到包围盒中心。</li></ul></section><section id="2-平面法向约定"><h2>2. 平面法向约定</h2><p>渲染 <code>VItem</code> 时要求同一路径的控制点共面。<strong>绝大多数情况下保持默认的 <code>normal: None</code> 即可</strong>：</p><ul><li>为 <code>None</code> 时，渲染阶段每次直接从当前帧的控制点推导平面法向，两个不同朝向平面之间的 <code>Morph</code> 中间帧法向始终贴合当前点集；</li><li>仅当所有点共线或重合导致法向存在旋转自由度歧义，或者你有意将非共面 3D 点集投影到特定平面时，才使用 <code>with_normal(...)</code> 显式指定。</li></ul></section><section id="3-完整的动画与变换能力"><h2>3. 完整的动画与变换能力</h2><p><code>VItem</code> 实现了矢量动画所需的全套核心 Trait：</p><ul><li><strong>任意形状变形（<code>Morph</code>）</strong>：<code>VPointVec</code> 与 <code>PointVec</code> 实现了子路径感知的 <code>Alignable</code> 与 <code>Interpolatable</code>——即使正方形只有 4 段而圆有 8 段，或两端包含不同数量的子路径，构建 <code>Morph</code> 时也会自动细分补齐并平滑过渡；</li><li><strong>描边生长与书写（<code>Create</code> / <code>UnCreate</code> / <code>Write</code> / <code>Unwrite</code>）</strong>：实现了 <code>Partial</code>、<code>Empty</code>、<code>FillColor</code>、<code>StrokeColor</code>、<code>StrokeWidth</code>；</li><li><strong>仿射空间变换（<code>ApplyTransform&lt;G&gt;</code>）</strong>：可直接调用 <code>.shift(...)</code>、<code>.rotate_on_axis(...)</code>、<code>.scale(...)</code>、<code>.move_to(...)</code>、<code>.with_origin(...)</code> 原地改写控制点，也可使用 <code>.apply_point_map(...)</code> / <code>.apply_complex_map(...)</code> 做非线性弯曲；若只需刚体位姿移动且不希望重写点数据，包裹 <code>Transformed&lt;VItem, Rigid&gt;</code> 即可。</li></ul></section></section></article>
+</span></code></pre><p>样式通道（<code>stroke_widths</code>、<code>stroke_rgbas</code>、<code>fill_rgbas</code>）底层均为 <code>PointVec&lt;T&gt;(SmallVec&lt;[T; 1]&gt;)</code>：单一颜色或线宽（<code>len == 1</code>，默认描边宽度 <code>DEFAULT_STROKE_WIDTH = 0.02</code>、白色描边、透明填充）直接栈上内联零堆分配；需要渐变色或可变线宽时再存入多元素逐锚点数组，渲染时自动按段数（<code>vpoints.len().div_ceil(2)</code>）展开。</p><p>常用固有方法：</p><ul><li><code>vpoints()</code> / <code>vpoints_mut()</code>：借用底层 <code>VPointVec</code>；</li><li><code>close()</code>：若首尾未闭合，追加直线段闭合路径；</li><li><code>put_start_and_end_on(start, end)</code>：通过旋转与缩放将路径首尾精确对齐到给定的两个三维点；</li><li><code>with_normal(n)</code> / <code>set_normal(n)</code>：显式覆盖局部投影平面法向；</li><li><code>shrink()</code>：将所有控制点坍缩到包围盒中心。</li></ul></section><section id="2-虚线描边-像素线宽与填充规则"><h2>2. 虚线描边、像素线宽与填充规则</h2><section id="gpu-虚线描边-strokedash-与-dashcap"><h3>GPU 虚线描边（<code>StrokeDash</code> 与 <code>DashCap</code>）</h3><p><code>VStyle</code> 与 <code>VStyled&lt;T&gt;</code> 支持直接在 GPU 着色器中渲染解析虚线，不会拆分几何点列，也不影响闭合填充：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-meta z-path z-rust">color<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">palettes<span class="z-punctuation z-accessor z-rust">::</span></span>manim<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">geometry<span class="z-punctuation z-accessor z-rust">::</span></span>Circle<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 1. 常规虚线（世界坐标单位）与圆角端帽
+</span><span class="z-storage z-type z-rust">let</span> dashed <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">Circle<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">vstyled</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_stroke_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">YELLOW_C</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_stroke_width</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">04</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_stroke_dash</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">StrokeDash<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">25</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">15</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_cap</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">DashCap<span class="z-punctuation z-accessor z-rust">::</span></span>Round</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 2. 点状虚线（dash = 0.0 + DashCap::Round，按 gap 控制圆点中心距）
+</span><span class="z-storage z-type z-rust">let</span> dotted <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">Circle<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">vstyled</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_stroke_dash</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">StrokeDash<span class="z-punctuation z-accessor z-rust">::</span></span>dotted<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">2</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_offset</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">05</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><ul><li><strong>构造与修改</strong>：<code>StrokeDash::new(dash, gap)</code>、<code>StrokeDash::dotted(gap)</code>、<code>.with_offset(offset)</code>（支持任意正负相位偏移，便于制作“蚂蚁线”循环流动）、<code>.with_cap(DashCap::{Butt, Round, Square})</code>；在 <code>VStyle</code> / <code>VStyled&lt;T&gt;</code> 上可通过 <code>.with_stroke_dash(...)</code> / <code>.set_stroke_dash(...)</code>（接受 <code>StrokeDash</code> 或 <code>Option&lt;StrokeDash&gt;</code>）、<code>.with_stroke_dash_offset(...)</code>、<code>.with_stroke_dash_cap(...)</code> 链式编辑。</li><li><strong>平滑实线↔虚线插值</strong>：<code>Option&lt;StrokeDash&gt;</code> 在 <code>None</code> 与 <code>Some(...)</code> 之间插值时，会保持周期不变、让空隙从每个虚线段的中心平滑张开或闭合，因此用 <code>Morph</code> 或 <code>scope::lerp</code> 在实线与虚线之间过渡不会出现生硬跳变（完整示例见 <code>examples/dashed_stroke</code>）。</li></ul></section><section id="屏幕像素线宽-strokewidthunit-pixels"><h3>屏幕像素线宽（<code>StrokeWidthUnit::Pixels</code>）</h3><p>默认 <code>StrokeWidthUnit::World</code> 将线宽和虚线长度按局部世界坐标解释（镜头拉远线条变细）。需要坐标轴网格、标注引线或 HUD 边框在任意缩放与三维透视角度下保持恒定像素粗细时，切换到像素单位：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-type z-rust">let</span> hairline <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">Circle<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">vstyled</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_stroke_width_px</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span> <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 等价于设 StrokeWidthUnit::Pixels + width = 2.0
+</span>    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_stroke_dash</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">StrokeDash<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">12.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">6.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span> <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 虚线长度同样按屏幕像素解释
+</span></span></code></pre></section><section id="填充规则-fillrule"><h3>填充规则（<code>FillRule</code>）</h3><ul><li><strong><code>FillRule::NonZero</code></strong>（默认）：非零绕数规则，标准外轮廓与反向内孔按方向决定内外；</li><li><strong><code>FillRule::EvenOdd</code></strong>：奇偶规则，射线交叉次数为奇数即判定为内部——适合自交图形（如五角星中心留空）或无需关心内外环绕向的镂空轮廓，通过 <code>.with_fill_rule(FillRule::EvenOdd)</code> 切换。</li></ul></section></section><section id="3-平面法向约定"><h2>3. 平面法向约定</h2><p>渲染 <code>VItem</code> 时要求同一路径的控制点共面。<strong>绝大多数情况下保持默认的 <code>normal: None</code> 即可</strong>：</p><ul><li>为 <code>None</code> 时，渲染阶段每次直接从当前帧的控制点推导平面法向，两个不同朝向平面之间的 <code>Morph</code> 中间帧法向始终贴合当前点集；</li><li>仅当所有点共线或重合导致法向存在旋转自由度歧义，或者你有意将非共面 3D 点集投影到特定平面时，才使用 <code>with_normal(...)</code> 显式指定。</li></ul></section><section id="4-完整的动画与变换能力"><h2>4. 完整的动画与变换能力</h2><p><code>VItem</code> 实现了矢量动画所需的全套核心 Trait：</p><ul><li><strong>任意形状变形（<code>Morph</code>）</strong>：<code>VPointVec</code> 与 <code>PointVec</code> 实现了子路径感知的 <code>Alignable</code> 与 <code>Interpolatable</code>——即使正方形只有 4 段而圆有 8 段，或两端包含不同数量的子路径，构建 <code>Morph</code> 时也会自动细分补齐并平滑过渡；</li><li><strong>描边生长与书写（<code>Create</code> / <code>UnCreate</code> / <code>Write</code> / <code>Unwrite</code>）</strong>：实现了 <code>Partial</code>、<code>Empty</code>、<code>FillColor</code>、<code>StrokeColor</code>、<code>StrokeWidth</code>；</li><li><strong>仿射空间变换（<code>ApplyTransform&lt;G&gt;</code>）</strong>：可直接调用 <code>.shift(...)</code>、<code>.rotate_on_axis(...)</code>、<code>.scale(...)</code>、<code>.move_to(...)</code>、<code>.with_origin(...)</code> 原地改写控制点，也可使用 <code>.apply_point_map(...)</code> / <code>.apply_complex_map(...)</code> 做非线性弯曲；若只需刚体位姿移动且不希望重写点数据，包裹 <code>Transformed&lt;VItem, Rigid&gt;</code> 或在外层时间线使用 <code>.with_scope(...)</code> 即可。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">VItem 矢量族</span></a>
@@ -532,7 +561,7 @@ builder
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-vpath-vstyled-t">VItem（VPath + VStyled&lt;T&gt;）</a></li><li data-level="2"><a data-outline-link href="#1-%E4%BA%8C%E6%AC%A1%E8%B4%9D%E5%A1%9E%E5%B0%94%E7%82%B9%E5%88%97%E4%B8%8E-pathbuilder">1. 二次贝塞尔点列与 PathBuilder</a></li><li data-level="2"><a data-outline-link href="#2-%E5%B9%B3%E9%9D%A2%E6%B3%95%E5%90%91%E7%BA%A6%E5%AE%9A">2. 平面法向约定</a></li><li data-level="2"><a data-outline-link href="#3-%E5%AE%8C%E6%95%B4%E7%9A%84%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%8F%98%E6%8D%A2%E8%83%BD%E5%8A%9B">3. 完整的动画与变换能力</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#vitem-vpath-vstyled-t">VItem（VPath + VStyled&lt;T&gt;）</a></li><li data-level="2"><a data-outline-link href="#1-%E4%BA%8C%E6%AC%A1%E8%B4%9D%E5%A1%9E%E5%B0%94%E7%82%B9%E5%88%97%E4%B8%8E-pathbuilder">1. 二次贝塞尔点列与 PathBuilder</a></li><li data-level="2"><a data-outline-link href="#2-%E8%99%9A%E7%BA%BF%E6%8F%8F%E8%BE%B9-%E5%83%8F%E7%B4%A0%E7%BA%BF%E5%AE%BD%E4%B8%8E%E5%A1%AB%E5%85%85%E8%A7%84%E5%88%99">2. 虚线描边、像素线宽与填充规则</a></li><li data-level="3"><a data-outline-link href="#gpu-%E8%99%9A%E7%BA%BF%E6%8F%8F%E8%BE%B9-strokedash-%E4%B8%8E-dashcap">GPU 虚线描边（StrokeDash 与 DashCap）</a></li><li data-level="3"><a data-outline-link href="#%E5%B1%8F%E5%B9%95%E5%83%8F%E7%B4%A0%E7%BA%BF%E5%AE%BD-strokewidthunit-pixels">屏幕像素线宽（StrokeWidthUnit::Pixels）</a></li><li data-level="3"><a data-outline-link href="#%E5%A1%AB%E5%85%85%E8%A7%84%E5%88%99-fillrule">填充规则（FillRule）</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B9%B3%E9%9D%A2%E6%B3%95%E5%90%91%E7%BA%A6%E5%AE%9A">3. 平面法向约定</a></li><li data-level="2"><a data-outline-link href="#4-%E5%AE%8C%E6%95%B4%E7%9A%84%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%8F%98%E6%8D%A2%E8%83%BD%E5%8A%9B">4. 完整的动画与变换能力</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

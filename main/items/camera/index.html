@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../status.css">
   <link rel="stylesheet" href="../../_notist/highlight.css">
   <script src="../../book.js" defer></script>
-  <link rel="stylesheet" href="../../version-select.css">
+  <link rel="stylesheet" href="../../version-select.css"><link rel="stylesheet" href="../../item-tree.css">
   <script src="../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="./" aria-current="page"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -480,7 +487,7 @@
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#cameraframe">CameraFrame</a></li><li data-level="2"><a data-outline-link href="#1-%E5%AD%97%E6%AE%B5%E4%B8%8E%E9%BB%98%E8%AE%A4-2d-%E8%A7%86%E5%9B%BE">1. 字段与默认 2D 视图</a></li><li data-level="2"><a data-outline-link href="#2-3d-%E7%90%83%E5%9D%90%E6%A0%87%E5%AE%9A%E4%BD%8D%E4%B8%8E%E6%AD%A3%E4%BA%A4-%E9%80%8F%E8%A7%86%E5%B9%B3%E6%BB%91%E5%88%87%E6%8D%A2">2. 3D 球坐标定位与正交/透视平滑切换</a></li><li data-level="2"><a data-outline-link href="#3-%E8%BF%90%E9%95%9C%E5%8A%A8%E7%94%BB-morph-%E4%B8%8E-orbit">3. 运镜动画：Morph 与 Orbit</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#cameraframe">CameraFrame</a></li><li data-level="2"><a data-outline-link href="#1-%E5%AD%97%E6%AE%B5%E4%B8%8E%E9%BB%98%E8%AE%A4-2d-%E8%A7%86%E5%9B%BE">1. 字段与默认 2D 视图</a></li><li data-level="2"><a data-outline-link href="#2-3d-%E7%90%83%E5%9D%90%E6%A0%87%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B9%B3%E8%A1%8C-%E9%80%8F%E8%A7%86%E5%B9%B3%E6%BB%91%E5%88%87%E6%8D%A2">2. 3D 球坐标定位与平行/透视平滑切换</a></li><li data-level="2"><a data-outline-link href="#3-%E8%BF%90%E9%95%9C%E5%8A%A8%E7%94%BB-morph-orbit-%E4%B8%8E%E5%A4%96%E9%83%A8%E5%8F%98%E6%8D%A2">3. 运镜动画：Morph、Orbit 与外部变换</a></li></ol>
       </details>
       
       <article class="prose"><section id="cameraframe"><h1><code>CameraFrame</code></h1><p><code>ranim_items::camera::CameraFrame</code>（已重导出于 <code>ranim::prelude::*</code>）描述场景的观察视角。在 Ranim 中，<strong>相机没有特殊的动画轨道</strong>——它和图形一样是普通的求值输出，通过 <code>r.play(...)</code> 放入动画树中驱动运镜。</p><blockquote><p>[!IMPORTANT] <strong>单相机契约</strong>：开启渲染时，每一个渲染帧中必须提取出<strong>恰好一个</strong>活跃的 <code>CameraFrame</code>（零个或多个都会触发断言 panic）。确保相机动画的时间区间覆盖整个场景时长（例如 <code>.with_duration(r.duration_secs())</code>）。</p></blockquote><section id="1-字段与默认-2d-视图"><h2>1. 字段与默认 2D 视图</h2><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">CameraFrame</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
@@ -489,12 +496,12 @@
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">facing</span><span class="z-punctuation z-separator z-type z-rust">:</span> DVec3,           <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 视线朝向单位向量
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">near</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,               <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 近裁剪面
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">far</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,                <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 远裁剪面
-</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">perspective_blend</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,  <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 正交 (0.0) ↔ 透视 (1.0) 连续混合系数
-</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">frame_height</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,       <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 正交模式下的视口世界高度
-</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">scale</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,              <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 正交模式下的视野缩放倍率
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">perspective_blend</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,  <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 平行投影 (0.0) ↔ 透视投影 (1.0) 连续混合系数
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">frame_height</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,       <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 平行投影模式下的视口世界高度
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">scale</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,              <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 平行投影模式下的视野缩放倍率
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">fovy</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">f64</span>,               <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 透视模式下的纵向视场角（弧度）
 </span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
-</span></code></pre><p><code>CameraFrame::default()</code> 给出标准的 <strong>2D 正交平面视图</strong>：</p><ul><li>位于原点 <code>(0, 0, 0)</code>，视线朝 <code>-Z</code>，上方为 <code>+Y</code>（右手系：<code>+X</code> 向右、<code>+Y</code> 向上、<code>+Z</code> 朝屏幕外）；</li><li><code>perspective_blend = 0.0</code>（纯正交投影），<code>near = -1000.0</code>，<code>far = 1000.0</code>；</li><li><code>frame_height = 8.0</code>（纵坐标范围为 <code>[-4.0, 4.0]</code>；在 16:9 画布下横坐标范围约为 <code>[-7.11, 7.11]</code>），与输出像素分辨率无关。</li></ul></section><section id="2-3d-球坐标定位与正交-透视平滑切换"><h2>2. 3D 球坐标定位与正交/透视平滑切换</h2><p>进入 3D 场景时，通常采用 Z-up 球坐标定位相机：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">std<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">f64<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">consts<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">PI</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><p><code>CameraFrame::default()</code> 给出标准的 <strong>2D 平面平行视图</strong>：</p><ul><li>位于原点 <code>(0, 0, 0)</code>，视线朝 <code>-Z</code>，上方为 <code>+Y</code>（右手系：<code>+X</code> 向右、<code>+Y</code> 向上、<code>+Z</code> 朝屏幕外）；</li><li><code>perspective_blend = 0.0</code>（纯平行投影），<code>near = -1000.0</code>，<code>far = 1000.0</code>；</li><li><code>frame_height = 8.0</code>（纵坐标范围为 <code>[-4.0, 4.0]</code>；在 16:9 画布下横坐标范围约为 <code>[-7.11, 7.11]</code>），与输出像素分辨率无关。</li></ul></section><section id="2-3d-球坐标定位与平行-透视平滑切换"><h2>2. 3D 球坐标定位与平行/透视平滑切换</h2><p>进入 3D 场景时，通常采用 Z-up 球坐标定位相机：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">std<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">f64<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">consts<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">PI</span><span class="z-punctuation z-terminator z-rust">;</span>
 <span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span>DVec3<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 
 <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 创建看向原点、perspective_blend 自动设为 1.0、up 固定为 +Z 的透视相机：
@@ -505,14 +512,14 @@
 <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 重新围绕指定目标点定位，或仅转动视线看向目标点：
 </span>cam<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_spherical</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-other z-rust">PI</span> <span class="z-keyword z-operator z-arithmetic z-rust">/</span> <span class="z-constant z-numeric z-float z-rust">3.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-other z-rust">PI</span> <span class="z-keyword z-operator z-arithmetic z-rust">/</span> <span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">10.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 cam<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">look_at</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">ZERO</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><p><code>projection_matrix(aspect_ratio)</code> 在正交投影矩阵与透视投影矩阵（透视近平面下限自动钳制到 <code>0.1</code>）之间按 <code>perspective_blend</code> 线性混合。因此只需把 <code>perspective_blend</code> 从 <code>0.0</code> 插值到 <code>1.0</code>，就能做出“2D 平面图形平滑升维进入 3D 透视空间”的经典运镜（参考 <code>examples/perspective_blend</code>）。</p><p>其他实用方法：</p><ul><li><code>set_view_matrix(mat)</code> / <code>with_view_matrix(mat)</code>：直接从视图矩阵反解并设置 <code>pos</code>、<code>up</code> 与 <code>facing</code>；</li><li><code>center_canvas_in_frame(center, width, height, up, normal, aspect_ratio)</code>：在透视模式下自动计算相机位置与朝向，使空间中的一块矩形画布恰好撑满屏幕。</li></ul></section><section id="3-运镜动画-morph-与-orbit"><h2>3. 运镜动画：<code>Morph</code> 与 <code>Orbit</code></h2><p><code>CameraFrame</code> 实现了 <code>Interpolatable</code>、<code>Alignable</code> 与 <code>ApplyTransform&lt;G&gt;</code>（支持平移与旋转）：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">std<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">f64<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">consts<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-constant z-other z-rust">PI</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-other z-rust">TAU</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><p><code>projection_matrix(aspect_ratio)</code> 在平行投影矩阵与透视投影矩阵（透视近平面下限自动钳制到 <code>0.1</code>）之间按 <code>perspective_blend</code> 线性混合。因此只需把 <code>perspective_blend</code> 从 <code>0.0</code> 插值到 <code>1.0</code>，就能做出“2D 平面图形平滑升维进入 3D 透视空间”的经典运镜（参考 <code>examples/perspective_blend</code>）。</p><p>其他实用方法：</p><ul><li><code>set_view_matrix(mat)</code> / <code>with_view_matrix(mat)</code>：直接从视图矩阵反解并设置 <code>pos</code>、<code>up</code> 与 <code>facing</code>；</li><li><code>center_canvas_in_frame(center, width, height, up, normal, aspect_ratio)</code>：在透视模式下自动计算相机位置与朝向，使空间中的一块矩形画布恰好撑满屏幕。</li></ul></section><section id="3-运镜动画-morph-orbit-与外部变换"><h2>3. 运镜动画：<code>Morph</code>、<code>Orbit</code> 与外部变换</h2><p><code>CameraFrame</code> 实现了 <code>Interpolatable</code>、<code>Alignable</code> 与 <code>ApplyTransform&lt;G&gt;</code>（支持平移与旋转）：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">std<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">f64<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">consts<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-constant z-other z-rust">PI</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-other z-rust">TAU</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 <span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">anims<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">camera<span class="z-punctuation z-accessor z-rust">::</span></span>Orbit<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">morph<span class="z-punctuation z-accessor z-rust">::</span></span>Morph</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span>DVec3<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 
 <span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> cam <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">CameraFrame<span class="z-punctuation z-accessor z-rust">::</span></span>default<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 <span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> camera_track <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">AnimSequence<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 
 camera_track
-    <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 1. 从默认 2D 正交视图平滑过渡到 3D 球坐标透视视角
+    <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 1. 从默认 2D 平面视图平滑过渡到 3D 球坐标透视视角
 </span>    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">push</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>cam<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Morph<span class="z-punctuation z-accessor z-rust">::</span></span>to<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">CameraFrame<span class="z-punctuation z-accessor z-rust">::</span></span>from_spherical<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-other z-rust">PI</span> <span class="z-keyword z-operator z-arithmetic z-rust">/</span> <span class="z-constant z-numeric z-float z-rust">3.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">7.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
     <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 2. 绕原点在水平方向匀速环绕一周（Z-up）
 </span>    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">push</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>cam<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Orbit<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">ZERO</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-other z-rust">TAU</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_duration</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">4.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
@@ -520,17 +527,17 @@ camera_track
 </span>    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">hold</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 
 r<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">play</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>camera_track</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><p>若将相机包裹在 <code>Transformed&lt;CameraFrame, G&gt;</code> 中作为完整输出写入帧，除了默认的 <code>CameraFramePlugin</code> 外，还需在 <code>RenderSetup</code> 中注册对应类型的 <code>ExtractPlugin</code>。</p></section></section></article>
+</span></code></pre><p>将相机包裹在 <code>Transformed&lt;CameraFrame, G&gt;</code> 中，或者在相机时间线外层挂载 <code>.with_scope(scope::transform / rotate / shift(...))</code> 时，<code>Lower</code> 会把外层变换同步到同一实体的 <code>WorldTransform</code> 列，由默认 <code>CameraFramePlugin</code> 自动组合生效，无需在 <code>RenderSetup</code> 中额外注册任何插件。</p></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">内置物件（ranim-items）</span></a>
-        <a rel="next" href="../vitem/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">VItem 矢量族</span></a>
+        <a rel="next" href="../modifiers/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Billboard 与动态清屏色</span></a>
       </nav>
       
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#cameraframe">CameraFrame</a></li><li data-level="2"><a data-outline-link href="#1-%E5%AD%97%E6%AE%B5%E4%B8%8E%E9%BB%98%E8%AE%A4-2d-%E8%A7%86%E5%9B%BE">1. 字段与默认 2D 视图</a></li><li data-level="2"><a data-outline-link href="#2-3d-%E7%90%83%E5%9D%90%E6%A0%87%E5%AE%9A%E4%BD%8D%E4%B8%8E%E6%AD%A3%E4%BA%A4-%E9%80%8F%E8%A7%86%E5%B9%B3%E6%BB%91%E5%88%87%E6%8D%A2">2. 3D 球坐标定位与正交/透视平滑切换</a></li><li data-level="2"><a data-outline-link href="#3-%E8%BF%90%E9%95%9C%E5%8A%A8%E7%94%BB-morph-%E4%B8%8E-orbit">3. 运镜动画：Morph 与 Orbit</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#cameraframe">CameraFrame</a></li><li data-level="2"><a data-outline-link href="#1-%E5%AD%97%E6%AE%B5%E4%B8%8E%E9%BB%98%E8%AE%A4-2d-%E8%A7%86%E5%9B%BE">1. 字段与默认 2D 视图</a></li><li data-level="2"><a data-outline-link href="#2-3d-%E7%90%83%E5%9D%90%E6%A0%87%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B9%B3%E8%A1%8C-%E9%80%8F%E8%A7%86%E5%B9%B3%E6%BB%91%E5%88%87%E6%8D%A2">2. 3D 球坐标定位与平行/透视平滑切换</a></li><li data-level="2"><a data-outline-link href="#3-%E8%BF%90%E9%95%9C%E5%8A%A8%E7%94%BB-morph-orbit-%E4%B8%8E%E5%A4%96%E9%83%A8%E5%8F%98%E6%8D%A2">3. 运镜动画：Morph、Orbit 与外部变换</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

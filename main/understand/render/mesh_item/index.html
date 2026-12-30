@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../../status.css">
   <link rel="stylesheet" href="../../../_notist/highlight.css">
   <script src="../../../book.js" defer></script>
-  <link rel="stylesheet" href="../../../version-select.css">
+  <link rel="stylesheet" href="../../../version-select.css"><link rel="stylesheet" href="../../../item-tree.css">
   <script src="../../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../../item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../../anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../../anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -476,7 +483,7 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Render：求值帧、提取与 Schedule 管线</a></li><li><span aria-current="page">内置管线剖析：RenderMesh / RenderMStyle</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Render：渲染世界与 Schedule 管线</a></li><li><span aria-current="page">内置管线剖析：RenderMesh / RenderMStyle</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
@@ -488,21 +495,23 @@
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">points</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Vec3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
     <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 三角形顶点索引（每 3 个构成一个面片）
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">triangle_indices</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-type z-rust">u32</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
-    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 逐顶点法线；全零或为空时自动回退到 flat shading
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 逐顶点法线；全零或为空时自动回退到面法线（flat shading）
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">vertex_normals</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Vec3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
-    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 逐顶点纹理坐标（@location(4)，默认 [0, 1]^2）
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 逐顶点纹理坐标（@location(4)，为空或不足时补 Vec2::ZERO）
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">vertex_uvs</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Vec2<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
 
 <span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">RenderMStyle</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
     <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 统一（len == 1 栈上内联）或逐顶点颜色
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">colors</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust">PointVec<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Rgba<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 为 true 时忽略顶点法线，强制使用每三角形面法线着色（默认 false）
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">flat_shading</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-storage z-type z-rust">bool</span>,
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
-</span></code></pre><ul><li><strong>几何、样式、变换三组件解耦</strong>：逻辑层 <a href="../../../items/mesh/mesh_item/"><code>Mesh</code> / <code>MeshItem</code></a>、<code>Surface</code>、<code>Sphere</code> 与 <code>MStyled&lt;T&gt;</code> 在 <code>Lower</code> 阶段降级为 <code>Mesh</code>、<code>MStyle</code>、<code>WorldTransform</code> 列，提取到同一 ECS 实体的 <code>RenderMesh</code>、<code>Option&lt;&amp;RenderMStyle&gt;</code> 与 <code>Option&lt;&amp;RenderTransform&gt;</code> 上。对网格做刚体运动或缩放时，使用 <code>Transformed&lt;..., G&gt;</code> 可避免在 CPU 上逐帧变换成千上万个顶点；</li><li><strong>平滑着色与平面着色自动切换</strong>：当 <code>vertex_normals</code> 提供了非零法线（如调用了 <code>Surface::with_smooth_normals()</code>）时，顶点着色器按 <code>transform</code> 的伴随矩阵（cofactor）变换法线做平滑光照；若 <code>vertex_normals</code> 全零（默认），片元着色器使用屏幕空间偏导 <code>dpdx</code> / <code>dpdy</code> 计算面片几何法线，呈现利落的多面体硬边效果（flat shading）。</li></ul></section><section id="2-在-renderschedule-上的挂载链路"><h2>2. 在 <code>RenderSchedule</code> 上的挂载链路</h2><notist-pele-7f717205-diagram notist-content="block" notist-source="flowchart LR
-    EX[&quot;Extract&lt;br/&gt;Mesh / MStyle / WorldTransform 列&lt;br/&gt;──► RenderMesh + Option&amp;lt;&amp;amp;RenderMStyle&amp;gt; + Option&amp;lt;&amp;amp;RenderTransform&amp;gt;&quot;] --&gt; PR[&quot;Prepare&lt;br/&gt;按 SceneOrder 排序合并顶点与索引&lt;br/&gt;展开 PointVec 写入 MeshItemsBuffer（附 mesh_id）&quot;]
+</span></code></pre><ul><li><strong>几何、样式、变换三组件解耦</strong>：逻辑层 <a href="../../../items/mesh/mesh_item/"><code>Mesh</code> / <code>MeshItem</code></a>、<code>Surface</code>、<code>Sphere</code> 与 <code>MStyled&lt;T&gt;</code> 在 <code>Lower</code> 阶段降级为 <code>Mesh</code>、<code>MStyle</code>、<code>WorldTransform</code> 列，提取到同一 ECS 实体的 <code>RenderMesh</code>、<code>Option&lt;&amp;RenderMStyle&gt;</code> 与 <code>Option&lt;&amp;RenderTransform&gt;</code> 上。对网格做刚体运动或缩放时，使用 <code>Transformed&lt;..., G&gt;</code> 可避免在 CPU 上逐帧变换成千上万个顶点；</li><li><p><strong>平滑着色与硬边平面着色切换</strong>：着色器 <code>ranim_items::mesh::base::resolve_normal</code> 综合几何顶点法线与样式开关两层信息决定最终法线：</p><ul><li>当样式显式开启 <code>flat_shading: true</code>（由 <code>prepare_mesh_items</code> 编码进 <code>MeshMeta::flags</code> 的 <code>MESH_FLAG_FLAT_SHADING</code> 位），或者网格未提供有效顶点法线（<code>vertex_normals</code> 为空或全零）时，片元着色器使用屏幕空间偏导 <code>cross(dpdx(world_pos), dpdy(world_pos))</code> 计算三角形几何面法线，呈现利落的多面体硬边效果；</li><li>当 <code>flat_shading</code> 为 <code>false</code> 且几何带有非零 <code>vertex_normals</code>（例如默认自带解析平滑法线的 <code>Sphere</code>，或调用了 <code>with_smooth_normals()</code> 的网格）时，顶点着色器按 <code>transform</code> 线性部分的逆转置（伴随矩阵）变换顶点法线，并在片元中插值归一化，得到平滑高光过渡。</li></ul></li></ul></section><section id="2-在-renderschedule-上的挂载链路"><h2>2. 在 <code>RenderSchedule</code> 上的挂载链路</h2><notist-pele-7f717205-diagram notist-content="block" notist-source="flowchart LR
+    EX[&quot;Extract&lt;br/&gt;Mesh / MStyle / WorldTransform 列&lt;br/&gt;（含 PostExtract 的 Billboard 矩阵覆写）&quot;] --&gt; PR[&quot;Prepare&lt;br/&gt;按 SceneOrder 排序合并顶点与索引&lt;br/&gt;展开 PointVec 并写入 MeshMeta（order + flat_shading 标志）&quot;]
     PR --&gt; DP[&quot;ViewPhase::Depth&lt;br/&gt;单次 draw_indexed&lt;br/&gt;不透明面片写共享深度缓冲&quot;]
-    DP --&gt; CL[&quot;ViewPhase::Color&lt;br/&gt;单次 draw_indexed&lt;br/&gt;光照着色 + 半透明面片写入共享 OIT&quot;]" notist-height="" notist-theme="auto"></notist-pele-7f717205-diagram><ol><li><strong><code>RenderSchedule::Extract</code></strong>：<code>MeshItemPlugin</code> 注册 <code>ExtractPlugin::&lt;Mesh&gt;</code> 与 <code>ExtractPlugin::&lt;MStyle&gt;</code> 两个单组件提取器——<code>Mesh</code>、<code>MeshItem</code>、<code>MStyled&lt;T&gt;</code>、<code>Surface</code>、<code>Sphere</code>、<code>Node&lt;MeshItem&gt;</code> 与 <code>Transformed&lt;..., G&gt;</code> 在 <code>Lower</code> 阶段统一写入 <code>Mesh</code>、<code>MStyle</code>、<code>WorldTransform</code> 列。</li><li><strong><code>RenderSchedule::Prepare</code>（<code>prepare_mesh_items</code>）</strong>：查询 <code>(&amp;SceneOrder, &amp;RenderMesh, Option&lt;&amp;RenderMStyle&gt;, Option&lt;&amp;RenderTransform&gt;)</code>（缺省样式回退零分配的 <code>RenderMStyle::default()</code>），按 <code>SceneOrder</code> 升序将所有网格的顶点、通过 <code>PointVec::write_to_vec</code> 展开后的颜色、法线、重映射后的全局三角形索引合并进 <code>MeshItemsBuffer</code>，并为每个顶点记录所属 <code>mesh_id</code>（索引对应的 <code>transform</code> 矩阵与 <code>scene_order</code> 深度偏置）。</li><li><strong><code>ViewPhase::Depth</code> &amp; <code>ViewPhase::Color</code></strong>：分别以 <code>mesh::depth</code> 和 <code>mesh::color</code> 计时域发起单次合批 <code>draw_indexed(0..total_indices, 0, 0..1)</code>。因为所有插件的 <code>Depth</code> 均先于 <code>Color</code> 执行，三维球体能够准确遮挡后方的矢量文字，半透明布料曲面也能与半透明矢量圆盘在 <code>ViewPhase::Resolve</code> 中按真实像素深度正确混合。</li></ol></section><section id="3-可插拔着色与自定义光照"><h2>3. 可插拔着色与自定义光照</h2><p><code>MeshItemColorPipeline</code> 的片元着色通过 WESL 模块 <code>ranim_items::mesh::shading</code> 暴露统一入口：</p><pre><code class="language-wgsl"><span class="z-source z-wgsl"><span class="z-keyword z-other z-fn z-wgsl">fn</span> <span class="z-meta z-function z-call z-wgsl"><span class="z-entity z-name z-function z-wgsl">shade</span><span class="z-punctuation z-brackets z-round z-wgsl">(</span><span class="z-variable z-other z-wgsl">surface</span>: <span class="z-entity z-name z-type z-wgsl">MeshSurface</span><span class="z-punctuation z-brackets z-round z-wgsl">)</span></span> <span class="z-keyword z-operator z-arrow z-skinny z-wgsl">-&gt;</span> <span class="z-storage z-type z-wgsl">vec4</span><span class="z-punctuation z-brackets z-angle z-wgsl">&lt;</span><span class="z-storage z-type z-wgsl">f32</span><span class="z-punctuation z-brackets z-angle z-wgsl">&gt;</span>
-</span></code></pre><p>其中 <code>MeshSurface</code>（定义于 <code>ranim_items::mesh::base</code>）打包了 <code>world_pos</code>、<code>world_normal</code>、<code>base_color</code>、<code>uv</code> 与 <code>mesh_id</code>。当渲染世界中安装了 <code>LightingBindings</code> Resource 时，<code>MeshItemColorPipeline</code> 会自动将其绑定到 <code>@group(1)</code>（替代仅含相机的默认绑定组）；因此外部光照插件只需提供 <code>LightingBindings</code> 并通过 <code>ShaderRegistry::register("ranim_items::mesh::shading", ...)</code> 覆写着色函数，即可为全部 <code>MeshItem</code> 替换光照模型（完整范例见 <code>examples/frosted_wire_glass</code>）。</p></section></section></article>
+    DP --&gt; CL[&quot;ViewPhase::Color&lt;br/&gt;单次 draw_indexed&lt;br/&gt;光照着色 + 半透明面片写入共享 OIT&quot;]" notist-height="" notist-theme="auto"></notist-pele-7f717205-diagram><ol><li><strong><code>RenderSchedule::Extract</code></strong>：<code>MeshItemPlugin</code> 注册 <code>ExtractPlugin::&lt;Mesh&gt;</code> 与 <code>ExtractPlugin::&lt;MStyle&gt;</code> 两个单组件提取器——<code>Mesh</code>、<code>MeshItem</code>、<code>MStyled&lt;T&gt;</code>、<code>Surface</code>、<code>Sphere</code>、<code>Node&lt;MeshItem&gt;</code> 与 <code>Transformed&lt;..., G&gt;</code> 在 <code>Lower</code> 阶段统一写入 <code>Mesh</code>、<code>MStyle</code>、<code>WorldTransform</code> 列。</li><li><strong><code>RenderSchedule::Prepare</code>（<code>prepare_mesh_items</code>）</strong>：查询 <code>(&amp;SceneOrder, &amp;RenderMesh, Option&lt;&amp;RenderMStyle&gt;, Option&lt;&amp;RenderTransform&gt;)</code>（缺省样式回退零分配的 <code>RenderMStyle::default()</code>），按 <code>SceneOrder</code> 升序将所有网格的顶点、展开后的逐顶点颜色、法线、UV 以及重映射后的全局三角形索引合并进 <code>MeshItemsBuffer</code>，并为每个实例写入 <code>transform</code> 与 <code>MeshMeta { order, flags }</code>（其中 <code>flags</code> 第 0 位编码 <code>MESH_FLAG_FLAT_SHADING</code>）。</li><li><strong><code>ViewPhase::Depth</code> &amp; <code>ViewPhase::Color</code></strong>：分别以 <code>mesh::depth</code> 和 <code>mesh::color</code> 计时域发起单次合批 <code>draw_indexed(0..total_indices, 0, 0..1)</code>。因为所有插件的 <code>Depth</code> 均先于 <code>Color</code> 执行，三维球体能够准确遮挡后方的矢量文字，半透明布料曲面也能与半透明矢量圆盘在 <code>ViewPhase::Resolve</code> 中按真实像素深度正确混合。</li></ol></section><section id="3-可插拔着色与自定义光照"><h2>3. 可插拔着色与自定义光照</h2><p><code>MeshItemColorPipeline</code> 的片元着色通过 WESL 模块 <code>ranim_items::mesh::shading</code> 暴露统一入口：</p><pre><code class="language-wgsl"><span class="z-source z-wgsl"><span class="z-keyword z-other z-fn z-wgsl">fn</span> <span class="z-meta z-function z-call z-wgsl"><span class="z-entity z-name z-function z-wgsl">shade</span><span class="z-punctuation z-brackets z-round z-wgsl">(</span><span class="z-variable z-other z-wgsl">surface</span>: <span class="z-entity z-name z-type z-wgsl">MeshSurface</span><span class="z-punctuation z-brackets z-round z-wgsl">)</span></span> <span class="z-keyword z-operator z-arrow z-skinny z-wgsl">-&gt;</span> <span class="z-storage z-type z-wgsl">vec4</span><span class="z-punctuation z-brackets z-angle z-wgsl">&lt;</span><span class="z-storage z-type z-wgsl">f32</span><span class="z-punctuation z-brackets z-angle z-wgsl">&gt;</span>
+</span></code></pre><p>其中 <code>MeshSurface</code>（定义于 <code>ranim_items::mesh::base</code>）打包了 <code>world_pos</code>、<code>world_normal</code>（已经由 <code>resolve_normal</code> 按 <code>flat_shading</code> 与顶点法线结算完毕）、<code>base_color</code>、<code>uv</code> 与 <code>mesh_id</code>。当渲染世界中安装了 <code>LightingBindings</code> Resource 时，<code>MeshItemColorPipeline</code> 会自动将其绑定到 <code>@group(1)</code>（替代仅含相机的默认绑定组）；因此外部光照插件只需提供 <code>LightingBindings</code> 并通过 <code>ShaderRegistry::register("ranim_items::mesh::shading", ...)</code> 覆写着色函数，即可为全部 <code>MeshItem</code> 替换光照模型（完整范例见 <code>examples/frosted_wire_glass</code>）。</p></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../vitem/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">内置管线剖析：RenderVPath 与 RenderVStyle</span></a>

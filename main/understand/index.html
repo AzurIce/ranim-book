@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../status.css">
   <link rel="stylesheet" href="../_notist/highlight.css">
   <script src="../book.js" defer></script>
-  <link rel="stylesheet" href="../version-select.css">
+  <link rel="stylesheet" href="../version-select.css"><link rel="stylesheet" href="../item-tree.css">
   <script src="../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -480,27 +487,27 @@
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%9E%B6%E6%9E%84%E6%80%BB%E8%A7%88-%E4%BB%8E%E6%95%B0%E6%8D%AE%E5%88%B0%E7%94%BB%E9%9D%A2">架构总览：从数据到画面</a></li><li data-level="2"><a data-outline-link href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C">五层职责与隔离边界</a></li><li data-level="2"><a data-outline-link href="#%E9%98%85%E8%AF%BB%E8%B7%AF%E5%BE%84">阅读路径</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%9E%B6%E6%9E%84%E6%80%BB%E8%A7%88-%E4%BB%8E%E6%95%B0%E6%8D%AE%E5%88%B0%E7%94%BB%E9%9D%A2">架构总览：从数据到画面</a></li><li data-level="2"><a data-outline-link href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C">五层职责与隔离边界</a></li><li data-level="2"><a data-outline-link href="#%E4%B8%BB%E8%BD%B4%E6%98%AF%E5%A6%82%E4%BD%95%E8%B4%AF%E9%80%9A%E7%9A%84">主轴是如何贯通的</a></li><li data-level="2"><a data-outline-link href="#%E9%98%85%E8%AF%BB%E8%B7%AF%E5%BE%84">阅读路径</a></li></ol>
       </details>
       
-      <article class="prose"><section id="架构总览-从数据到画面"><h1>架构总览：从数据到画面</h1><p>Ranim 将“写一个几何或模拟状态”“在进度上求值”“在时间轴上编排动画”与“在 GPU 上绘制”拆分为五层单向衔接的边界：</p><notist-pele-7f717205-diagram notist-content="block" notist-source="flowchart TB
-    I[&quot;1. Item（纯数据 + 按需能力 Trait）&lt;br/&gt;Circle / VItem / MeshItem / Transformed&amp;lt;T, G&amp;gt; / 自定义状态&quot;]
+      <article class="prose"><section id="架构总览-从数据到画面"><h1>架构总览：从数据到画面</h1><p>Ranim 把“描述图形与状态”“在进度上求值”“在时间轴上编排”“拍平成帧数据”与“在 GPU 上绘制”拆成五层单向衔接的清晰边界：</p><notist-pele-7f717205-diagram notist-content="block" notist-source="flowchart TB
+    I[&quot;1. Item（本体 / 修改器 / 组织层）&lt;br/&gt;VPath / Mesh / Circle / Sphere / CameraFrame&lt;br/&gt;Transformed / VStyled / MStyled / Billboard + Vec / Node / #[derive(Lower)]&quot;]
     E[&quot;2. Eval（归一化进度求值）&lt;br/&gt;Eval::eval_alpha(&amp;amp;self, alpha ∈ [0, 1]) -&amp;gt; Output&lt;br/&gt;Static / Pure / Iterative / 自定义求值器&quot;]
-    A[&quot;3. Anim（保留式定义与时间编排）&lt;br/&gt;AnimDef&amp;lt;T, R&amp;gt; + seq! / stack! / lagged!&lt;br/&gt;AnimDefNode（开放定义树） ──build(&amp;amp;self)──► AnimNode（封闭运行树）&quot;]
-    F[&quot;4. EvaluatedFrame（CPU 帧交界）&lt;br/&gt;SceneEvaluator::sample_at(sec, &amp;amp;mut frame)&lt;br/&gt;按具体 TypeId 分批保留完整 Output&quot;]
-    R[&quot;5. Render SubApp（Bevy Schedule 渲染管线）&lt;br/&gt;Extract ──► SceneOrder ──► Prepare ──► View (Clear → Compute → Depth → Color → Resolve)&quot;]
+    A[&quot;3. Anim（保留式定义与时空编排）&lt;br/&gt;AnimDef / EvalRecipe + seq! / stack! / lagged! / .with_scope(...) + 声明式 hold&lt;br/&gt;AnimDefNode ──build(&amp;amp;self)──► AnimNode (Stack | Sequence | Scoped | Leaf)&quot;]
+    L[&quot;4. Lower 与 EvaluatedFrame（CPU 拍平与 SoA 帧交界）&lt;br/&gt;LowerContext 贯穿 AnimNode::eval_at，沿途合成 LowerScope / ApplyScope 与稳定 FrameItemId&lt;br/&gt;产出 SoA EvaluatedFrame（entities + 按 TypeId 分列的组件数组）&quot;]
+    R[&quot;5. Render SubApp（三阶段 Extract 与 Schedule 管线）&lt;br/&gt;Extract (SyncEntities → ExtractComponents → PostExtract) ──► Prepare&lt;br/&gt;──► View (Clear → Compute → Depth → Color → Resolve → Transmissive → PostProcess → Overlay)&quot;]
 
-    I --&gt; E --&gt; A --&gt; F --&gt; R" notist-height="" notist-theme="auto"></notist-pele-7f717205-diagram><section id="五层职责与隔离边界"><h2>五层职责与隔离边界</h2><table><thead><tr><th>层级</th><th>所在 Crate</th><th>核心职责</th><th>刻意隔离的关注点（不知道什么）</th></tr></thead><tbody><tr><td><strong><a href="item/">Item</a></strong></td><td><code>ranim-core</code>（Trait 与 <code>Transformed</code>）<code>ranim-items</code>（内置物件）</td><td>表达局部几何或业务状态，按需实现插值、对齐、颜色、切片或变换能力</td><td>不绑定 ECS Entity，不感知时间轴，纯 CPU 求值时不依赖 wgpu</td></tr><tr><td><strong><a href="eval/">Eval</a></strong></td><td><code>ranim-core::animation::eval</code></td><td>定义内容在自身归一化进度 <code>alpha ∈ [0, 1]</code> 处的纯查询（闭式或步进积分）</td><td>看不到全局秒数、帧率、起点或缓动函数；不负责改写外部变量</td></tr><tr><td><strong><a href="anim/">Anim</a></strong></td><td><code>ranim-core::animation</code><code>ranim-anims</code>（内置配方）</td><td>保存初始快照与动画配方（<code>AnimDef</code>），管理输入写回、播放参数、时间排布与声画运行树</td><td>不拆解求值输出的具体几何结构，不关心 GPU 管线如何绘制该输出</td></tr><tr><td><strong><a href="render/extract/">EvaluatedFrame</a></strong></td><td><code>ranim-core::frame</code></td><td>承载某一时刻所有活跃叶子的完整 <code>Eval::Output</code>（按精确 <code>TypeId</code> 分批复用内存）</td><td>没有封闭的 <code>CoreItem</code> 枚举；容器、元组、<code>Transformed</code> 原样保留</td></tr><tr><td><strong><a href="render/">Render</a></strong></td><td><code>ranim-render</code><code>ranim-items</code>（<code>render</code> feature）</td><td>在独立的 Bevy <code>SubApp</code> 中经值级 <code>Extract</code> 生成渲染实体，按 <code>RenderSchedule</code> 与 <code>ViewPhase</code> 编码提交 GPU 命令</td><td>不反向侵入用户场景逻辑或求值树；物件管线完全通过插件挂载</td></tr></tbody></table></section><section id="阅读路径"><h2>阅读路径</h2><ul><li>想了解<strong>什么类型可以做动画、如何定义自己的物件或理解空间变换</strong>：阅读 <a href="item/">Item：数据、动画能力与局部原语</a> 与 <a href="transformed/"><code>Transformed&lt;T, G&gt;</code></a>。</li><li>想编写<strong>自定义函数动画、物理模拟或理解进度求值契约</strong>：阅读 <a href="eval/">Eval：归一化进度与求值器</a>。</li><li>想深入理解 <strong><code>anim</code> / <code>anim_ref</code> / <code>anim_mut</code>、自定义动画配方、时间容器代数以及定义树与运行树的边界</strong>：阅读 <a href="anim/">Anim：保留式定义、绑定与编排</a>。</li><li>想渲染<strong>复合/自定义类型，或向渲染管线插入自定义 Compute / Render Pass</strong>：阅读 <a href="render/">Render：求值帧、提取与 Schedule 管线</a> 及其子章节。</li></ul></section></section></article>
+    I --&gt; E --&gt; A --&gt; L --&gt; R" notist-height="" notist-theme="auto"></notist-pele-7f717205-diagram><section id="五层职责与隔离边界"><h2>五层职责与隔离边界</h2><table><thead><tr><th>层级</th><th>所在 Crate</th><th>核心职责</th><th>刻意隔离的关注点（不知道什么）</th></tr></thead><tbody><tr><td><strong><a href="item/">Item</a></strong></td><td><code>ranim-core</code>（Trait 与 <code>Transformed</code>）<code>ranim-items</code>（内置几何、样式与修改器）</td><td>用“本体 / 修改器 / 组织层”表达几何、外观、位姿或模拟状态，按需实现插值、对齐、包围盒与 <code>Lower</code></td><td>不绑定 ECS Entity，不感知时间轴，纯 CPU 侧不依赖 wgpu</td></tr><tr><td><strong><a href="eval/">Eval</a></strong></td><td><code>ranim-core::animation::eval</code></td><td>定义内容在自身归一化进度 <code>alpha ∈ [0, 1]</code> 处的纯查询（闭式函数或步进积分）</td><td>看不到全局秒数、帧率、起点或缓动函数；不负责改写外部变量</td></tr><tr><td><strong><a href="anim/">Anim</a></strong></td><td><code>ranim-core::animation</code><code>ranim-anims</code>（内置配方）</td><td>保留输入快照与配方（<code>AnimDef</code> / <code>EvalRecipe</code>），用 <code>Stack</code> / <code>Sequence</code> / <code>Scoped</code> / <code>Leaf</code> 与声明式 <code>hold_before</code> / <code>hold_after</code> 组织声画时间树</td><td>不硬编码具体图形几何，不关心 GPU 着色器如何绘制</td></tr><tr><td><strong><a href="lower-and-extract/">Lower 与 EvaluatedFrame</a></strong></td><td><code>ranim-core::lower</code><code>ranim-core::frame</code></td><td>让 <code>LowerContext</code> 贯穿时间树与物件树，结算 <code>LowerScope</code> / <code>ApplyScope</code> 与跨帧稳定 <code>FrameItemId</code>，拍平写入 SoA <code>EvaluatedFrame</code></td><td>没有封闭的内置图元枚举；不依赖 <code>bevy_ecs</code> 或 GPU 设备</td></tr><tr><td><strong><a href="render/">Render</a></strong></td><td><code>ranim-render</code><code>ranim-items</code>（<code>render</code> feature）</td><td>在独立的 Bevy <code>SubApp</code> 中经三阶段 <code>ExtractPhase</code> 同步实体与平行组件，按 <code>RenderSchedule</code> 与 8 阶段 <code>ViewPhase</code> 编码提交 GPU 命令</td><td>不反向侵入场景逻辑与求值树；所有图元与扩展都通过插件挂载</td></tr></tbody></table></section><section id="主轴是如何贯通的"><h2>主轴是如何贯通的</h2><p>整条链路的核心在于<strong>空间与时间共用同一套拍平协议</strong>：</p><ol><li><strong>同一套作用域</strong>：<code>WorldTransform</code>、<code>VStyle</code>、<code>MStyle</code>、<code>BillboardMode</code> 既可以作为物件修改器（<code>Transformed</code>、<code>VStyled</code>、<code>MStyled</code>、<code>Billboard</code>）套在数据上，也可以作为时间线修饰节点（<code>.with_scope(...)</code>）挂在整条轨道上——两者都走 <code>ApplyScope</code> 写入 <code>LowerContext</code> 的作用域栈。</li><li><strong>同一套实体身份</strong>：容器（<code>Vec</code>、元组、<code>Node</code>、<code>#[derive(Lower)]</code>）与并行时间轨道（<code>Stack</code>）通过 <code>LowerContext::with_id</code> 派生跨帧稳定的 <code>FrameItemId</code>；顺序时间轨道（<code>Sequence</code>）与声明式 <code>hold</code> 直接透传父 ID，让同一物件在多段动画之间持续复用同一个渲染实体。</li><li><strong>同一份平行组件表</strong>：拍平后的 <code>EvaluatedFrame</code> 只保留实体列表和按组件类型分列的数组。提取阶段先同步实体生灭（<code>SyncEntities</code>），再按列增量同步组件并清理陈旧组件（<code>ExtractComponents</code>），最后运行跨组件后处理（<code>PostExtract</code>，例如 <code>BillboardPlugin</code> 覆写 <code>RenderTransform</code>）。每种本体和修改器都只注册一次，任意嵌套组合开箱即用。</li></ol></section><section id="阅读路径"><h2>阅读路径</h2><ul><li>想了解<strong>物件的三层组织、<code>#[derive(Lower)]</code>、包围盒安全契约或空间变换</strong>：阅读 <a href="item/">Item：数据、能力与三层组织</a> 与 <a href="transformed/"><code>Transformed&lt;T, G&gt;</code></a>。</li><li>想编写<strong>自定义函数动画、物理模拟或理解进度求值契约</strong>：阅读 <a href="eval/">Eval：归一化进度与求值器</a>。</li><li>想深入理解 <strong><code>EvalRecipe</code> / <code>AnimWriteBack</code>、<code>Stack</code> / <code>Sequence</code> / <code>Scoped</code>、<code>.with_scope(...)</code> 与声明式 <code>hold</code></strong>：阅读 <a href="anim/">Anim：定义、编排与时空作用域</a>。</li><li>想掌握<strong>嵌套类型如何拍平进 SoA <code>EvaluatedFrame</code>、三阶段 <code>ExtractPhase</code> 以及如何编写自定义叶子或修改器</strong>：阅读 <a href="lower-and-extract/">Lower 与 Extract</a>。</li><li>想深入了解<strong>渲染插件装配、8 阶段 <code>ViewPhase</code> 与自定义着色器/渲染扩展</strong>：阅读 <a href="render/">Render：渲染世界与 Schedule 管线</a> 及其子章节。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../cli/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">命令行入口</span></a>
-        <a rel="next" href="item/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Item：数据、动画能力与局部原语</span></a>
+        <a rel="next" href="item/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Item：数据、能力与三层组织</span></a>
       </nav>
       
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%9E%B6%E6%9E%84%E6%80%BB%E8%A7%88-%E4%BB%8E%E6%95%B0%E6%8D%AE%E5%88%B0%E7%94%BB%E9%9D%A2">架构总览：从数据到画面</a></li><li data-level="2"><a data-outline-link href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C">五层职责与隔离边界</a></li><li data-level="2"><a data-outline-link href="#%E9%98%85%E8%AF%BB%E8%B7%AF%E5%BE%84">阅读路径</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%9E%B6%E6%9E%84%E6%80%BB%E8%A7%88-%E4%BB%8E%E6%95%B0%E6%8D%AE%E5%88%B0%E7%94%BB%E9%9D%A2">架构总览：从数据到画面</a></li><li data-level="2"><a data-outline-link href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C">五层职责与隔离边界</a></li><li data-level="2"><a data-outline-link href="#%E4%B8%BB%E8%BD%B4%E6%98%AF%E5%A6%82%E4%BD%95%E8%B4%AF%E9%80%9A%E7%9A%84">主轴是如何贯通的</a></li><li data-level="2"><a data-outline-link href="#%E9%98%85%E8%AF%BB%E8%B7%AF%E5%BE%84">阅读路径</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

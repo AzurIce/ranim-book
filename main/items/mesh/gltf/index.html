@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../../status.css">
   <link rel="stylesheet" href="../../../_notist/highlight.css">
   <script src="../../../book.js" defer></script>
-  <link rel="stylesheet" href="../../../version-select.css">
+  <link rel="stylesheet" href="../../../version-select.css"><link rel="stylesheet" href="../../../item-tree.css">
   <script src="../../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../../../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../../../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../../../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -480,21 +487,15 @@
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#gltf-%E5%9C%BA%E6%99%AF%E5%AF%BC%E5%85%A5">glTF 场景导入</a></li><li data-level="2"><a data-outline-link href="#1-%E5%8A%A0%E8%BD%BD%E4%B8%8E%E5%8F%8C%E5%AF%BB%E5%9D%80-gltftree">1. 加载与双寻址（GltfTree）</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9D%90%E6%A0%87%E7%B3%BB%E8%BD%AC%E6%8D%A2%E4%B8%8E%E6%B8%B2%E6%9F%93%E6%B3%A8%E5%86%8C">2. 坐标系转换与渲染注册</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B1%9E%E6%80%A7%E6%98%A0%E5%B0%84%E4%B8%8E%E5%BD%93%E5%89%8D%E8%BE%B9%E7%95%8C">3. 属性映射与当前边界</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#gltf-%E5%9C%BA%E6%99%AF%E5%AF%BC%E5%85%A5">glTF 场景导入</a></li><li data-level="2"><a data-outline-link href="#1-%E5%8A%A0%E8%BD%BD%E4%B8%8E%E5%8F%8C%E5%AF%BB%E5%9D%80-gltftree">1. 加载与双寻址（GltfTree）</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9D%90%E6%A0%87%E7%B3%BB%E8%BD%AC%E6%8D%A2%E4%B8%8E%E5%8A%A8%E7%94%BB%E9%A9%B1%E5%8A%A8">2. 坐标系转换与动画驱动</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B1%9E%E6%80%A7%E6%98%A0%E5%B0%84%E4%B8%8E%E5%BD%93%E5%89%8D%E8%BE%B9%E7%95%8C">3. 属性映射与当前边界</a></li></ol>
       </details>
       
       <article class="prose"><section id="gltf-场景导入"><h1>glTF 场景导入</h1><p>启用 <code>gltf</code> feature 后，<code>ranim_items::mesh::gltf</code> 支持将 glTF 2.0（<code>.glb</code> 二进制单文件或带外部 <code>.bin</code> 的 <code>.gltf</code>）三维模型导入为保留完整节点层级与局部变换的 <a href="../../vitem/svg/"><code>Node&lt;MeshItem&gt;</code></a> 场景树。</p><pre><code class="language-toml"><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">dependencies</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
 <span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">ranim</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-punctuation z-definition z-inline-table z-begin z-toml">{</span> <span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">version</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>0.3<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span><span class="z-punctuation z-separator z-inline-table z-toml">,</span> <span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">features</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-punctuation z-definition z-array z-begin z-toml">[</span><span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>gltf<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span><span class="z-punctuation z-definition z-array z-end z-toml">]</span> <span class="z-punctuation z-definition z-inline-table z-end z-toml">}</span>
 </span></code></pre><section id="1-加载与双寻址-gltftree"><h2>1. 加载与双寻址（<code>GltfTree</code>）</h2><p>模块提供两个入口：从磁盘路径读取的 <code>node_tree_from_path</code>，以及无磁盘 I/O（适合 <code>include_bytes!</code> 或 WASM 内存加载）的 <code>node_tree_from_gltf</code>：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
     <span class="z-meta z-path z-rust">color<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">palettes<span class="z-punctuation z-accessor z-rust">::</span></span>manim<span class="z-punctuation z-separator z-rust">,</span>
-    <span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span>DAffine3<span class="z-punctuation z-separator z-rust">,</span>
-    <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
-        RanimItemsPlugin<span class="z-punctuation z-separator z-rust">,</span>
-        <span class="z-meta z-path z-rust">hierarchy<span class="z-punctuation z-accessor z-rust">::</span></span>Node<span class="z-punctuation z-separator z-rust">,</span>
-        <span class="z-meta z-path z-rust">mesh<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>MeshItem<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">gltf<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>gltf<span class="z-punctuation z-separator z-rust">,</span> node_tree_from_gltf<span class="z-punctuation z-separator z-rust">,</span> node_tree_from_path</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
-    </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">mesh<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">gltf<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>gltf<span class="z-punctuation z-separator z-rust">,</span> node_tree_from_gltf<span class="z-punctuation z-separator z-rust">,</span> node_tree_from_path</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
     <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
-    <span class="z-meta z-path z-rust">render<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>RenderSetup<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">extract<span class="z-punctuation z-accessor z-rust">::</span></span>ExtractPlugin</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 
 <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 方式 A：从文件路径加载 .glb / .gltf
@@ -512,13 +513,17 @@
     rotor<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">rotate_on_z</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">2</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
     rotor<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_fill_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">YELLOW_C</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
-</span></code></pre></li><li><strong>按文档节点索引（<code>GltfTree::node(idx)</code> / <code>node_mut(idx)</code>）</strong>：glTF 规范中的动画通道与骨骼关节通过节点数组下标引用目标，<code>imported.node_mut(3)</code> 可精确取得第 3 号节点对应的 <code>&amp;mut Transformed&lt;Node&lt;MeshItem&gt;, DAffine3&gt;</code>。</li></ul></section><section id="2-坐标系转换与渲染注册"><h2>2. 坐标系转换与渲染注册</h2><ul><li><strong>自动 Y-up 转 Z-up</strong>：glTF 2.0 规范强制使用右手 Y-up 坐标系，而 Ranim 3D 场景采用右手 Z-up。导入器会自动把绕 X 轴旋转 <notist-typst-93fe1f7d-math notist-content="inline" notist-text="+pi / 2"></notist-typst-93fe1f7d-math> 组合进场景根节点的外层变换中，使导入的模型默认正立且无需改写任何顶点坐标。</li><li><strong>注册渲染插件</strong>：因为导入结果是 <code>Node&lt;MeshItem&gt;</code>（通常还会外包一层 <code>Transformed&lt;Node&lt;MeshItem&gt;, DAffine3&gt;</code> 做整体摆放），需在项目的 <code>RenderSetup</code> 中显式注册该完整类型的 <code>ExtractPlugin</code>（完整示例见 <code>examples/gltf_showcase</code>）：</li></ul><pre><code class="language-rust"><span class="z-source z-rust">app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">insert_resource</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">RenderSetup<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">|</span></span></span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-variable z-parameter z-rust">render_app</span><span class="z-punctuation z-section z-parameters z-end z-rust">|</span></span> </span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
-    render_app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">add_plugins</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>
-        RanimItemsPlugin<span class="z-punctuation z-separator z-rust">,</span>
-        <span class="z-meta z-path z-rust">ExtractPlugin<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-meta z-generic z-rust">Node<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>MeshItem<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>default<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
-        <span class="z-meta z-path z-rust">ExtractPlugin<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-meta z-generic z-rust">Transformed<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-meta z-generic z-rust">Node<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>MeshItem<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>, DAffine3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>default<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
-    </span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre></li><li><strong>按文档节点索引（<code>GltfTree::node(idx)</code> / <code>node_mut(idx)</code>）</strong>：glTF 规范中的动画通道与骨骼关节通过节点数组下标引用目标，<code>imported.node_mut(3)</code> 可精确取得第 3 号节点对应的 <code>&amp;mut Transformed&lt;Node&lt;MeshItem&gt;, DAffine3&gt;</code>。</li></ul></section><section id="2-坐标系转换与动画驱动"><h2>2. 坐标系转换与动画驱动</h2><ul><li><strong>自动 Y-up 转 Z-up</strong>：glTF 2.0 规范强制使用右手 Y-up 坐标系，而 Ranim 3D 场景采用右手 Z-up。导入器会自动把绕 X 轴旋转 <notist-typst-93fe1f7d-math notist-content="inline" notist-text="+pi / 2"></notist-typst-93fe1f7d-math> 组合进场景根节点的外层变换中，使导入的模型默认正立且无需改写任何顶点坐标。</li><li><strong>零注册开箱渲染</strong>：<code>Node&lt;MeshItem&gt;</code> 与 <code>Transformed&lt;Node&lt;MeshItem&gt;, DAffine3&gt;</code> 在 <code>Lower</code> 阶段会自动递归展开为 <code>Mesh</code>、<code>MStyle</code>、<code>WorldTransform</code> 列，由默认 <code>RanimItemsPlugin</code> 直接渲染，不需要在 <code>RenderSetup</code> 中手动注册任何 <code>ExtractPlugin</code>。</li><li><strong>用 <code>.with_scope(...)</code> 驱动整棵模型旋转与摆放</strong>：对导入的 <code>Node&lt;MeshItem&gt;</code> 做展示动画时，可以让模型自身只执行淡入和 <code>hold</code>，再在外层时间线上嵌套 <code>scope::rotate</code> 和 <code>scope::transform</code>，全程零顶点改写（完整示例见 <code>examples/gltf_showcase</code>）：</li></ul><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">std<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">f64<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">consts<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">TAU</span><span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">anims<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">fading<span class="z-punctuation z-accessor z-rust">::</span></span>FadeIn<span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> track <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-support z-macro z-rust">seq!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>model<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>FadeIn</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_duration</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+track<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">hold_to</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">10.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+r<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">play</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>
+    track
+        <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_scope</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">scope<span class="z-punctuation z-accessor z-rust">::</span></span>rotate<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-other z-rust">TAU</span> <span class="z-keyword z-operator z-arithmetic z-rust">*</span> <span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span>Z<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">ZERO</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+        <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_scope</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">scope<span class="z-punctuation z-accessor z-rust">::</span></span>transform<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">DVec3<span class="z-punctuation z-accessor z-rust">::</span></span>X <span class="z-keyword z-operator z-arithmetic z-rust">*</span> <span class="z-constant z-numeric z-float z-rust">3.</span><span class="z-constant z-numeric z-float z-rust">6</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 </span></code></pre></section><section id="3-属性映射与当前边界"><h2>3. 属性映射与当前边界</h2><table><thead><tr><th>glTF 2.0 概念</th><th>Ranim 映射结果</th></tr></thead><tbody><tr><td>Node <code>matrix</code> 或 <code>translation / rotation / scale</code></td><td>子节点边上的 <code>Transformed&lt;Node&lt;MeshItem&gt;, DAffine3&gt;</code></td></tr><tr><td>Node <code>name</code>（空时回退到 Mesh <code>name</code>）</td><td><code>Node::id</code></td></tr><tr><td>单 Primitive 的 Mesh</td><td>节点自身的 <code>item: Some(MeshItem)</code>（读取 <code>POSITION</code>、索引、<code>NORMAL</code>、<code>COLOR_0</code>）</td></tr><tr><td>多 Primitive 的 Mesh</td><td>拆分为当前节点下的一组单位矩阵兄弟叶子节点</td></tr></tbody></table><p>当前导入器仅解析默认场景的静态几何层级与顶点色（<code>COLOR_0</code>，未提供时可通过 <code>set_fill_color</code> 赋予颜色）；相机、灯光、PBR 材质贴图、蒙皮（skins）、变形目标（morph targets）、<code>data:</code> URI 与 Draco 压缩扩展暂不解析。</p></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
@@ -529,7 +534,7 @@
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#gltf-%E5%9C%BA%E6%99%AF%E5%AF%BC%E5%85%A5">glTF 场景导入</a></li><li data-level="2"><a data-outline-link href="#1-%E5%8A%A0%E8%BD%BD%E4%B8%8E%E5%8F%8C%E5%AF%BB%E5%9D%80-gltftree">1. 加载与双寻址（GltfTree）</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9D%90%E6%A0%87%E7%B3%BB%E8%BD%AC%E6%8D%A2%E4%B8%8E%E6%B8%B2%E6%9F%93%E6%B3%A8%E5%86%8C">2. 坐标系转换与渲染注册</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B1%9E%E6%80%A7%E6%98%A0%E5%B0%84%E4%B8%8E%E5%BD%93%E5%89%8D%E8%BE%B9%E7%95%8C">3. 属性映射与当前边界</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#gltf-%E5%9C%BA%E6%99%AF%E5%AF%BC%E5%85%A5">glTF 场景导入</a></li><li data-level="2"><a data-outline-link href="#1-%E5%8A%A0%E8%BD%BD%E4%B8%8E%E5%8F%8C%E5%AF%BB%E5%9D%80-gltftree">1. 加载与双寻址（GltfTree）</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9D%90%E6%A0%87%E7%B3%BB%E8%BD%AC%E6%8D%A2%E4%B8%8E%E5%8A%A8%E7%94%BB%E9%A9%B1%E5%8A%A8">2. 坐标系转换与动画驱动</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B1%9E%E6%80%A7%E6%98%A0%E5%B0%84%E4%B8%8E%E5%BD%93%E5%89%8D%E8%BE%B9%E7%95%8C">3. 属性映射与当前边界</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

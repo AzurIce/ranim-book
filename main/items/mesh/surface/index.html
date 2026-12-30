@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../../status.css">
   <link rel="stylesheet" href="../../../_notist/highlight.css">
   <script src="../../../book.js" defer></script>
-  <link rel="stylesheet" href="../../../version-select.css">
+  <link rel="stylesheet" href="../../../version-select.css"><link rel="stylesheet" href="../../../item-tree.css">
   <script src="../../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../../../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../../../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../../../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -502,7 +509,7 @@
     <span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">YELLOW_C</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
 <span class="z-punctuation z-section z-group z-end z-rust">]</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
 <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_smooth_normals</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><section id="核心特性与方法"><h2>核心特性与方法</h2><ul><li><strong>局部坐标保持原样</strong>：<code>vertices</code> 按行主序存储（下标 <code>i * nv + j</code> 对应第 <code>i</code> 个 <code>u</code> 采样与第 <code>j</code> 个 <code>v</code> 采样），不会对采样结果做隐式的自动居中。若要在场景中整体摆放曲面，使用 <code>wave_surface.transformed(Translation(...))</code> 外挂位姿。</li><li><p><strong>着色与法线控制</strong>：</p><ul><li><code>with_fill_by_z(&amp;[(color, z_val), ...]) -&gt; MStyled&lt;Surface&gt;</code>：根据每个顶点的 <code>z</code> 坐标在按升序排列的色阶表之间线性插值着色并包裹为 <code>MStyled&lt;Surface&gt;</code>（非常适合地形与函数图像，见 <code>examples/perlin_terrain</code>）；</li><li><code>with_vertex_colors(colors) -&gt; MStyled&lt;Surface&gt;</code> 或 <code>.mstyled().with_color(color)</code>：逐顶点自定义或统一纯色；</li><li><code>with_smooth_normals()</code> / <code>update_smooth_normals(&amp;mut self)</code>：计算平滑法线（<code>MStyled&lt;Surface&gt;</code> 同样支持链式 <code>.with_smooth_normals()</code>；若在自定义求值器中动态修改了 <code>surface.vertices</code>，调用 <code>update_smooth_normals()</code> 即可刷新光照法线，见 <code>examples/cloth_wrap</code>）。</li></ul></li><li><strong>渲染与转换</strong>：默认的 <code>MeshItemPlugin</code> 已直接支持裸 <code>Surface</code> 的提取；若要与其他非参数网格做不同分辨率的 <code>Morph</code> 变形，通过 <code>MeshItem::from(surface)</code> 转为通用 <code>MeshItem</code>。</li></ul></section></section></article>
+</span></code></pre><section id="核心特性与方法"><h2>核心特性与方法</h2><ul><li><strong>局部坐标保持原样</strong>：<code>vertices</code> 按行主序存储（下标 <code>i * nv + j</code> 对应第 <code>i</code> 个 <code>u</code> 采样与第 <code>j</code> 个 <code>v</code> 采样），不会对采样结果做隐式的自动居中。若要在场景中整体摆放曲面，使用 <code>wave_surface.transformed(Translation(...))</code> 外挂位姿。</li><li><p><strong>着色与法线控制</strong>：</p><ul><li><code>with_fill_by_z(&amp;[(color, z_val), ...]) -&gt; MStyled&lt;Surface&gt;</code>：根据每个顶点的 <code>z</code> 坐标在按升序排列的色阶表之间线性插值着色并包裹为 <code>MStyled&lt;Surface&gt;</code>（非常适合地形与函数图像，见 <code>examples/perlin_terrain</code>）；</li><li><code>with_vertex_colors(colors) -&gt; MStyled&lt;Surface&gt;</code> 或 <code>.mstyled().with_color(color)</code>：逐顶点自定义或统一纯色；</li><li><code>with_smooth_normals()</code> / <code>update_smooth_normals(&amp;mut self)</code>：计算平滑法线（<code>MStyled&lt;Surface&gt;</code> 同样支持链式 <code>.with_smooth_normals()</code>；若在自定义求值器中动态修改了 <code>surface.vertices</code>，调用 <code>update_smooth_normals()</code> 即可刷新光照法线，见 <code>examples/cloth_wrap</code>）；需要临时切换为多面体硬边效果时，可在 <code>MStyled&lt;Surface&gt;</code> 上设置 <code>.with_flat_shading(true)</code>。</li></ul></li><li><strong>降级与转换</strong>：裸 <code>Surface</code> 与 <code>MStyled&lt;Surface&gt;</code> 在 <code>Lower</code> 阶段自动降级为 <code>Mesh</code> / <code>MStyle</code> 列，由默认 <code>MeshItemPlugin</code> 直接渲染；若要与其他非参数网格做不同分辨率的 <code>Morph</code> 变形，通过 <code>MeshItem::from(surface)</code> 转为通用 <code>MeshItem</code>。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../mesh_item/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">MeshItem（Mesh + MStyled&lt;T&gt;）</span></a>

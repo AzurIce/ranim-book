@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../../status.css">
   <link rel="stylesheet" href="../../../_notist/highlight.css">
   <script src="../../../book.js" defer></script>
-  <link rel="stylesheet" href="../../../version-select.css">
+  <link rel="stylesheet" href="../../../version-select.css"><link rel="stylesheet" href="../../../item-tree.css">
   <script src="../../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../../../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../../../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../../../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -480,10 +487,10 @@
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%87%A0%E4%BD%95%E5%8E%9F%E8%AF%AD%E4%B8%8E%E9%94%9A%E7%82%B9">几何原语与锚点</a></li><li data-level="2"><a data-outline-link href="#1-%E5%87%A0%E4%BD%95%E5%8E%9F%E8%AF%AD%E4%B8%80%E8%A7%88%E8%A1%A8">1. 几何原语一览表</a></li><li data-level="2"><a data-outline-link href="#2-%E8%AF%AD%E4%B9%89%E9%94%9A%E7%82%B9-locate-t">2. 语义锚点（Locate&lt;T&gt;）</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%87%A0%E4%BD%95%E5%8E%9F%E8%AF%AD%E4%B8%8E%E9%94%9A%E7%82%B9">几何原语与锚点</a></li><li data-level="2"><a data-outline-link href="#1-%E5%87%A0%E4%BD%95%E5%8E%9F%E8%AF%AD%E4%B8%80%E8%A7%88%E8%A1%A8">1. 几何原语一览表</a></li><li data-level="2"><a data-outline-link href="#2-%E5%8C%85%E5%9B%B4%E7%9B%92%E5%AE%89%E5%85%A8%E5%A5%91%E7%BA%A6%E4%B8%8E%E8%AF%AD%E4%B9%89%E9%94%9A%E7%82%B9-aabb-locate-t-%E4%B8%8E-aabbpoint">2. 包围盒安全契约与语义锚点（Aabb、Locate&lt;T&gt; 与 AabbPoint）</a></li><li data-level="3"><a data-outline-link href="#%E7%A9%BA%E5%87%A0%E4%BD%95%E5%AE%89%E5%85%A8%E5%A5%91%E7%BA%A6">空几何安全契约</a></li><li data-level="3"><a data-outline-link href="#aabbpoint-%E6%96%B9%E5%90%91%E5%B8%B8%E9%87%8F">AabbPoint 方向常量</a></li><li data-level="3"><a data-outline-link href="#%E5%87%A0%E4%BD%95%E4%B8%93%E5%B1%9E%E9%94%9A%E7%82%B9">几何专属锚点</a></li></ol>
       </details>
       
-      <article class="prose"><section id="几何原语与锚点"><h1>几何原语与锚点</h1><p><code>ranim_items::vitem::geometry</code> 提供 11 种纯几何平面形状类型与专用语义锚点。所有原语均不携带样式字段，既能直接作为帧输出以默认样式渲染，也能通过 <code>.vstyled()</code> 附加样式（支持同类型 <code>Morph</code>），或随时通过 <code>VPath::from(shape)</code> / <code>VItem::from(...)</code> 展开为通用贝塞尔路径。</p><section id="1-几何原语一览表"><h2>1. 几何原语一览表</h2><p>按照 <a href="../../../understand/item/">规范局部原语设计</a>，凡是以原点为中心的参数化形状均不包含世界坐标位置字段，在场景中摆放时统一使用 <code>.transformed(...)</code>：</p><table><thead><tr><th>类型</th><th>构造入口</th><th>几何基准与固有编辑方法</th><th><code>ApplyTransform</code> 直接吸收范围</th><th>转换链</th></tr></thead><tbody><tr><td><strong><code>Circle</code></strong></td><td><code>Circle::new(radius)</code></td><td>原点中心，XY 平面；<code>circle.scale(k)</code> 缩放固有半径</td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Circle → Arc / Ellipse / EllipticArc → VItem</code></td></tr><tr><td><strong><code>Arc</code></strong></td><td><code>Arc::new(angle, radius)</code></td><td>原点圆心，从 <code>(radius, 0, 0)</code> 逆时针扫过 <code>angle</code>；<code>start()</code> / <code>end()</code> / <code>scale(k)</code></td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Arc → EllipticArc → VItem</code></td></tr><tr><td><strong><code>ArcBetweenPoints</code></strong></td><td><code>ArcBetweenPoints::new(start, end, angle)</code></td><td>局部空间过 <code>start</code>、<code>end</code> 且张角为 <code>angle</code> 的圆弧；<code>center()</code> / <code>scale_at(k, anchor)</code></td><td><strong><code>Similarity</code></strong>（支持 <code>shift</code> / <code>rotate_*</code> / <code>scale_uniform</code>）</td><td><code>ArcBetweenPoints → VItem</code></td></tr><tr><td><strong><code>Ellipse</code></strong></td><td><code>Ellipse::new(dvec2(rx, ry))</code></td><td>原点中心，X/Y 半轴为 <code>rx</code>、<code>ry</code></td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Ellipse → EllipticArc → VItem</code></td></tr><tr><td><strong><code>EllipticArc</code></strong></td><td><code>EllipticArc::new(start_angle, angle, radius)</code></td><td>原点中心，从 <code>start_angle</code> 扫过 <code>angle</code> 的椭圆弧</td><td>无（用 <code>Transformed</code> 定位）</td><td><code>EllipticArc → VItem</code></td></tr><tr><td><strong><code>Square</code></strong></td><td><code>Square::new(size)</code></td><td>原点中心，边长 <code>size</code>；<code>sq.scale(k)</code> 缩放固有边长</td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Square → Rectangle / RegularPolygon / Parallelogram / Polygon → VItem</code></td></tr><tr><td><strong><code>Rectangle</code></strong></td><td><code>Rectangle::new(width, height)</code></td><td>原点中心；<code>width()</code> / <code>height()</code>，<code>rect.scale_axes(dvec2(sx, sy))</code> 编辑固有宽高</td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Rectangle → Parallelogram / Polygon → VItem</code></td></tr><tr><td><strong><code>RegularPolygon</code></strong></td><td><code>RegularPolygon::new(sides, radius)</code></td><td>原点中心，外接圆半径 <code>radius</code>（<code>sides &gt;= 3</code>）；<code>points()</code> / <code>outer_circle()</code> / <code>inner_circle()</code></td><td>无（用 <code>Transformed</code> 定位）</td><td><code>RegularPolygon → Polygon / VPath / VItem</code></td></tr><tr><td><strong><code>Parallelogram</code></strong></td><td><code>Parallelogram::new((u, v))</code><code>from_origin_and_axes(origin, (u, v))</code></td><td>顶点依次为 <code>origin</code>、<code>+u</code>、<code>+u+v</code>、<code>+v</code>；<code>vertices()</code></td><td><strong><code>DAffine3</code></strong>（支持任意平移、旋转、非均匀缩放与剪切）</td><td><code>Parallelogram → Polygon / VItem</code></td></tr><tr><td><strong><code>Polygon</code></strong></td><td><code>Polygon::new(points)</code></td><td>任意顶点数（<code>&gt;= 3</code>）闭合多边形；自动按顶点长度补齐对齐（<code>Alignable</code>）</td><td><strong><code>DAffine3</code></strong></td><td><code>Polygon → VItem</code></td></tr><tr><td><strong><code>Line</code></strong></td><td><code>Line::new(start, end)</code></td><td>两端点线段，附加两端外延/内缩量 <code>pub extrude: [f64; 2]</code>；<code>invert()</code> / <code>points_with_extrude()</code></td><td><strong><code>DAffine3</code></strong>（自动按方向拉伸率同步缩放 <code>extrude</code>）</td><td><code>Line → VItem</code></td></tr></tbody></table><blockquote><p>[!TIP] 全部 11 个矢量原语均已实现 <code>Alignable</code> 与 <code>From&lt;Shape&gt; for VPath</code> / <code>VItem</code>（以及 <code>From&lt;VStyled&lt;Shape&gt;&gt; for VItem</code>）。需要修改颜色、透明度或线宽时，使用 prelude 中的 <code>.vstyled()</code>（或 <code>.with_vstyle(style)</code>）包装，例如 <code>Circle::new(1.0).vstyled().with_fill_color(manim::BLUE_C).with_stroke_width(0.04)</code>；且 <code>.vstyled()</code> 与 <code>.transformed(...)</code> 的嵌套顺序完全等价。</p></blockquote></section><section id="2-语义锚点-locate-t"><h2>2. 语义锚点（<code>Locate&lt;T&gt;</code>）</h2><p>除了全通用的三维点 <code>DVec3</code>、质心 <code>Centroid</code> 与包围盒相对锚点 <code>AabbPoint(dvec3(x, y, z))</code>（如 <code>AabbPoint::CENTER</code>、<code>AabbPoint(DVec3::X)</code> 表示包围盒右边缘中点）外，<code>geometry</code> 模块还提供了三类几何专属锚点：</p><ul><li><strong><code>geometry::anchor::Origin</code></strong>：定位圆心或局部基准原点（支持 <code>Circle</code>、<code>Arc</code>、<code>ArcBetweenPoints</code>——返回推导圆心 <code>center()</code>、<code>Ellipse</code>、<code>EllipticArc</code>、<code>TextItem</code>）；</li><li><strong><code>geometry::anchor::Focus::{Pos, Neg}</code></strong>：定位椭圆或椭圆弧在长半轴正/负方向上的焦点 <notist-typst-93fe1f7d-math notist-content="inline" notist-text="plus.minus sqrt(|r_x^2 - r_y^2|)"></notist-typst-93fe1f7d-math>（对圆与圆弧退化为圆心）；</li><li><strong>线段比例锚点 <code>f64</code></strong>：<code>f64</code> 实现了 <code>Locate&lt;Line&gt;</code>，例如 <code>0.0.locate(&amp;line)</code> 为起点、<code>0.5.locate(&amp;line)</code> 为中点、<code>1.0.locate(&amp;line)</code> 为终点。</li></ul><p>其中 <code>Centroid</code>、<code>Origin</code> 与 <code>Focus</code> 均已对 <code>Transformed&lt;T, G&gt;</code> 实现穿透转发：先在 <code>inner</code> 的局部空间算出特征点，再乘上外层位姿变换返回世界坐标：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+      <article class="prose"><section id="几何原语与锚点"><h1>几何原语与锚点</h1><p><code>ranim_items::vitem::geometry</code> 提供 11 种纯几何平面形状类型与专用语义锚点。所有原语均不携带样式字段，既能直接作为帧输出以默认样式渲染，也能通过 <code>.vstyled()</code> 附加样式（支持同类型 <code>Morph</code>），或随时通过 <code>VPath::from(shape)</code> / <code>VItem::from(...)</code> 展开为通用贝塞尔路径。</p><section id="1-几何原语一览表"><h2>1. 几何原语一览表</h2><p>按照 <a href="../../../understand/item/">规范局部原语设计</a>，凡是以原点为中心的参数化形状均不包含世界坐标位置字段，在场景中摆放时统一使用 <code>.transformed(...)</code>：</p><table><thead><tr><th>类型</th><th>构造入口</th><th>几何基准与固有编辑方法</th><th><code>ApplyTransform</code> 直接吸收范围</th><th>转换链</th></tr></thead><tbody><tr><td><strong><code>Circle</code></strong></td><td><code>Circle::new(radius)</code></td><td>原点中心，XY 平面；<code>circle.scale(k)</code> 缩放固有半径</td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Circle → Arc / Ellipse / EllipticArc → VItem</code></td></tr><tr><td><strong><code>Arc</code></strong></td><td><code>Arc::new(angle, radius)</code></td><td>原点圆心，从 <code>(radius, 0, 0)</code> 逆时针扫过 <code>angle</code>；<code>start()</code> / <code>end()</code> / <code>scale(k)</code></td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Arc → EllipticArc → VItem</code></td></tr><tr><td><strong><code>ArcBetweenPoints</code></strong></td><td><code>ArcBetweenPoints::new(start, end, angle)</code></td><td>局部空间过 <code>start</code>、<code>end</code> 且张角为 <code>angle</code> 的圆弧；<code>center()</code> / <code>scale_at(k, anchor)</code></td><td><strong><code>Similarity</code></strong>（支持 <code>shift</code> / <code>rotate_*</code> / <code>scale_uniform</code>）</td><td><code>ArcBetweenPoints → VItem</code></td></tr><tr><td><strong><code>Ellipse</code></strong></td><td><code>Ellipse::new(dvec2(rx, ry))</code></td><td>原点中心，X/Y 半轴为 <code>rx</code>、<code>ry</code></td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Ellipse → EllipticArc → VItem</code></td></tr><tr><td><strong><code>EllipticArc</code></strong></td><td><code>EllipticArc::new(start_angle, angle, radius)</code></td><td>原点中心，从 <code>start_angle</code> 扫过 <code>angle</code> 的椭圆弧</td><td>无（用 <code>Transformed</code> 定位）</td><td><code>EllipticArc → VItem</code></td></tr><tr><td><strong><code>Square</code></strong></td><td><code>Square::new(size)</code></td><td>原点中心，边长 <code>size</code>；<code>sq.scale(k)</code> 缩放固有边长</td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Square → Rectangle / RegularPolygon / Parallelogram / Polygon → VItem</code></td></tr><tr><td><strong><code>Rectangle</code></strong></td><td><code>Rectangle::new(width, height)</code></td><td>原点中心；<code>width()</code> / <code>height()</code>，<code>rect.scale_axes(dvec2(sx, sy))</code> 编辑固有宽高</td><td>无（用 <code>Transformed</code> 定位）</td><td><code>Rectangle → Parallelogram / Polygon → VItem</code></td></tr><tr><td><strong><code>RegularPolygon</code></strong></td><td><code>RegularPolygon::new(sides, radius)</code></td><td>原点中心，外接圆半径 <code>radius</code>（<code>sides &gt;= 3</code>）；<code>points()</code> / <code>outer_circle()</code> / <code>inner_circle()</code></td><td>无（用 <code>Transformed</code> 定位）</td><td><code>RegularPolygon → Polygon / VPath / VItem</code></td></tr><tr><td><strong><code>Parallelogram</code></strong></td><td><code>Parallelogram::new((u, v))</code><code>from_origin_and_axes(origin, (u, v))</code></td><td>顶点依次为 <code>origin</code>、<code>+u</code>、<code>+u+v</code>、<code>+v</code>；<code>vertices()</code></td><td><strong><code>DAffine3</code></strong>（支持任意平移、旋转、非均匀缩放与剪切）</td><td><code>Parallelogram → Polygon / VItem</code></td></tr><tr><td><strong><code>Polygon</code></strong></td><td><code>Polygon::new(points)</code></td><td>任意顶点数（<code>&gt;= 3</code>）闭合多边形；自动按顶点长度补齐对齐（<code>Alignable</code>）</td><td><strong><code>DAffine3</code></strong></td><td><code>Polygon → VItem</code></td></tr><tr><td><strong><code>Line</code></strong></td><td><code>Line::new(start, end)</code></td><td>两端点线段，附加两端外延/内缩量 <code>pub extrude: [f64; 2]</code>；<code>invert()</code> / <code>points_with_extrude()</code></td><td><strong><code>DAffine3</code></strong>（自动按方向拉伸率同步缩放 <code>extrude</code>）</td><td><code>Line → VItem</code></td></tr></tbody></table><blockquote><p>[!TIP] 全部 11 个矢量原语均已实现 <code>Alignable</code> 与 <code>From&lt;Shape&gt; for VPath</code> / <code>VItem</code>（以及 <code>From&lt;VStyled&lt;Shape&gt;&gt; for VItem</code>）。需要修改颜色、透明度、线宽或虚线时，使用 prelude 中的 <code>.vstyled()</code>（或 <code>.with_vstyle(style)</code>）包装，例如 <code>Circle::new(1.0).vstyled().with_fill_color(manim::BLUE_C).with_stroke_width(0.04)</code>；且 <code>.vstyled()</code> 与 <code>.transformed(...)</code> 的嵌套顺序完全等价。</p></blockquote></section><section id="2-包围盒安全契约与语义锚点-aabb-locate-t-与-aabbpoint"><h2>2. 包围盒安全契约与语义锚点（<code>Aabb</code>、<code>Locate&lt;T&gt;</code> 与 <code>AabbPoint</code>）</h2><section id="空几何安全契约"><h3>空几何安全契约</h3><p>动画中随时会出现空几何（如 <code>VPath::empty()</code>、空 <code>Vec</code> 或 <code>Create</code> 的起始帧）。因此 <code>Aabb::aabb()</code>、<code>aabb_size()</code>、<code>aabb_center()</code> 以及 <code>Locate::locate(&amp;self, target)</code> 全部返回 <code>Option</code>：</p><ul><li>空几何返回 <code>None</code>，不会伪造 <code>[0, 0, 0]</code> 污染合并包围盒，也不会 panic；</li><li>对切片或 <code>Vec</code> 求包围盒时，空元素自动跳过；</li><li><code>move_anchor_to</code>、<code>scale_to</code> 等高层定位辅助方法遇到空几何时安全地什么都不做（no-op）。</li></ul></section><section id="aabbpoint-方向常量"><h3><code>AabbPoint</code> 方向常量</h3><p><code>AabbPoint(DVec3)</code> 按包围盒半尺寸比例定位点，内置中心与 <strong>8 个平面方向常量</strong>：</p><table><thead><tr><th>常量</th><th>归一化偏移</th><th>位置</th></tr></thead><tbody><tr><td><code>AabbPoint::CENTER</code></td><td><code>(0, 0, 0)</code></td><td>包围盒中心</td></tr><tr><td><code>AabbPoint::LEFT</code> / <code>AabbPoint::RIGHT</code></td><td><code>(-1, 0, 0)</code> / <code>(+1, 0, 0)</code></td><td>左边中点 / 右边中点</td></tr><tr><td><code>AabbPoint::TOP</code> / <code>AabbPoint::BOTTOM</code></td><td><code>(0, +1, 0)</code> / <code>(0, -1, 0)</code></td><td>上边中点 / 下边中点</td></tr><tr><td><code>AabbPoint::TOP_LEFT</code> / <code>AabbPoint::TOP_RIGHT</code></td><td><code>(-1, +1, 0)</code> / <code>(+1, +1, 0)</code></td><td>左上角 / 右上角</td></tr><tr><td><code>AabbPoint::BOTTOM_LEFT</code> / <code>AabbPoint::BOTTOM_RIGHT</code></td><td><code>(-1, -1, 0)</code> / <code>(+1, -1, 0)</code></td><td>左下角 / 右下角</td></tr></tbody></table></section><section id="几何专属锚点"><h3>几何专属锚点</h3><p>除通用的 <code>DVec3</code>、<code>Centroid</code> 与 <code>AabbPoint</code> 外，<code>geometry</code> 模块还提供三类专用锚点：</p><ul><li><strong><code>geometry::anchor::Origin</code></strong>：定位圆心或局部基准原点（支持 <code>Circle</code>、<code>Arc</code>、<code>ArcBetweenPoints</code>——返回推导圆心 <code>center()</code>、<code>Ellipse</code>、<code>EllipticArc</code>、<code>TextItem</code>）；</li><li><strong><code>geometry::anchor::Focus::{Pos, Neg}</code></strong>：定位椭圆或椭圆弧在长半轴正/负方向上的焦点 <notist-typst-93fe1f7d-math notist-content="inline" notist-text="plus.minus sqrt(|r_x^2 - r_y^2|)"></notist-typst-93fe1f7d-math>（对圆与圆弧退化为圆心）；</li><li><strong>线段比例锚点 <code>f64</code></strong>：<code>f64</code> 实现了 <code>Locate&lt;Line&gt;</code>，例如 <code>0.0.locate(&amp;line)</code> 为起点、<code>0.5.locate(&amp;line)</code> 为中点、<code>1.0.locate(&amp;line)</code> 为终点。</li></ul><p><code>Centroid</code>、<code>Origin</code> 与 <code>Focus</code> 均已对 <code>Transformed&lt;T, G&gt;</code> 实现穿透转发：先在 <code>inner</code> 的局部空间算出特征点，再乘上外层位姿变换返回世界坐标：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
     <span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>DAffine3<span class="z-punctuation z-separator z-rust">,</span> dvec2<span class="z-punctuation z-separator z-rust">,</span> dvec3</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
     <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">geometry<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>Ellipse<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">anchor<span class="z-punctuation z-accessor z-rust">::</span></span>Focus</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
     <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
@@ -494,7 +501,7 @@
 
 <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 局部正焦点 (4, 0, 0) 经平移后位于 (6, 0, 0)：
 </span><span class="z-support z-macro z-rust">assert_eq!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Focus<span class="z-punctuation z-accessor z-rust">::</span></span>Pos<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">locate</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-keyword z-operator z-bitwise z-rust">&amp;</span>placed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-support z-type z-rust">Some</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">6.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre></section></section></article>
+</span></code></pre></section></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../vitem/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">VItem（VPath + VStyled&lt;T&gt;）</span></a>
@@ -504,7 +511,7 @@
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%87%A0%E4%BD%95%E5%8E%9F%E8%AF%AD%E4%B8%8E%E9%94%9A%E7%82%B9">几何原语与锚点</a></li><li data-level="2"><a data-outline-link href="#1-%E5%87%A0%E4%BD%95%E5%8E%9F%E8%AF%AD%E4%B8%80%E8%A7%88%E8%A1%A8">1. 几何原语一览表</a></li><li data-level="2"><a data-outline-link href="#2-%E8%AF%AD%E4%B9%89%E9%94%9A%E7%82%B9-locate-t">2. 语义锚点（Locate&lt;T&gt;）</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%87%A0%E4%BD%95%E5%8E%9F%E8%AF%AD%E4%B8%8E%E9%94%9A%E7%82%B9">几何原语与锚点</a></li><li data-level="2"><a data-outline-link href="#1-%E5%87%A0%E4%BD%95%E5%8E%9F%E8%AF%AD%E4%B8%80%E8%A7%88%E8%A1%A8">1. 几何原语一览表</a></li><li data-level="2"><a data-outline-link href="#2-%E5%8C%85%E5%9B%B4%E7%9B%92%E5%AE%89%E5%85%A8%E5%A5%91%E7%BA%A6%E4%B8%8E%E8%AF%AD%E4%B9%89%E9%94%9A%E7%82%B9-aabb-locate-t-%E4%B8%8E-aabbpoint">2. 包围盒安全契约与语义锚点（Aabb、Locate&lt;T&gt; 与 AabbPoint）</a></li><li data-level="3"><a data-outline-link href="#%E7%A9%BA%E5%87%A0%E4%BD%95%E5%AE%89%E5%85%A8%E5%A5%91%E7%BA%A6">空几何安全契约</a></li><li data-level="3"><a data-outline-link href="#aabbpoint-%E6%96%B9%E5%90%91%E5%B8%B8%E9%87%8F">AabbPoint 方向常量</a></li><li data-level="3"><a data-outline-link href="#%E5%87%A0%E4%BD%95%E4%B8%93%E5%B1%9E%E9%94%9A%E7%82%B9">几何专属锚点</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

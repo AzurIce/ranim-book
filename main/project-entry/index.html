@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../status.css">
   <link rel="stylesheet" href="../_notist/highlight.css">
   <script src="../book.js" defer></script>
-  <link rel="stylesheet" href="../version-select.css">
+  <link rel="stylesheet" href="../version-select.css"><link rel="stylesheet" href="../item-tree.css">
   <script src="../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../items/modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -380,10 +391,6 @@
 
   
 </li>
-
-
-
-<li class="nav-separator" role="presentation"><hr></li>
 
 
 
@@ -565,7 +572,7 @@
     app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">add_plugins</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">my_animation<span class="z-punctuation z-accessor z-rust">::</span></span>ScenesPlugin</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
     app<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">build</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
-</span></code></pre><p>Plugin 封装的是注册和项目配置，不是新的场景编写格式。它也可以携带配置， 或安装自定义 <code>RenderSetup</code>。启用内置 <code>items</code> 时，普通内置场景使用默认渲染配置即可； 复合输出或自定义类型的装配见<a href="../understand/render/extract/">EvaluatedFrame 与值级 Extract</a>。</p></section><section id="仓库的-example-仍然是-example"><h2>仓库的 example 仍然是 example</h2><p>仓库的 <code>[[example]]</code> target 把共享代码放在 <code>scenes.rs</code> 模块，而不是 lib：</p><pre><code class="language-text">examples/hello_ranim/
+</span></code></pre><p>Plugin 封装的是注册和项目配置，不是新的场景编写格式。它也可以携带配置， 或安装自定义 <code>RenderSetup</code>。启用内置 <code>items</code> 时，普通内置场景、各类容器/修改器与复合输出均使用默认渲染配置开箱即用； 需要新增自定义 GPU 图元或自定义渲染 Pass 时的装配方法见<a href="../understand/lower-and-extract/">Lower 与 Extract</a>。</p></section><section id="仓库的-example-仍然是-example"><h2>仓库的 example 仍然是 example</h2><p>仓库的 <code>[[example]]</code> target 把共享代码放在 <code>scenes.rs</code> 模块，而不是 lib：</p><pre><code class="language-text">examples/hello_ranim/
 ├── main.rs     # native main() / WASM 空 main() 和 app() 导出
 └── scenes.rs   # 场景与可选 ScenesPlugin
 </code></pre><p>这是示例的组织选择，不是框架要求。普通项目把同样的场景和 Plugin 放进 lib 后， 入口只需把 <code>scenes::ScenesPlugin</code> 换成库导出的插件，例如 <code>my_animation::ScenesPlugin</code>。 无需复制场景，也无需给 example 添加独立 Cargo 项目。</p></section><section id="热重载不会改变场景库与宿主的边界"><h2>热重载不会改变场景库与宿主的边界</h2><p>可选的 <code>subsecond</code> feature 给场景 constructor 增加热调用边界。native 预览收到 补丁后重新构建当前场景，在原播放位置暂停；它不会重跑整个项目的 Plugin 注册。</p><p><strong>场景能放在 lib 中，与特定版本 dx 能否热补丁这个 lib，是两个问题。</strong> 普通编译、渲染与预览支持上述 lib + bin 布局。修改库中场景能否无需重启生效， 取决于 dx 的 workspace 补丁支持；不能把工具限制写成场景必须在 <code>main.rs</code> 中的 API 约束。 项目注册、配置、依赖和类型布局改变后仍应重新构建并重启。</p><p>本仓库 flake 固定的 dx main 包含 0.7.10 缺少的 workspace 级联筛选修复； 该 main CLI 与当前 0.7 Subsecond runtime 的端到端兼容性尚待验证。</p><section id="启动与工具版本"><h3>启动与工具版本</h3><p>同时启用 <code>cmd-preview</code> 与 <code>subsecond</code>。普通二进制的 dx 0.7.10 工作流：</p><pre><code class="language-sh"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">cargo</span></span><span class="z-meta z-function-call z-arguments z-shell"> install dioxus-cli<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>version</span> 0.7.10<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>locked</span></span>

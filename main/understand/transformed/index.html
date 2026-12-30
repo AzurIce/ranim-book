@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../status.css">
   <link rel="stylesheet" href="../../_notist/highlight.css">
   <script src="../../book.js" defer></script>
-  <link rel="stylesheet" href="../../version-select.css">
+  <link rel="stylesheet" href="../../version-select.css"><link rel="stylesheet" href="../../item-tree.css">
   <script src="../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -476,11 +483,11 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../item/">Item：数据、动画能力与局部原语</a></li><li><span aria-current="page">Transformed&lt;T, G&gt;：类型化变换系统</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../item/">Item：数据、能力与三层组织</a></li><li><span aria-current="page">Transformed&lt;T, G&gt;：类型化变换系统</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#transformed-t-g-%E7%B1%BB%E5%9E%8B%E5%8C%96%E5%8F%98%E6%8D%A2%E7%B3%BB%E7%BB%9F">Transformed&lt;T, G&gt;：类型化变换系统</a></li><li data-level="2"><a data-outline-link href="#1-%E5%8F%98%E6%8D%A2%E7%BE%A4%E9%98%B6%E6%A2%AF%E4%B8%8E%E6%98%BE%E5%BC%8F%E5%8D%87%E7%BA%A7">1. 变换群阶梯与显式升级</a></li><li data-level="2"><a data-outline-link href="#2-%E6%9E%84%E9%80%A0-%E7%BB%84%E5%90%88%E9%A1%BA%E5%BA%8F%E4%B8%8E%E7%B1%BB%E5%9E%8B%E5%8D%87%E7%BA%A7">2. 构造、组合顺序与类型升级</a></li><li data-level="3"><a data-outline-link href="#%E6%9E%84%E9%80%A0%E5%8C%85%E8%A3%85%E5%99%A8">构造包装器</a></li><li data-level="3"><a data-outline-link href="#%E5%A4%96%E4%B9%98-outer-%E4%B8%8E%E5%86%85%E4%B9%98-inner">外乘（Outer）与内乘（Inner）</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%8D%E9%9A%90%E5%BC%8F%E5%8A%A0%E5%AE%BD-%E6%8C%89%E9%9C%80%E6%98%BE%E5%BC%8F%E5%8D%87%E7%BA%A7">不隐式加宽，按需显式升级</a></li><li data-level="2"><a data-outline-link href="#3-applytransform-g-%E4%B8%8E%E7%BC%96%E8%AF%91%E6%9C%9F-bake">3. ApplyTransform&lt;G&gt; 与编译期 .bake()</a></li><li data-level="2"><a data-outline-link href="#4-%E6%8F%92%E5%80%BC%E5%A5%91%E7%BA%A6-%E4%BD%8D%E5%A7%BF%E6%8F%92%E5%80%BC-vs-%E5%BD%A2%E6%80%81-morph">4. 插值契约：位姿插值 vs 形态 Morph</a></li><li data-level="2"><a data-outline-link href="#5-%E8%83%BD%E5%8A%9B%E8%BD%AC%E5%8F%91%E4%B8%8E%E6%B8%B2%E6%9F%93%E8%BE%B9%E7%95%8C">5. 能力转发与渲染边界</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#transformed-t-g-%E7%B1%BB%E5%9E%8B%E5%8C%96%E5%8F%98%E6%8D%A2%E7%B3%BB%E7%BB%9F">Transformed&lt;T, G&gt;：类型化变换系统</a></li><li data-level="2"><a data-outline-link href="#1-%E5%8F%98%E6%8D%A2%E7%BE%A4%E9%98%B6%E6%A2%AF%E4%B8%8E%E6%98%BE%E5%BC%8F%E5%8D%87%E7%BA%A7">1. 变换群阶梯与显式升级</a></li><li data-level="2"><a data-outline-link href="#2-%E6%9E%84%E9%80%A0-%E7%BB%84%E5%90%88%E9%A1%BA%E5%BA%8F%E4%B8%8E%E7%B1%BB%E5%9E%8B%E5%8D%87%E7%BA%A7">2. 构造、组合顺序与类型升级</a></li><li data-level="3"><a data-outline-link href="#%E6%9E%84%E9%80%A0%E5%8C%85%E8%A3%85%E5%99%A8">构造包装器</a></li><li data-level="3"><a data-outline-link href="#%E5%A4%96%E4%B9%98-outer-%E4%B8%8E%E5%86%85%E4%B9%98-inner">外乘（Outer）与内乘（Inner）</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%8D%E9%9A%90%E5%BC%8F%E5%8A%A0%E5%AE%BD-%E6%8C%89%E9%9C%80%E6%98%BE%E5%BC%8F%E5%8D%87%E7%BA%A7">不隐式加宽，按需显式升级</a></li><li data-level="2"><a data-outline-link href="#3-applytransform-g-%E4%B8%8E%E7%BC%96%E8%AF%91%E6%9C%9F-bake">3. ApplyTransform&lt;G&gt; 与编译期 .bake()</a></li><li data-level="2"><a data-outline-link href="#4-%E6%8F%92%E5%80%BC%E5%A5%91%E7%BA%A6-%E4%BD%8D%E5%A7%BF%E6%8F%92%E5%80%BC-vs-%E5%BD%A2%E6%80%81-morph">4. 插值契约：位姿插值 vs 形态 Morph</a></li><li data-level="2"><a data-outline-link href="#5-%E8%83%BD%E5%8A%9B%E8%BD%AC%E5%8F%91-lower-%E6%8B%8D%E5%B9%B3%E4%B8%8E%E4%BD%9C%E7%94%A8%E5%9F%9F%E5%8F%98%E6%8D%A2">5. 能力转发、Lower 拍平与作用域变换</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%8E-billboard-%E5%8F%8A%E6%97%B6%E9%97%B4%E7%BA%BF-with_scope-%E7%9A%84%E9%85%8D%E5%90%88">与 Billboard 及时间线 .with_scope(...) 的配合</a></li></ol>
       </details>
       
       <article class="prose"><section id="transformed-t-g-类型化变换系统"><h1><code>Transformed&lt;T, G&gt;</code>：类型化变换系统</h1><p><code>ranim_core::transformed::Transformed&lt;T, G&gt;</code> 将<strong>物件自身的局部数据 <code>T</code></strong> 与<strong>作用在其外部的空间变换 <code>G</code></strong> 分开存储：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-generic z-rust"><span class="z-entity z-name z-struct z-rust">Transformed</span><span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>T, G<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span></span></span><span class="z-meta z-struct z-rust"> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
@@ -518,17 +525,17 @@ wide<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-s
         </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
     </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
-</span></code></pre><p>由此形成两种清晰可选的动画过渡语义：</p><table><thead><tr><th>过渡方式</th><th>代码表示</th><th>视觉效果</th></tr></thead><tbody><tr><td><strong>位姿插值（刚体/参数运动）</strong></td><td>对 <code>Transformed&lt;T, G&gt;</code> 做 <code>Morph</code>（推荐 <code>G = Rigid</code> 或 <code>Similarity</code>）</td><td>局部几何保持不变（或仅插值半径/颜色等固有参数），运动沿着平移与四元数旋转球面路径平滑过渡</td></tr><tr><td><strong>形态变形（世界空间逐点 Morph）</strong></td><td>先 <code>.bake()</code>（或转为裸 <code>VItem</code> / <code>MeshItem</code>）再做 <code>Morph</code></td><td>两端所有控制点在世界空间沿直线逐点插值，适合正方形变成圆、平面翻折变形等经典 Manim 效果</td></tr></tbody></table><p>下面的交互预览直观对比了大角度旋转下 <strong>左侧 <code>Transformed&lt;Square, Rigid&gt;</code> 刚体位姿插值</strong> 与 <strong>右侧 <code>.bake()</code> 后 <code>VItem</code> 逐点线性 Morph</strong> 的差异（可拖动进度条观察中间帧）：</p><notist-components-ranim-example notist-content="block" notist-name="doc_transformed" notist-scene="pose_vs_morph"></notist-components-ranim-example></section><section id="5-能力转发与渲染边界"><h2>5. 能力转发与渲染边界</h2><p><code>Transformed&lt;T, G&gt;</code> 自动转发了日常动画与布局所需的绝大多数 Trait：</p><ul><li><strong>样式与创建动画</strong>：转发 <code>Opacity</code>、<code>FillColor</code>、<code>StrokeColor</code>、<code>StrokeWidth</code>、<code>Alignable</code>、<code>Partial</code>（在 <code>inner</code> 局部空间截取片段并原样保留外层位姿）与 <code>Empty</code>（<code>T::empty()</code> 配 <code>G::identity()</code>），因此被包裹的 <code>VItem</code> 可以直接传入 <code>FadeIn</code>、<code>Create</code>、<code>Write</code>、<code>Morph</code> 和 <code>Rotate</code>；</li><li><strong>包围盒与锚点</strong>：<code>Aabb</code> 将 <code>inner.aabb()</code> 的八个角点变换到外部空间后重新取极值；<code>Centroid</code>、<code>Origin</code> 与椭圆 <code>Focus</code> 先在 <code>inner</code> 局部空间定位，再乘外层变换得到世界坐标；</li><li><strong>渲染提取</strong>：求值帧原样保存 <code>Transformed&lt;T, G&gt;</code>。到了渲染侧，只要 <code>T: Extract</code> 且 <code>G: Clone + Into&lt;DAffine3&gt;</code>，提取器就会通过 <code>ctx.with_transform(...)</code> 将本层变换左乘累积进上下文，最终写入 <code>RenderVItem::transform</code> 或 <code>RenderMeshItem::transform</code>（局部顶点不发生拷贝改写）。</li></ul><blockquote><p>[!IMPORTANT] 内置的 <code>RanimItemsPlugin</code> 默认只注册裸内置物件类型（如 <code>Circle</code>、<code>VItem</code>、<code>MeshItem</code>）。若你的动画叶子直接将 <code>Transformed&lt;Circle, Rigid&gt;</code> 作为最终输出写入帧，需在项目的 <code>RenderSetup</code> 中注册该精确类型的提取插件：<code>ExtractPlugin::&lt;Transformed&lt;Circle, Rigid&gt;&gt;::default()</code>。详见 <a href="../render/extract/">EvaluatedFrame 与值级 Extract</a>。</p></blockquote></section></section></article>
+</span></code></pre><p>由此形成两种清晰可选的动画过渡语义：</p><table><thead><tr><th>过渡方式</th><th>代码表示</th><th>视觉效果</th></tr></thead><tbody><tr><td><strong>位姿插值（刚体/参数运动）</strong></td><td>对 <code>Transformed&lt;T, G&gt;</code> 做 <code>Morph</code>（推荐 <code>G = Rigid</code> 或 <code>Similarity</code>）</td><td>局部几何保持不变（或仅插值半径/颜色等固有参数），运动沿着平移与四元数旋转球面路径平滑过渡</td></tr><tr><td><strong>形态变形（世界空间逐点 Morph）</strong></td><td>先 <code>.bake()</code>（或转为裸 <code>VItem</code> / <code>MeshItem</code>）再做 <code>Morph</code></td><td>两端所有控制点在世界空间沿直线逐点插值，适合正方形变成圆、平面翻折变形等经典 Manim 效果</td></tr></tbody></table><p>下面的交互预览直观对比了大角度旋转下 <strong>左侧 <code>Transformed&lt;Square, Rigid&gt;</code> 刚体位姿插值</strong> 与 <strong>右侧 <code>.bake()</code> 后 <code>VItem</code> 逐点线性 Morph</strong> 的差异（可拖动进度条观察中间帧）：</p><notist-components-ranim-example notist-content="block" notist-name="doc_transformed" notist-scene="pose_vs_morph"></notist-components-ranim-example></section><section id="5-能力转发-lower-拍平与作用域变换"><h2>5. 能力转发、<code>Lower</code> 拍平与作用域变换</h2><p><code>Transformed&lt;T, G&gt;</code> 自动转发了日常动画与布局所需的绝大多数 Trait：</p><ul><li><strong>样式与创建动画</strong>：转发 <code>Opacity</code>、<code>FillColor</code>、<code>StrokeColor</code>、<code>StrokeWidth</code>、<code>Alignable</code>、<code>Partial</code>（在 <code>inner</code> 局部空间截取片段并原样保留外层位姿）与 <code>Empty</code>（<code>T::empty()</code> 配 <code>G::identity()</code>），因此被包裹的 <code>VItem</code> 可以直接传入 <code>FadeIn</code>、<code>Create</code>、<code>Write</code>、<code>Morph</code> 和 <code>Rotate</code>；</li><li><strong>包围盒与锚点</strong>：<code>Aabb</code> 将 <code>inner.aabb()</code> 的八个角点变换到外部空间后重新取极值（空几何安全返回 <code>None</code>）；<code>Centroid</code>、<code>Origin</code> 与椭圆 <code>Focus</code> 先在 <code>inner</code> 局部空间定位，再乘外层变换得到世界坐标；</li><li><strong>零配置 <code>Lower</code> 与渲染提取</strong>：<code>Transformed&lt;T, G&gt;</code> 实现了 <code>Lower</code>——降级时把 <code>WorldTransform(self.transform.into())</code> 压入 <code>LowerContext</code> 的作用域栈（多层嵌套自动左乘合并，退出子树时完整恢复旧值，哪怕中间出现 <code>scale = 0</code> 的奇异矩阵也不需要求逆）。渲染底座默认已安装 <code>ExtractPlugin::&lt;WorldTransform&gt;</code>，自动同步到共享渲染实体的 <code>RenderTransform</code> 组件上（局部顶点零改写）。因此无论套在 <code>Circle</code>、<code>VItem</code>、<code>MeshItem</code>、<code>CameraFrame</code> 还是任意 <code>Vec</code> / <code>Node</code> 外面，都<strong>无需注册任何 <code>ExtractPlugin</code></strong>，详见 <a href="../lower-and-extract/">Lower 与 Extract</a>。</li></ul><section id="与-billboard-及时间线-with_scope-的配合"><h3>与 <code>Billboard</code> 及时间线 <code>.with_scope(...)</code> 的配合</h3><ul><li><strong>与 <code>Billboard</code> 的内外边界</strong>：包在 <code>Billboard</code> 外面的 <code>Transformed</code> 决定广告牌在世界空间中的锚点位置与缩放（其旋转分量由相机朝向替代）；包在 <code>Billboard</code> 里面的 <code>Transformed</code> 则留在面向相机之后的局部平面内生效，详见 <a href="../../items/modifiers/">Billboard 与动态清屏色</a>。</li><li><strong>时间线级作用域变换</strong>：不想把位姿包进每个物件类型里，或者想让一整条 <code>seq!</code> / <code>stack!</code> 轨道一起移动、缩放、公转时，直接在动画节点外层调用 <code>.with_scope(...)</code> 配合 <code>scope::transform(tf)</code>、<code>scope::shift(delta)</code>、<code>scope::scale(factor, pivot)</code> / <code>scope::scale_uniform(f, pivot)</code>、<code>scope::rotate(angle, axis, pivot)</code>、<code>scope::transform_lerp(from, to)</code> 或 <code>scope::transform_eval(e)</code> 即可，详见 <a href="../anim/">Anim：定义、编排与时空作用域</a>。</li></ul></section></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
-        <a rel="prev" href="../item/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Item：数据、动画能力与局部原语</span></a>
+        <a rel="prev" href="../item/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Item：数据、能力与三层组织</span></a>
         <a rel="next" href="../eval/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Eval：归一化进度与求值器</span></a>
       </nav>
       
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#transformed-t-g-%E7%B1%BB%E5%9E%8B%E5%8C%96%E5%8F%98%E6%8D%A2%E7%B3%BB%E7%BB%9F">Transformed&lt;T, G&gt;：类型化变换系统</a></li><li data-level="2"><a data-outline-link href="#1-%E5%8F%98%E6%8D%A2%E7%BE%A4%E9%98%B6%E6%A2%AF%E4%B8%8E%E6%98%BE%E5%BC%8F%E5%8D%87%E7%BA%A7">1. 变换群阶梯与显式升级</a></li><li data-level="2"><a data-outline-link href="#2-%E6%9E%84%E9%80%A0-%E7%BB%84%E5%90%88%E9%A1%BA%E5%BA%8F%E4%B8%8E%E7%B1%BB%E5%9E%8B%E5%8D%87%E7%BA%A7">2. 构造、组合顺序与类型升级</a></li><li data-level="3"><a data-outline-link href="#%E6%9E%84%E9%80%A0%E5%8C%85%E8%A3%85%E5%99%A8">构造包装器</a></li><li data-level="3"><a data-outline-link href="#%E5%A4%96%E4%B9%98-outer-%E4%B8%8E%E5%86%85%E4%B9%98-inner">外乘（Outer）与内乘（Inner）</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%8D%E9%9A%90%E5%BC%8F%E5%8A%A0%E5%AE%BD-%E6%8C%89%E9%9C%80%E6%98%BE%E5%BC%8F%E5%8D%87%E7%BA%A7">不隐式加宽，按需显式升级</a></li><li data-level="2"><a data-outline-link href="#3-applytransform-g-%E4%B8%8E%E7%BC%96%E8%AF%91%E6%9C%9F-bake">3. ApplyTransform&lt;G&gt; 与编译期 .bake()</a></li><li data-level="2"><a data-outline-link href="#4-%E6%8F%92%E5%80%BC%E5%A5%91%E7%BA%A6-%E4%BD%8D%E5%A7%BF%E6%8F%92%E5%80%BC-vs-%E5%BD%A2%E6%80%81-morph">4. 插值契约：位姿插值 vs 形态 Morph</a></li><li data-level="2"><a data-outline-link href="#5-%E8%83%BD%E5%8A%9B%E8%BD%AC%E5%8F%91%E4%B8%8E%E6%B8%B2%E6%9F%93%E8%BE%B9%E7%95%8C">5. 能力转发与渲染边界</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#transformed-t-g-%E7%B1%BB%E5%9E%8B%E5%8C%96%E5%8F%98%E6%8D%A2%E7%B3%BB%E7%BB%9F">Transformed&lt;T, G&gt;：类型化变换系统</a></li><li data-level="2"><a data-outline-link href="#1-%E5%8F%98%E6%8D%A2%E7%BE%A4%E9%98%B6%E6%A2%AF%E4%B8%8E%E6%98%BE%E5%BC%8F%E5%8D%87%E7%BA%A7">1. 变换群阶梯与显式升级</a></li><li data-level="2"><a data-outline-link href="#2-%E6%9E%84%E9%80%A0-%E7%BB%84%E5%90%88%E9%A1%BA%E5%BA%8F%E4%B8%8E%E7%B1%BB%E5%9E%8B%E5%8D%87%E7%BA%A7">2. 构造、组合顺序与类型升级</a></li><li data-level="3"><a data-outline-link href="#%E6%9E%84%E9%80%A0%E5%8C%85%E8%A3%85%E5%99%A8">构造包装器</a></li><li data-level="3"><a data-outline-link href="#%E5%A4%96%E4%B9%98-outer-%E4%B8%8E%E5%86%85%E4%B9%98-inner">外乘（Outer）与内乘（Inner）</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%8D%E9%9A%90%E5%BC%8F%E5%8A%A0%E5%AE%BD-%E6%8C%89%E9%9C%80%E6%98%BE%E5%BC%8F%E5%8D%87%E7%BA%A7">不隐式加宽，按需显式升级</a></li><li data-level="2"><a data-outline-link href="#3-applytransform-g-%E4%B8%8E%E7%BC%96%E8%AF%91%E6%9C%9F-bake">3. ApplyTransform&lt;G&gt; 与编译期 .bake()</a></li><li data-level="2"><a data-outline-link href="#4-%E6%8F%92%E5%80%BC%E5%A5%91%E7%BA%A6-%E4%BD%8D%E5%A7%BF%E6%8F%92%E5%80%BC-vs-%E5%BD%A2%E6%80%81-morph">4. 插值契约：位姿插值 vs 形态 Morph</a></li><li data-level="2"><a data-outline-link href="#5-%E8%83%BD%E5%8A%9B%E8%BD%AC%E5%8F%91-lower-%E6%8B%8D%E5%B9%B3%E4%B8%8E%E4%BD%9C%E7%94%A8%E5%9F%9F%E5%8F%98%E6%8D%A2">5. 能力转发、Lower 拍平与作用域变换</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%8E-billboard-%E5%8F%8A%E6%97%B6%E9%97%B4%E7%BA%BF-with_scope-%E7%9A%84%E9%85%8D%E5%90%88">与 Billboard 及时间线 .with_scope(...) 的配合</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../status.css">
   <link rel="stylesheet" href="../../_notist/highlight.css">
   <script src="../../book.js" defer></script>
-  <link rel="stylesheet" href="../../version-select.css">
+  <link rel="stylesheet" href="../../version-select.css"><link rel="stylesheet" href="../../item-tree.css">
   <script src="../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../items/modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -496,7 +503,7 @@
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
 </span></code></pre><section id="1-纯查询契约与唯一进度坐标"><h2>1. 纯查询契约与唯一进度坐标</h2><p><code>Eval</code> 遵循两条严格的设计约束：</p><ol><li><strong><code>&amp;self</code> 上的纯查询</strong>：无论顺播、倒退拖拽还是在同一帧反复采样，相同的 <code>alpha</code> 必须返回相同的 <code>Output</code>。求值器绝不依赖外部调用顺序来维持正确性。</li><li><p><strong>进度是唯一坐标（没有 <code>Time</code> 或 <code>fps</code>）</strong>：<code>ranim_core::time</code> 只定义了两个 <code>f64</code> 类型别名：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-type z-rust">type</span> <span class="z-entity z-name z-type z-rust">Alpha</span> <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-storage z-type z-rust">f64</span><span class="z-punctuation z-terminator z-rust">;</span>       <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 归一化进度 [0, 1]
 </span><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-type z-rust">type</span> <span class="z-entity z-name z-type z-rust">DeltaAlpha</span> <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-storage z-type z-rust">f64</span><span class="z-punctuation z-terminator z-rust">;</span>  <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 归一化进度步长 1/N
-</span></span></code></pre><p>求值器看不到全局场景秒数、渲染帧率（30 fps 或 60 fps）、起始时间或缓动函数。外层的运行节点 <a href="../anim/"><code>AnimNode</code></a> 负责先将全局时间通过时间窗口与 <code>rate_func</code> 映射成局部 <code>alpha</code>，再调用 <code>eval_alpha(alpha)</code>。</p></li></ol><p>因此，<strong>内容定义与播放配置完全正交</strong>：把一段动画从 <code>.with_duration(2.0)</code> 改成 <code>.with_duration(4.0).with_rate_func(smooth)</code>，只是改变了“哪个 <code>alpha</code> 在哪一秒被采样”，动画轨迹本身不会发生任何改变或数值漂移。</p></section><section id="2-构造求值器的四种方式"><h2>2. 构造求值器的四种方式</h2><p>根据内容是否有闭式解析解、是否需要跨场景复用，Ranim 提供四种构造 <code>Eval</code> 的方式：</p><table><thead><tr><th>方式</th><th>适用场景</th><th>核心入口</th></tr></thead><tbody><tr><td><strong><code>Static(value)</code></strong></td><td>固定不变的静态画面（以及零时长 <code>show</code> / <code>hide</code> 事件）</td><td><code>item.show()</code> / <code>item.hide()</code> / <code>Static(item)</code></td></tr><tr><td><strong><code>Pure&lt;F&gt;</code></strong></td><td>任意可直接由 <code>alpha</code> 算出结果的闭式函数（参数曲线、仪表读数、程序化生成）</td><td><code>Pure::new(|alpha| ...)</code></td></tr><tr><td><strong><code>Iterative&lt;S, E&gt;</code></strong></td><td>物理积分、粒子、混沌系统（三体、弹簧、布料碰撞）等只能逐步递推的状态演化</td><td><code>Iterative::from_fn(init, step).with_steps(N)</code></td></tr><tr><td><strong>手写 <code>impl Eval</code></strong></td><td>需要携带多个预处理缓存字段的专用求值器（如内置 <code>MorphEval</code>、<code>WriteEval</code>）</td><td>自定义结构体实现 <code>Eval</code></td></tr></tbody></table><section id="2-1-静态值-static-show-与-hide"><h3>2.1 静态值：<code>Static</code>、<code>show()</code> 与 <code>hide()</code></h3><p><code>Static&lt;T&gt;(pub T)</code> 对任意 <code>alpha</code> 都克隆返回内部值。prelude 中的 <code>StaticAnim</code> 为所有可入帧类型提供了零时长快捷方法：</p><ul><li><code>item.show()</code>：零时长、enabled 的静态定义（配合 <code>AnimSequence::hold</code> 保持画面，或直接 <code>.with_duration(secs)</code> 持续输出）；</li><li><code>item.hide()</code>：零时长、disabled 的静态定义（在 <code>AnimSequence</code> 中截断前序保持状态）。</li></ul></section><section id="2-2-闭式函数-pure"><h3>2.2 闭式函数：<code>Pure</code></h3><p>Rust 闭包是匿名类型，无法直接为其实现自定义 Trait，因此用 <code>Pure</code> 包装 <code>Fn(f64) -&gt; T</code>：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">geometry<span class="z-punctuation z-accessor z-rust">::</span></span>Circle<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></code></pre><p>求值器看不到全局场景秒数、渲染帧率（30 fps 或 60 fps）、起始时间或缓动函数。外层的运行节点 <a href="../anim/"><code>AnimNode</code></a> 负责先将全局时间通过时间窗口与 <code>rate_func</code> 映射成局部 <code>alpha</code>，再调用 <code>eval_alpha(alpha)</code>。</p></li></ol><p>因此，<strong>内容定义与播放配置完全独立</strong>：把一段动画从 <code>.with_duration(2.0)</code> 改成 <code>.with_duration(4.0).with_rate_func(smooth)</code>，只是改变了“哪个 <code>alpha</code> 在哪一秒被采样”，动画轨迹本身不会发生任何改变或数值漂移。</p></section><section id="2-构造求值器的四种方式"><h2>2. 构造求值器的四种方式</h2><p>根据内容是否有闭式解析解、是否需要跨场景复用，Ranim 提供四种构造 <code>Eval</code> 的方式：</p><table><thead><tr><th>方式</th><th>适用场景</th><th>核心入口</th></tr></thead><tbody><tr><td><strong><code>Static(value)</code></strong></td><td>固定不变的静态画面（以及零时长 <code>show</code> / <code>hide</code> 事件）</td><td><code>item.show()</code> / <code>item.hide()</code> / <code>Static(item)</code></td></tr><tr><td><strong><code>Pure&lt;F&gt;</code></strong></td><td>任意可直接由 <code>alpha</code> 算出结果的闭式函数（参数曲线、仪表读数、程序化生成）</td><td><code>Pure::new(|alpha| ...)</code></td></tr><tr><td><strong><code>Iterative&lt;S, E&gt;</code></strong></td><td>物理积分、粒子、混沌系统（三体、弹簧、布料碰撞）等只能逐步递推的状态演化</td><td><code>Iterative::from_fn(init, step).with_steps(N)</code></td></tr><tr><td><strong>手写 <code>impl Eval</code></strong></td><td>需要携带多个预处理缓存字段的专用求值器（如内置 <code>MorphEval</code>、<code>WriteEval</code>）</td><td>自定义结构体实现 <code>Eval</code></td></tr></tbody></table><section id="2-1-静态值-static-show-与-hide"><h3>2.1 静态值：<code>Static</code>、<code>show()</code> 与 <code>hide()</code></h3><p><code>Static&lt;T&gt;(pub T)</code> 对任意 <code>alpha</code> 都克隆返回内部值。prelude 中的 <code>StaticAnim</code> 为所有可入帧类型提供了零时长快捷方法：</p><ul><li><code>item.show()</code>：零时长、enabled 的静态定义（配合 <code>AnimSequence::hold</code> 保持画面，或直接 <code>.with_duration(secs)</code> 持续输出）；</li><li><code>item.hide()</code>：零时长、disabled 的静态定义（在 <code>AnimSequence</code> 中截断前序保持状态）。</li></ul></section><section id="2-2-闭式函数-pure"><h3>2.2 闭式函数：<code>Pure</code></h3><p>Rust 闭包是匿名类型，无法直接为其实现自定义 Trait，因此用 <code>Pure</code> 包装 <code>Fn(f64) -&gt; T</code>：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">geometry<span class="z-punctuation z-accessor z-rust">::</span></span>Circle<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
 
 <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 半径随 alpha 从 0.5 振荡增长到 2.5（闭包需满足 Clone）
 </span><span class="z-storage z-type z-rust">let</span> wave <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">Pure<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">|</span></span></span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-variable z-parameter z-rust">alpha</span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-storage z-type z-rust">f64</span><span class="z-punctuation z-section z-parameters z-end z-rust">|</span></span> </span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
@@ -536,7 +543,7 @@
 <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_steps</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-integer z-decimal z-rust">480</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
 <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">into_animation</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
 <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_duration</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>sim_secs</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><ul><li><strong>复杂模拟实现命名 <code>IterativeEval</code> 结构体</strong>：当存在重力常数、网格连接表等较多参数时，将参数作为结构体字段。所有可变演化数据都放在 <code>Output</code> 中，保证重置回放100%确定性。</li><li><strong>状态与几何分离</strong>：上面的 <code>SpringState</code> 并不包含 <code>Circle</code> 或 <code>Line</code>。它原样进入求值帧后，只需在渲染侧为 <code>SpringState</code> 实现 <a href="../render/extract/"><code>Extract</code></a>（把 <code>state.x</code> 画成方块和弹簧折线），就能将物理计算与视觉表现干净地分开（参考仓库的 <code>nbody</code> 与 <code>cloth_wrap</code> 示例）。</li></ul><p>下面的交互演示同屏对比了左侧闭式解 <code>Pure</code>（李萨如轨迹）与右侧步进积分 <code>Iterative</code>（非线性阻尼单摆，随意拖拽进度条即可触发快照重置回放）：</p><notist-components-ranim-example notist-content="block" notist-name="doc_eval" notist-scene="pure_vs_iterative"></notist-components-ranim-example></section></section><section id="3-从-eval-进入-anim-层"><h2>3. 从 <code>Eval</code> 进入 <code>Anim</code> 层</h2><p><strong>实现 <code>Eval</code> 本身不会自动赋予动画默认播放时长</strong>——因为求值器只定义 <code>[0, 1]</code> 进度空间，不知道自己应该播 1 秒还是 5 秒：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim_core<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><ul><li><strong>复杂模拟实现命名 <code>IterativeEval</code> 结构体</strong>：当存在重力常数、网格连接表等较多参数时，将参数作为结构体字段。所有可变演化数据都放在 <code>Output</code> 中，保证重置回放100%确定性。</li><li><strong>状态与几何分离</strong>：上面的 <code>SpringState</code> 并不包含 <code>Circle</code> 或 <code>Line</code>。只需在纯 CPU 侧为 <code>SpringState</code> 实现 <a href="../lower-and-extract/"><code>Lower</code></a>（把 <code>state.x</code> 展开成方块和弹簧折线，不需要任何渲染插件注册），就能将物理计算与视觉表现干净地分开（参考仓库的 <code>nbody</code> 与 <code>cloth_wrap</code> 示例）。</li></ul><p>下面的交互演示同屏对比了左侧闭式解 <code>Pure</code>（李萨如轨迹）与右侧步进积分 <code>Iterative</code>（非线性阻尼单摆，随意拖拽进度条即可触发快照重置回放）：</p><notist-components-ranim-example notist-content="block" notist-name="doc_eval" notist-scene="pure_vs_iterative"></notist-components-ranim-example></section></section><section id="3-从-eval-进入-anim-层"><h2>3. 从 <code>Eval</code> 进入 <code>Anim</code> 层</h2><p><strong>实现 <code>Eval</code> 本身不会自动赋予动画默认播放时长</strong>——因为求值器只定义 <code>[0, 1]</code> 进度空间，不知道自己应该播 1 秒还是 5 秒：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim_core<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-terminator z-rust">;</span>
 
 <span class="z-meta z-annotation z-rust"><span class="z-punctuation z-definition z-annotation z-rust">#</span><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-variable z-annotation z-rust">derive</span><span class="z-meta z-annotation z-parameters z-rust"><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span></span><span class="z-meta z-annotation z-parameters z-rust"><span class="z-meta z-group z-rust">Clone</span></span><span class="z-meta z-annotation z-parameters z-rust"><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-punctuation z-section z-group z-end z-rust">]</span></span>
 <span class="z-meta z-struct z-rust"><span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">Ramp</span></span><span class="z-punctuation z-terminator z-rust">;</span>
@@ -547,11 +554,11 @@
 
 <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 编译错误：裸 Eval 未实现 Unplaced，不能直接配置播放窗口
 </span><span class="z-storage z-type z-rust">let</span> <span class="z-keyword z-operator z-rust">_</span> <span class="z-keyword z-operator z-assignment z-rust">=</span> Ramp<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_duration</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">2.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><p>将 <code>Eval</code> 接入时间编排有两条明确路径：</p><ol><li><strong>直接作为独立动画播放：<code>.into_animation()</code>（<code>EvalExt</code>）</strong> 要求求值器满足 <code>E: Eval + Clone + 'static</code>（以便保留式定义每次 <code>build</code> 时能克隆出全新的运行实例，重置 <code>Iterative</code> 的积分缓存），将其包装为默认窗口 <strong>1.0 秒</strong>的 <code>EvalAnim&lt;E&gt;</code>，随后便可自由链式调用 <code>.with_duration(...)</code>、<code>.with_rate_func(...)</code>、<code>.at(...)</code> 或放入 <code>seq!</code> / <code>stack!</code>。</li><li><strong>封装在可复用动画配方内部：<code>AnimNode::from_eval(eval, default_secs)</code></strong> 编写自定义 <a href="../anim/"><code>AnimRecipe&lt;T&gt;</code></a>（如 <code>FadeIn</code>、<code>Morph</code>）时，在 <code>build(&amp;self, input: &amp;T) -&gt; AnimNode</code> 方法内准备具体的求值器，并用 <code>AnimNode::from_eval(eval, 1.0)</code> 直接指定该配方的自然时长（此时求值器无需实现 <code>Clone</code>）。</li></ol><p>此外，<code>EvalExt</code> 还为手写求值器提供了两个立即采样辅助方法：</p><ul><li><code>eval.apply_alpha_to(&amp;mut item, alpha)</code>：将进度 <code>alpha</code> 处的求值结果写入变量 <code>item</code> 并返回 <code>eval</code> 本身；</li><li><code>eval.apply_to(&amp;mut item)</code>：等价于 <code>apply_alpha_to(&amp;mut item, 1.0)</code>，适合在使用 <code>Pure</code> 编写过程式动画时顺手同步局部变量的末态。对于标准物件动画，优先使用下一章介绍的 <code>item.anim_mut(recipe)</code>。</li></ul></section></section></article>
+</span></code></pre><p>将 <code>Eval</code> 接入时间编排有三条明确路径：</p><ol><li><strong>直接作为独立动画播放：<code>.into_animation()</code>（<code>EvalExt</code>）</strong> 要求求值器满足 <code>E: Eval + Clone + 'static</code> 且 <code>E::Output: Lower</code>（每次 <code>build</code> 会克隆出独立的运行实例并重置 <code>Iterative</code> 的积分缓存），将其包装为默认窗口 <strong>1.0 秒</strong>的 <code>EvalAnim&lt;E&gt;</code>，随后便可自由链式调用 <code>.with_duration(...)</code>、<code>.with_rate_func(...)</code>、<code>.with_scope(...)</code>、<code>.at(...)</code> 或放入 <code>seq!</code> / <code>stack!</code>。</li><li><strong>直接作为动态时间线修饰器：<code>.into_scope()</code>（<code>EvalExt</code>）</strong> 当求值器输出实现 <a href="../lower-and-extract/"><code>ApplyScope</code></a>（如 <code>WorldTransform</code>、<code>VStyle</code>、<code>MStyle</code>、<code>BillboardMode</code>）且满足 <code>E: Eval + Clone + 'static</code> 时，调用 <code>.into_scope()</code> 会包装为动态 <code>ScopeDef</code>，可直接配置 <code>.at(...)</code> / <code>.with_duration(...)</code> / <code>.with_rate_func(...)</code> 并传给 <code>.with_scope(...)</code>。</li><li><strong>封装在可复用动画配方内部：<code>EvalRecipe&lt;T&gt;</code> 与 <code>AnimNode::from_eval</code></strong> 编写自定义动画配方（如 <code>FadeIn</code>、<code>Morph</code>）时，单叶子配方优先实现 <a href="../anim/"><code>EvalRecipe&lt;T&gt;</code></a>（提供 <code>prepare(&amp;self, input: &amp;T) -&gt; Self::Eval</code> 与 <code>duration_secs</code>），只要输出满足 <code>Lower</code> 就会自动桥接到 <code>AnimRecipe&lt;T&gt;</code>；若需要直接构造复合子树或自定义时间壳，再实现 <code>AnimRecipe&lt;T&gt;</code> 并调用 <code>AnimNode::from_eval(eval, default_secs)</code>（此时求值器无需实现 <code>Clone</code>，且因为 <code>hold</code> 采用声明式时间钳位，叶子输出也不需要额外实现 <code>Clone</code>）。</li></ol><p>此外，<code>EvalExt</code> 还为手写求值器提供了两个立即采样辅助方法：</p><ul><li><code>eval.apply_alpha_to(&amp;mut item, alpha)</code>：将进度 <code>alpha</code> 处的求值结果写入变量 <code>item</code> 并返回 <code>eval</code> 本身；</li><li><code>eval.apply_to(&amp;mut item)</code>：等价于 <code>apply_alpha_to(&amp;mut item, 1.0)</code>，适合在使用 <code>Pure</code> 编写过程式动画时顺手同步局部变量的末态。对于标准物件动画，优先使用下一章介绍的 <code>item.anim_mut(recipe)</code>。</li></ul></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../transformed/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
-        <a rel="next" href="../anim/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Anim：保留式定义、绑定与编排</span></a>
+        <a rel="next" href="../anim/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">Anim：定义、编排与时空作用域</span></a>
       </nav>
       
     </main>

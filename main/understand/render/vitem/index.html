@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../../status.css">
   <link rel="stylesheet" href="../../../_notist/highlight.css">
   <script src="../../../book.js" defer></script>
-  <link rel="stylesheet" href="../../../version-select.css">
+  <link rel="stylesheet" href="../../../version-select.css"><link rel="stylesheet" href="../../../item-tree.css">
   <script src="../../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../../item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../../anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../../anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../../items/camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../items/modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -476,14 +483,14 @@
 </script>
     <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
     <main id="page-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Render：求值帧、提取与 Schedule 管线</a></li><li><span aria-current="page">内置管线剖析：RenderVPath / RenderVStyle</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Render：渲染世界与 Schedule 管线</a></li><li><span aria-current="page">内置管线剖析：RenderVPath / RenderVStyle</span></li></ol></nav>
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%AE%A1%E7%BA%BF%E5%89%96%E6%9E%90-rendervpath-%E4%B8%8E-rendervstyle">内置管线剖析：RenderVPath 与 RenderVStyle</a></li><li data-level="2"><a data-outline-link href="#1-%E5%B9%B3%E8%A1%8C%E6%B8%B2%E6%9F%93%E7%BB%84%E4%BB%B6-rendervpath-%E4%B8%8E-rendervstyle">1. 平行渲染组件：RenderVPath 与 RenderVStyle</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9C%A8-renderschedule-%E4%B8%8A%E7%9A%84%E6%8C%82%E8%BD%BD%E9%93%BE%E8%B7%AF">2. 在 RenderSchedule 上的挂载链路</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B9%B3%E9%9D%A2%E6%8A%95%E5%BD%B1%E5%81%87%E8%AE%BE%E4%B8%8E%E6%B3%95%E5%90%91%E6%8E%A8%E5%AF%BC">3. 平面投影假设与法向推导</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%AE%A1%E7%BA%BF%E5%89%96%E6%9E%90-rendervpath-%E4%B8%8E-rendervstyle">内置管线剖析：RenderVPath 与 RenderVStyle</a></li><li data-level="2"><a data-outline-link href="#1-%E5%B9%B3%E8%A1%8C%E6%B8%B2%E6%9F%93%E7%BB%84%E4%BB%B6-rendervpath-%E4%B8%8E-rendervstyle">1. 平行渲染组件：RenderVPath 与 RenderVStyle</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9C%A8-renderschedule-%E4%B8%8A%E7%9A%84%E6%8C%82%E8%BD%BD%E9%93%BE%E8%B7%AF">2. 在 RenderSchedule 上的挂载链路</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B1%8F%E5%B9%95%E5%AF%BC%E6%95%B0%E6%8A%97%E9%94%AF%E9%BD%BF-%E5%83%8F%E7%B4%A0%E7%BA%BF%E5%AE%BD%E4%B8%8E-gpu-%E8%99%9A%E7%BA%BF">3. 屏幕导数抗锯齿、像素线宽与 GPU 虚线</a></li><li data-level="2"><a data-outline-link href="#4-%E5%B9%B3%E9%9D%A2%E6%8A%95%E5%BD%B1%E5%81%87%E8%AE%BE-%E6%B3%95%E5%90%91%E6%8E%A8%E5%AF%BC%E4%B8%8E%E9%9B%B6%E9%9D%A2%E7%A7%AF%E6%A3%80%E6%B5%8B">4. 平面投影假设、法向推导与零面积检测</a></li></ol>
       </details>
       
-      <article class="prose"><section id="内置管线剖析-rendervpath-与-rendervstyle"><h1>内置管线剖析：<code>RenderVPath</code> 与 <code>RenderVStyle</code></h1><p><code>ranim_items::vitem::VItemPlugin</code> 是基于 <a href="../schedule/">Schedule 渲染管线</a> 实现的矢量 SDF 合批渲染插件。它将所有二阶贝塞尔路径打包进一组连续 Storage Buffer，每帧只需 <strong>1 次 Compute Dispatch + 1 次 Depth Instanced Draw + 1 次 Color Instanced Draw</strong> 即可完成任意数量矢量图元的渲染。</p><section id="1-平行渲染组件-rendervpath-与-rendervstyle"><h2>1. 平行渲染组件：<code>RenderVPath</code> 与 <code>RenderVStyle</code></h2><p>定义于 <code>ranim_items::vitem::render</code>（需开启 items 的 <code>render</code> feature）：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">RenderVPath</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+      <article class="prose"><section id="内置管线剖析-rendervpath-与-rendervstyle"><h1>内置管线剖析：<code>RenderVPath</code> 与 <code>RenderVStyle</code></h1><p><code>ranim_items::vitem::VItemPlugin</code> 是基于 <a href="../schedule/">Schedule 渲染管线</a> 实现的矢量 SDF 合批渲染插件。它将所有二阶贝塞尔路径打包进一组连续 Storage Buffer，每帧只需 <strong>1 次 Compute Pass（点投影 + 按需虚线弧长）+ 1 次 Depth Instanced Draw + 1 次 Color Instanced Draw</strong> 即可完成任意数量矢量图元的渲染。</p><section id="1-平行渲染组件-rendervpath-与-rendervstyle"><h2>1. 平行渲染组件：<code>RenderVPath</code> 与 <code>RenderVStyle</code></h2><p>定义于 <code>ranim_items::vitem::render</code>（需开启 items 的 <code>render</code> feature）：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-entity z-name z-struct z-rust">RenderVPath</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
     <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 局部空间控制点列：(x, y, z, is_closed)
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">points</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Vec</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Vec4<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
@@ -493,8 +500,10 @@
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">normal</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Option</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Vec3<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
     <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 闭合子路径填充规则（NonZero / EvenOdd）
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">fill_rule</span><span class="z-punctuation z-separator z-type z-rust">:</span> FillRule,
-    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 描边线宽单位（World / Pixels）
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 描边线宽与虚线参数的计量单位（World / Pixels）
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">stroke_width_unit</span><span class="z-punctuation z-separator z-type z-rust">:</span> StrokeWidthUnit,
+    <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 可选的重复虚线样式（只作用于描边，不影响填充）
+</span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">stroke_dash</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust"><span class="z-support z-type z-rust">Option</span><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>StrokeDash<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
     <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 描边宽度（len == 1 栈上内联统一值，或逐锚点）
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">stroke_widths</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust">PointVec<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Width<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
     <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 描边颜色（len == 1 栈上内联统一值，或逐锚点）
@@ -502,11 +511,11 @@
     <span class="z-comment z-line z-documentation z-rust"><span class="z-punctuation z-definition z-comment z-rust">///</span> 填充颜色（len == 1 栈上内联统一值，或逐锚点）
 </span>    <span class="z-storage z-modifier z-rust">pub</span> <span class="z-variable z-other z-member z-rust">fill_rgbas</span><span class="z-punctuation z-separator z-type z-rust">:</span> <span class="z-meta z-generic z-rust">PointVec<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>Rgba<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>,
 </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
-</span></code></pre><ul><li><strong>几何、样式、变换三组件解耦</strong>：逻辑层 <code>VPath</code>、<code>VStyle</code>、<code>WorldTransform</code> 分别通过独立的单组件 <code>ExtractPlugin</code> 提取到同一 ECS 实体的 <code>RenderVPath</code>、<code>Option&lt;&amp;RenderVStyle&gt;</code> 与 <code>Option&lt;&amp;RenderTransform&gt;</code> 上；裸原语（如 <code>Circle::new(1.0)</code>）不携带 <code>RenderVStyle</code>，在准备阶段直接回退到零分配的 <code>RenderVStyle::default()</code>；</li><li><strong>按段展开属性</strong>：<code>PointVec&lt;T&gt;</code> 在 <code>VItemsBuffer::update</code> 中通过 <code>write_to_vec</code> 展开为长度 <code>points.len().div_ceil(2)</code> 的连续属性缓冲，既支持零开销纯色，也支持单条路径内的逐段颜色和线宽渐变。</li></ul></section><section id="2-在-renderschedule-上的挂载链路"><h2>2. 在 <code>RenderSchedule</code> 上的挂载链路</h2><notist-pele-7f717205-diagram notist-content="block" notist-source="flowchart LR
-    EX[&quot;Extract&lt;br/&gt;VPath / VStyle / WorldTransform 列&lt;br/&gt;──► RenderVPath + Option&amp;lt;&amp;amp;RenderVStyle&amp;gt; + Option&amp;lt;&amp;amp;RenderTransform&amp;gt;&quot;] --&gt; PR[&quot;Prepare&lt;br/&gt;按 SceneOrder 排序打包进 VItemsBuffer&lt;br/&gt;展开 PointVec 并推导局部法向&quot;]
-    PR --&gt; CP[&quot;ViewPhase::Compute&lt;br/&gt;ranim_items::vitem::compute&lt;br/&gt;投影局部控制点 + atomicMin/Max 求紧包围盒&quot;]
+</span></code></pre><ul><li><strong>几何、样式、变换三组件解耦</strong>：逻辑层 <code>VPath</code>、<code>VStyle</code>、<code>WorldTransform</code> 分别通过独立的单组件 <code>ExtractPlugin</code> 提取到同一 ECS 实体的 <code>RenderVPath</code>、<code>Option&lt;&amp;RenderVStyle&gt;</code> 与 <code>Option&lt;&amp;RenderTransform&gt;</code> 上；裸原语（如 <code>Circle::new(1.0)</code>）不携带 <code>RenderVStyle</code>，在准备阶段直接回退到零分配的 <code>RenderVStyle::default()</code>；</li><li><strong>与 <code>BillboardPlugin</code> 无缝协作</strong>：当矢量图形（如三维场景中的 <code>TextItem</code> / <code>TypstItem</code> 标签）包裹在 <code>Billboard</code> 中时，<code>BillboardPlugin</code> 在 <code>ExtractPhase::PostExtract</code> 先把面向相机的最终矩阵原地写回 <code>RenderTransform</code>。到了 <code>prepare_vitems</code>，矢量管线照常读取 <code>Option&lt;&amp;RenderTransform&gt;</code> 即可，完全无需感知 <code>RenderBillboard</code>；</li><li><strong>按段展开属性</strong>：<code>PointVec&lt;T&gt;</code> 在 <code>VItemsBuffer::update</code> 中展开为长度 <code>points.len().div_ceil(2)</code> 的连续属性缓冲，既支持零开销纯色，也支持单条路径内的逐段颜色和线宽渐变。</li></ul></section><section id="2-在-renderschedule-上的挂载链路"><h2>2. 在 <code>RenderSchedule</code> 上的挂载链路</h2><notist-pele-7f717205-diagram notist-content="block" notist-source="flowchart LR
+    EX[&quot;Extract&lt;br/&gt;VPath / VStyle / WorldTransform 列&lt;br/&gt;（含 PostExtract 的 Billboard 矩阵覆写）&quot;] --&gt; PR[&quot;Prepare&lt;br/&gt;按 SceneOrder 排序打包进 VItemsBuffer&lt;br/&gt;展开 PointVec 并推导局部法向与零面积标记&quot;]
+    PR --&gt; CP[&quot;ViewPhase::Compute&lt;br/&gt;cs_main（投影与紧包围盒）&lt;br/&gt;+ 按需 cs_arc_lengths（虚线累计弧长）&quot;]
     CP --&gt; DP[&quot;ViewPhase::Depth&lt;br/&gt;draw(0..4, 0..N)&lt;br/&gt;不透明区域写深度缓冲&quot;]
-    DP --&gt; CL[&quot;ViewPhase::Color&lt;br/&gt;draw(0..4, 0..N)&lt;br/&gt;解析三次方程精确贝塞尔 SDF + 写 OIT&quot;]" notist-height="" notist-theme="auto"></notist-pele-7f717205-diagram><ol><li><strong><code>RenderSchedule::Extract</code></strong>：<code>VItemPlugin</code> 仅需注册 <code>ExtractPlugin::&lt;VPath&gt;</code> 与 <code>ExtractPlugin::&lt;VStyle&gt;</code> 两个单组件提取器——任意几何原语、<code>VItem</code>、<code>VStyled&lt;T&gt;</code>、<code>SvgItem</code>、<code>TextItem</code>、<code>TypstItem</code> 及嵌套容器在纯 CPU <code>Lower</code> 阶段均统一降级到 <code>VPath</code> 与 <code>VStyle</code> 列。</li><li><strong><code>RenderSchedule::Prepare</code>（<code>prepare_vitems</code>）</strong>：查询 <code>(&amp;SceneOrder, &amp;RenderVPath, Option&lt;&amp;RenderVStyle&gt;, Option&lt;&amp;RenderTransform&gt;)</code>，按 <code>SceneOrder</code> 排序后合并写入 <code>VItemsBuffer</code>（包含 <code>item_infos</code> 偏移与 flags 表、每实例 2 个 <code>vec4</code> 的 <code>planes</code>、3D 点列、<code>transforms</code> 以及展开后的颜色/线宽缓冲），同时附带每个实例的 <code>scene_order</code> 供深度偏置使用。</li><li><strong><code>ViewPhase::Compute</code></strong>：每控制点一个 GPU invocation，由法向经 <code>basis_from_normal()</code> 现场构建确定性局部平面正交基，将局部控制点投影为平面 2D 点，并用 <code>atomicMin</code> / <code>atomicMax</code> 计算包含描边宽度的紧裁剪矩形（clip box）。</li><li><strong><code>ViewPhase::Depth</code> &amp; <code>ViewPhase::Color</code></strong>：发起单次 <code>draw(0..4, 0..item_count)</code> 实例化绘制——顶点着色器按每实例的 clip box 生成恰好包住该图形的四边形并应用 <code>cam_uniforms.proj_mat * cam_uniforms.view_mat * transforms[instance_index]</code> 与 <code>SceneOrder</code> 深度偏置；片元着色器求解三次方程计算精确的二次贝塞尔有向距离（SDF）、绕数填充与抗锯齿，将不透明片元写入颜色/深度缓冲，半透明片元压入 <code>ResolutionInfo</code> 的共享 OIT k-buffer。</li></ol></section><section id="3-平面投影假设与法向推导"><h2>3. 平面投影假设与法向推导</h2><p>单个 <code>RenderVPath</code> 渲染的是其控制点在目标平面上的投影（当控制点共面时，投影即其精确三维位置）：</p><ul><li>若显式指定了 <code>normal: Some(n)</code>，局部法向经 <code>transform</code> 线性部分的逆转置变换到世界空间后作为投影平面法向；</li><li>若 <code>normal</code> 为 <code>None</code>（默认推荐），<code>vitem_normal_from_points</code> 在准备阶段自动从局部点列推导：先对偶数下标的 anchor 点执行三维 Newell 面积法；若面积退化（如单段弧线），扫描寻找首个非共线三元组；若完全共线则选取包含该直线的确定性平面；所有点重合时回退至 <code>+Z</code>。</li></ul></section></section></article>
+    DP --&gt; CL[&quot;ViewPhase::Color&lt;br/&gt;draw(0..4, 0..N)&lt;br/&gt;精确贝塞尔 SDF + 导数 AA + 虚线 + 写 OIT&quot;]" notist-height="" notist-theme="auto"></notist-pele-7f717205-diagram><ol><li><strong><code>RenderSchedule::Extract</code></strong>：<code>VItemPlugin</code> 仅注册 <code>ExtractPlugin::&lt;VPath&gt;</code> 与 <code>ExtractPlugin::&lt;VStyle&gt;</code> 两个单组件提取器——任意几何原语、<code>VItem</code>、<code>VStyled&lt;T&gt;</code>、<code>SvgItem</code>、<code>TextItem</code>、<code>TypstItem</code> 及嵌套容器在纯 CPU <code>Lower</code> 阶段均统一降级到 <code>VPath</code> 与 <code>VStyle</code> 列。</li><li><strong><code>RenderSchedule::Prepare</code>（<code>prepare_vitems</code>）</strong>：查询 <code>(&amp;SceneOrder, &amp;RenderVPath, Option&lt;&amp;RenderVStyle&gt;, Option&lt;&amp;RenderTransform&gt;)</code>，按 <code>SceneOrder</code> 排序后合并写入 <code>VItemsBuffer</code>（包含 <code>item_infos</code> 偏移/标志位/虚线参数表、每实例的 <code>planes</code>、3D 点列、<code>transforms</code> 以及展开后的颜色/线宽缓冲），同时附带每个实例的 <code>scene_order</code> 供深度偏置使用。</li><li><p><strong><code>ViewPhase::Compute</code>（<code>ranim_items::vitem::compute</code>）</strong>：在同一次 Compute Pass 内包含两个计算入口：</p><ul><li><strong><code>cs_main</code></strong>（每控制点一个 invocation，workgroup 大小 256）：由法向经 <code>basis_from_normal()</code> 现场构建确定性局部平面单位垂直基，将局部控制点投影为平面 2D 点存入 <code>points2d</code>，并用 <code>atomicMin</code> / <code>atomicMax</code> 计算包含最大描边宽度的紧裁剪矩形（<code>clip_boxes</code>）；</li><li><strong><code>cs_arc_lengths</code></strong>（每实例一个 invocation，workgroup 大小 64，仅当 <code>merged.has_any_dashed()</code> 为真时才触发）：沿每条子路径积分计算累计弧长（写入锚点 <code>points2d[i].w</code>）与子路径总弧长（写入控制柄 <code>points2d[i + 1].w</code>）。根据 <code>StrokeWidthUnit</code>，世界单位路径走精确二次贝塞尔弧长 <code>quad_bezier_arc_len_2d</code>，像素单位路径走投影后的屏幕像素弧长 <code>segment_arc_len_px</code>。</li></ul></li><li><strong><code>ViewPhase::Depth</code> &amp; <code>ViewPhase::Color</code>（<code>ranim_items::vitem::render</code>）</strong>：发起单次 <code>draw(0..4, 0..item_count)</code> 实例化绘制——顶点着色器按每实例的 <code>clip_boxes</code> 生成恰好包住该图形的四边形并应用 <code>cam_uniforms.proj_mat * cam_uniforms.view_mat * transforms[instance_index]</code> 与 <code>SceneOrder</code> 深度偏置；片元着色器求解三次方程得到精确二次贝塞尔距离，叠加填充、虚线描边与抗锯齿后，将不透明片元写入颜色/深度缓冲，半透明片元压入 <code>ResolutionInfo</code> 的共享 OIT k-buffer。</li></ol></section><section id="3-屏幕导数抗锯齿-像素线宽与-gpu-虚线"><h2>3. 屏幕导数抗锯齿、像素线宽与 GPU 虚线</h2><p><code>ranim_items::vitem::render</code> 的片元着色器直接在当前像素计算局部平面坐标的屏幕空间雅可比矩阵 <code>J = [dpdx(pos), dpdy(pos)]</code>（<code>invert_screen_jacobian</code> / <code>local_units_per_pixel</code>）：</p><ul><li><strong>无中心线伪影的抗锯齿（AA）</strong>：传统做法用 <code>fwidth(d)</code> 对有向距离 <code>d</code> 做平滑，在曲线中心线 <code>d = 0</code> 处梯度翻转容易互相抵消导致抖动。这里直接沿最近点方向投影屏幕雅可比矩阵，把局部距离换算成精确的屏幕像素距离，围绕边缘施加 1px 宽的平滑过渡（<code>AA_HALF_PX = 0.5</code>），并对不足 1px 的极细发丝线做线性光学覆盖衰减（<code>compute_stroke_coverage_px</code>），在任意透视倾斜角与缩放倍率下边缘都清晰稳定；</li><li><strong>屏幕像素单位（<code>StrokeWidthUnit::Pixels</code>）</strong>：当线宽单位为 <code>Pixels</code> 时，描边半宽与虚线 <code>dash</code> / <code>gap</code> / <code>offset</code> 均按屏幕像素解释，无论镜头推近拉远或三维透视倾斜，线条都能保持恒定像素粗细；</li><li><strong>GPU 虚线描边（<code>eval_dashed_segment</code>）</strong>：读取 <code>cs_arc_lengths</code> 预计算的弧长，对当前像素最近点前后邻近周期的虚线段区间求解析距离，原生支持 <code>DashCap::{Butt, Round, Square}</code> 端帽以及闭合子路径接缝连续连接，并且只影响描边、不影响填充。</li></ul></section><section id="4-平面投影假设-法向推导与零面积检测"><h2>4. 平面投影假设、法向推导与零面积检测</h2><p>单个 <code>RenderVPath</code> 渲染的是其控制点在目标平面上的投影（当控制点共面时，投影即其精确三维位置）：</p><ul><li>若显式指定了 <code>normal: Some(n)</code>，局部法向经 <code>transform</code> 线性部分的逆转置变换到世界空间后作为投影平面法向；</li><li><p>若 <code>normal</code> 为 <code>None</code>（默认推荐），准备阶段调用 <strong><code>vitem_plane_from_points(points) -&gt; (Vec3, bool)</code></strong> 同时推导局部法向与零面积标志：</p><ol><li>先对偶数下标的锚点执行三维 Newell 面积法；</li><li>若面积退化（例如只有两个锚点的单段弧线），扫描全部控制点寻找首个非共线三元组；</li><li>若全部控制点共线则选取包含该直线的确定性平面，所有点重合时回退至 <code>+Z</code>，同时将零面积标志置为 <code>true</code>。</li></ol></li></ul><p>当检测到零面积（少于 3 个点、全部重合或全部共线，如宽度压成 0 的矩形或纯直线段）时，该标志位会写入实例 flags（<code>item_is_zero_area</code>），片元着色器据此直接跳过闭合填充计算，避免退化图形在画面上残留一条约 1px 宽的幽灵细线。</p></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../schedule/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">Schedule 渲染管线与自定义扩展</span></a>
@@ -516,7 +525,7 @@
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%AE%A1%E7%BA%BF%E5%89%96%E6%9E%90-rendervpath-%E4%B8%8E-rendervstyle">内置管线剖析：RenderVPath 与 RenderVStyle</a></li><li data-level="2"><a data-outline-link href="#1-%E5%B9%B3%E8%A1%8C%E6%B8%B2%E6%9F%93%E7%BB%84%E4%BB%B6-rendervpath-%E4%B8%8E-rendervstyle">1. 平行渲染组件：RenderVPath 与 RenderVStyle</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9C%A8-renderschedule-%E4%B8%8A%E7%9A%84%E6%8C%82%E8%BD%BD%E9%93%BE%E8%B7%AF">2. 在 RenderSchedule 上的挂载链路</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B9%B3%E9%9D%A2%E6%8A%95%E5%BD%B1%E5%81%87%E8%AE%BE%E4%B8%8E%E6%B3%95%E5%90%91%E6%8E%A8%E5%AF%BC">3. 平面投影假设与法向推导</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E5%86%85%E7%BD%AE%E7%AE%A1%E7%BA%BF%E5%89%96%E6%9E%90-rendervpath-%E4%B8%8E-rendervstyle">内置管线剖析：RenderVPath 与 RenderVStyle</a></li><li data-level="2"><a data-outline-link href="#1-%E5%B9%B3%E8%A1%8C%E6%B8%B2%E6%9F%93%E7%BB%84%E4%BB%B6-rendervpath-%E4%B8%8E-rendervstyle">1. 平行渲染组件：RenderVPath 与 RenderVStyle</a></li><li data-level="2"><a data-outline-link href="#2-%E5%9C%A8-renderschedule-%E4%B8%8A%E7%9A%84%E6%8C%82%E8%BD%BD%E9%93%BE%E8%B7%AF">2. 在 RenderSchedule 上的挂载链路</a></li><li data-level="2"><a data-outline-link href="#3-%E5%B1%8F%E5%B9%95%E5%AF%BC%E6%95%B0%E6%8A%97%E9%94%AF%E9%BD%BF-%E5%83%8F%E7%B4%A0%E7%BA%BF%E5%AE%BD%E4%B8%8E-gpu-%E8%99%9A%E7%BA%BF">3. 屏幕导数抗锯齿、像素线宽与 GPU 虚线</a></li><li data-level="2"><a data-outline-link href="#4-%E5%B9%B3%E9%9D%A2%E6%8A%95%E5%BD%B1%E5%81%87%E8%AE%BE-%E6%B3%95%E5%90%91%E6%8E%A8%E5%AF%BC%E4%B8%8E%E9%9B%B6%E9%9D%A2%E7%A7%AF%E6%A3%80%E6%B5%8B">4. 平面投影假设、法向推导与零面积检测</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>

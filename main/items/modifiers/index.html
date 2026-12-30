@@ -1,0 +1,551 @@
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Billboard 与动态清屏色 · Ranim Book</title>
+  <link rel="home" href="../../">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const root = document.documentElement;
+      const theme = localStorage.getItem('notist-theme');
+      root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : 'auto';
+      const home = document.querySelector('link[rel="home"]').href;
+      const width = Number(localStorage.getItem(`notist-book-width:${home}`));
+      if (Number.isFinite(width) && width > 0) root.style.setProperty('--navigation-user-width', `${width}px`);
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../../book.css">
+  <link rel="stylesheet" href="../../status.css">
+  <link rel="stylesheet" href="../../_notist/highlight.css">
+  <script src="../../book.js" defer></script>
+  <link rel="stylesheet" href="../../version-select.css"><link rel="stylesheet" href="../../item-tree.css">
+  <script src="../../version-select.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"><span></span></div>
+  <header class="book-header">
+    <div class="header-inner">
+      <a class="book-brand" href="../../">Ranim Book</a>
+      <button id="nav-toggle" class="text-button" type="button" aria-label="Open contents" aria-controls="book-nav" aria-expanded="false">Contents</button>
+      <button id="theme-toggle" class="text-button" type="button" aria-label="Toggle color theme" title="Toggle color theme"><span class="theme-label">Theme</span></button>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop" hidden aria-hidden="true"></div>
+  <div class="book-layout">
+    <nav id="book-nav" class="book-navigation" aria-label="Contents">
+      <div class="rail-heading"><p class="rail-label">Contents</p><button id="nav-close" class="text-button" type="button" aria-label="Close contents">Close</button></div>
+      <ul class="navigation-tree">
+
+
+<li class="nav-item">
+  
+  
+<a href="../.././"><span class="nav-title">首页</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../getting_started/"><span class="nav-title">快速上手</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../project-entry/"><span class="nav-title">项目入口：场景库与跨平台宿主</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../packages/"><span class="nav-title">包结构与 Feature 边界</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../cli/"><span class="nav-title">命令行与自检工作流</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">核心架构</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/"><span class="nav-title">架构总览：从数据到画面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/transformed/"><span class="nav-title">Transformed&lt;T, G&gt;：类型化变换系统</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/eval/"><span class="nav-title">Eval：归一化进度与求值器</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/schedule/"><span class="nav-title">Schedule 渲染管线与自定义扩展</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/vitem/"><span class="nav-title">内置管线剖析：RenderVPath / RenderVStyle</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../understand/render/mesh_item/"><span class="nav-title">内置管线剖析：RenderMesh / RenderMStyle</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">内置库参考</span></li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../"><span class="nav-title">内置物件（ranim-items）</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle 内置物件（ranim-items）"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="./" aria-current="page"><span class="nav-title">Billboard 与动态清屏色</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../vitem/"><span class="nav-title">VItem 矢量族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle VItem 矢量族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../vitem/vitem/"><span class="nav-title">VItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../vitem/geometry/"><span class="nav-title">几何原语与锚点</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../vitem/svg/"><span class="nav-title">SvgItem 与场景树 Node</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../vitem/text/"><span class="nav-title">文字与公式物件</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  <div class="nav-label">
+<a href="../mesh/"><span class="nav-title">MeshItem 网格族</span></a>
+
+</div>
+  <details class="nav-branch" open>
+    <summary class="nav-disclosure" aria-label="Toggle MeshItem 网格族"></summary>
+    <ul class="nav-children">
+
+<li class="nav-item">
+  
+  
+<a href="../mesh/mesh_item/"><span class="nav-title">MeshItem</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../mesh/surface/"><span class="nav-title">Surface 参数曲面</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../mesh/sphere/"><span class="nav-title">Sphere 球体</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../mesh/gltf/"><span class="nav-title">glTF 场景导入</span></a>
+
+
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+</ul>
+  </details>
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../anims/"><span class="nav-title">内置动画配方（ranim-anims）</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-part"><span role="heading" aria-level="2">News</span></li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.1/"><span class="nav-title">v0.1</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.2/"><span class="nav-title">v0.2</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../news/v0.3/"><span class="nav-title">v0.3</span></a>
+
+
+  
+</li>
+
+</ul>
+    </nav>
+    <script>// Runs directly after the complete navigation, before deferred reader enhancements.
+(() => {
+  const navigation = document.querySelector('#book-nav');
+  if (!navigation) return;
+  const home = document.querySelector('link[rel="home"]')?.href || document.querySelector('.book-brand')?.href;
+  const key = `notist-book-scroll:${home}`;
+  let saved = null;
+  let pending = null;
+  try { saved = JSON.parse(sessionStorage.getItem(key)); } catch (_) {}
+  const visible = () => navigation.getClientRects().length > 0;
+  const offset = link => link.getBoundingClientRect().top - navigation.getBoundingClientRect().top;
+  const save = (link = pending) => {
+    if (!visible()) return;
+    saved = { top: navigation.scrollTop };
+    if (link) saved.anchor = { url: link.href, offset: offset(link) };
+    try { sessionStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+  };
+  const restore = () => {
+    if (!visible()) return;
+    if (Number.isFinite(saved?.top) && saved.top >= 0) navigation.scrollTop = saved.top;
+    const anchor = saved?.anchor;
+    const link = anchor && Number.isFinite(anchor.offset)
+      ? [...navigation.querySelectorAll('a[href]')].find(link => link.href === anchor.url) : null;
+    if (link) navigation.scrollTop += offset(link) - anchor.offset;
+    const current = navigation.querySelector('[aria-current="page"]');
+    if (!current) return;
+    const bounds = current.getBoundingClientRect();
+    const rail = navigation.getBoundingClientRect();
+    const start = rail.top + (navigation.querySelector('.rail-heading')?.getBoundingClientRect().height || 0);
+    if (bounds.bottom > rail.bottom) navigation.scrollTop += bounds.bottom - rail.bottom + 24;
+    else if (bounds.top < start) navigation.scrollTop += bounds.top - start - 24;
+  };
+  navigation.addEventListener('scroll', () => save(), { passive: true });
+  // Capture before the mobile reader closes the drawer. A pending link anchor must
+  // survive pagehide and any scroll event caused by restoring its position.
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !link.hasAttribute('download') && (!link.target || link.target === '_self')) {
+      const target = new URL(link.href);
+      if (target.origin === location.origin && target.pathname !== location.pathname) pending = link;
+    }
+    save(pending);
+  }, true);
+  window.addEventListener('pagehide', () => save(pending));
+  // Hidden mobile drawers restore immediately when made visible, before painting.
+  new MutationObserver(restore).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new ResizeObserver(restore).observe(navigation);
+  restore();
+})();
+</script>
+    <div id="nav-resize" class="navigation-resize" role="separator" tabindex="0" aria-label="Resize contents" aria-orientation="vertical" aria-controls="book-nav" title="Drag or use arrow keys to resize contents; double-click or press Home to reset"></div>
+    <main id="page-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">内置物件（ranim-items）</a></li><li><span aria-current="page">Billboard 与动态清屏色</span></li></ol></nav>
+      
+      <details class="mobile-outline">
+        <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#billboard-%E4%B8%8E%E5%8A%A8%E6%80%81%E6%B8%85%E5%B1%8F%E8%89%B2">Billboard 与动态清屏色</a></li><li data-level="2"><a data-outline-link href="#1-billboard-%E8%AE%A9%E4%B8%89%E7%BB%B4%E7%89%A9%E4%BB%B6%E5%A7%8B%E7%BB%88%E6%9C%9D%E5%90%91%E7%9B%B8%E6%9C%BA">1. Billboard：让三维物件始终朝向相机</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%89%E7%A7%8D%E6%9C%9D%E5%90%91%E6%A8%A1%E5%BC%8F-billboardmode">三种朝向模式（BillboardMode）</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%A4%E7%A7%8D%E7%94%A8%E6%B3%95-%E7%89%A9%E4%BB%B6%E7%BA%A7%E5%8C%85%E8%A3%85%E4%B8%8E%E6%97%B6%E9%97%B4%E7%BA%BF%E7%BA%A7-with_scope">两种用法：物件级包装与时间线级 .with_scope(...)</a></li><li data-level="3"><a data-outline-link href="#%E5%A4%96%E5%B1%82%E4%B8%8E%E5%86%85%E5%B1%82-transformed-%E7%9A%84%E7%B2%BE%E7%A1%AE%E8%BE%B9%E7%95%8C">外层与内层 Transformed 的精确边界</a></li><li data-level="2"><a data-outline-link href="#2-%E5%8A%A8%E6%80%81-clearcolor-%E5%8F%AF%E5%8A%A8%E7%94%BB%E5%8C%96%E7%9A%84%E8%83%8C%E6%99%AF%E6%B8%85%E5%B1%8F%E8%89%B2">2. 动态 ClearColor：可动画化的背景清屏色</a></li><li data-level="3"><a data-outline-link href="#%E6%9E%84%E9%80%A0%E4%B8%8E%E5%8A%A8%E7%94%BB%E8%BF%87%E6%B8%A1">构造与动画过渡</a></li><li data-level="3"><a data-outline-link href="#%E4%BC%98%E5%85%88%E7%BA%A7-%E5%A4%9A%E5%B1%82%E5%90%88%E6%88%90%E4%B8%8E%E9%80%8F%E6%98%8E%E5%AF%BC%E5%87%BA">优先级、多层合成与透明导出</a></li></ol>
+      </details>
+      
+      <article class="prose"><section id="billboard-与动态清屏色"><h1>Billboard 与动态清屏色</h1><p>除了具体的矢量和网格几何外，Ranim 还内置了两类跨物件通用的能力：让任意三维内容始终朝向相机的 <strong><code>Billboard</code></strong> 修饰器，以及可以在时间线上动态动画化、分层叠合的 <strong><code>ClearColor</code></strong> 全局背景色。</p><section id="1-billboard-让三维物件始终朝向相机"><h2>1. <code>Billboard</code>：让三维物件始终朝向相机</h2><p>定义于 <code>ranim_items::billboard</code>（<code>Billboard</code>、<code>BillboardExt</code>、<code>BillboardMode</code> 均已在 <code>ranim::prelude::*</code> 重导出）。</p><p>在三维环绕动画里，文字标注、公式说明、图标或发光圆盘如果跟随场景一起旋转，经常会侧过来变成一条细线甚至左右镜像。给它们套上 <code>Billboard</code> 后，渲染器会在 <code>ExtractPhase::PostExtract</code> 读取当前帧的相机方位，把最终的面向相机矩阵直接写回 <code>RenderTransform</code>——因此 <strong>所有内置物件（<code>VItem</code>、<code>TextItem</code>、<code>TypstItem</code>、<code>MeshItem</code>、<code>Sphere</code>）以及任何读取 <code>RenderTransform</code> 的自定义渲染插件都自动支持</strong>。</p><section id="三种朝向模式-billboardmode"><h3>三种朝向模式（<code>BillboardMode</code>）</h3><table><thead><tr><th>模式</th><th>朝向行为</th><th>适用场景</th></tr></thead><tbody><tr><td><strong><code>BillboardMode::ViewPlane</code></strong>（默认）</td><td>严格平行于相机成像平面（屏幕对齐），平行投影与透视投影下行为一致且无极点奇异</td><td>3D 场景文字标签、公式注释、数据卡片</td></tr><tr><td><strong><code>BillboardMode::Spherical</code></strong></td><td>局部 <code>+Z</code> 始终指向相机眼点（<code>cam_pos - anchor</code>）；在平行投影或过渡相机下按 <code>camera.perspective_blend</code> 平滑混入 <code>ViewPlane</code>，极点自动回退</td><td>粒子光点、星体光晕、需要正对视线的球形精灵</td></tr><tr><td><strong><code>BillboardMode::Cylindrical(axis)</code></strong></td><td>锁定给定世界轴 <code>axis</code> 为局部 <code>+Y</code>（如 Z-up 场景传 <code>DVec3::Z</code>，Y-up 场景传 <code>DVec3::Y</code>），只绕该轴水平旋转面向相机；零轴自动回退 <code>ViewPlane</code></td><td>竖立的树木、柱状路标、立牌</td></tr></tbody></table></section><section id="两种用法-物件级包装与时间线级-with_scope"><h3>两种用法：物件级包装与时间线级 <code>.with_scope(...)</code></h3><p><code>BillboardMode</code> 实现了 <code>ApplyScope</code> 与 <code>IntoScopeDef</code>，因此既可以包在物件值上，也可以直接挂到整条时间线轨道上：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-meta z-path z-rust">color<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">palettes<span class="z-punctuation z-accessor z-rust">::</span></span>manim<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span>dvec3<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">items<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">vitem<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">text<span class="z-punctuation z-accessor z-rust">::</span></span>TextItem<span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 方式 A：包裹物件值（.billboard() 默认 ViewPlane，.billboard_with(...) 指定模式）
+</span><span class="z-storage z-type z-rust">let</span> label <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">TextItem<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>Earth<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">4</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">|</span></span></span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-variable z-parameter z-rust">t</span><span class="z-punctuation z-section z-parameters z-end z-rust">|</span></span> </span><span class="z-meta z-function z-closure z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span> t<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">set_fill_color</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">manim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">WHITE</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span> </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">billboard_with</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">BillboardMode<span class="z-punctuation z-accessor z-rust">::</span></span>Spherical</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">transformed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">4.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 方式 B：直接挂在时间线节点上（不改变内部物件类型，适合整组动画与轨道公转）
+</span><span class="z-storage z-type z-rust">let</span> label_track <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-support z-macro z-rust">seq!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-meta z-path z-rust">TextItem<span class="z-punctuation z-accessor z-rust">::</span></span>new<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>Earth<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">4</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>FadeIn</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-section z-group z-end z-rust">]</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_scope</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">BillboardMode<span class="z-punctuation z-accessor z-rust">::</span></span>ViewPlane</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_scope</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">scope<span class="z-punctuation z-accessor z-rust">::</span></span>transform<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">4.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><p><code>BillboardMode</code> 同样实现了 <code>Interpolatable</code>（两个 <code>Cylindrical</code> 轴之间线性插值，跨模式在 <code>t = 0.5</code> 切换），可配合 <code>scope::lerp(mode_a, mode_b)</code> 或 <code>Morph</code> 使用。</p></section><section id="外层与内层-transformed-的精确边界"><h3>外层与内层 <code>Transformed</code> 的精确边界</h3><p><code>Billboard</code> 把内外两侧的变换切分成两个清晰的空间：</p><ul><li><strong>外层变换</strong>（包在 <code>Billboard</code> 外面的 <code>.transformed(...)</code> 或外层 <code>.with_scope(scope::transform/rotate/shift(...))</code>）：决定广告牌在世界空间中的<strong>锚点位置与缩放</strong>，其外层旋转分量会被相机朝向矩阵替换；</li><li><strong>内层变换</strong>（包在 <code>Billboard</code> 里面的 <code>.transformed(...)</code> 或内层 <code>.with_scope(...)</code>）：留在<strong>面向相机之后的广告牌局部平面</strong>内生效——适合做局部居中偏移、面内自旋或局部缩放。</li></ul><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 先在广告牌局部平面内向上偏移 0.8 单位，再面向相机，最后跟随行星放到世界坐标 (4, 0, 0)：
+</span><span class="z-storage z-type z-rust">let</span> planet_tag <span class="z-keyword z-operator z-assignment z-rust">=</span> tag
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">transformed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">8</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">billboard</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span>
+    <span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">transformed</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Translation<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-function z-rust">dvec3</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">4.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-float z-rust">0.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre><p>即使外层整个 <code>stack!</code> 带着行星和标签一起做公转（如 <code>examples/solar_system</code>），标签的锚点也会精确绕轨道移动，而文字本身始终端正面向镜头。</p></section></section><section id="2-动态-clearcolor-可动画化的背景清屏色"><h2>2. 动态 <code>ClearColor</code>：可动画化的背景清屏色</h2><p>定义于 <code>ranim_core::color::ClearColor</code>（已在 <code>ranim::prelude::*</code> 重导出）。它不需要铺一张覆盖全屏的矩形，直接作为普通动画物件放到时间线上，由渲染底座自动安装的 <code>ClearColorPlugin</code> 读取并在 <code>ViewPhase::Clear</code> 生效。</p><section id="构造与动画过渡"><h3>构造与动画过渡</h3><p><code>ClearColor</code> 实现了 <code>Lower</code>、<code>Interpolatable</code>、<code>Alignable</code> 与 <code>Opacity</code>，可直接配合 <code>.show()</code>、<code>Morph::to(...)</code>、<code>FadeIn</code> / <code>FadeOut</code> 使用：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+    <span class="z-meta z-path z-rust">anims<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">fading<span class="z-punctuation z-accessor z-rust">::</span></span>FadeIn<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">morph<span class="z-punctuation z-accessor z-rust">::</span></span>Morph</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    <span class="z-meta z-path z-rust">prelude<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-keyword z-operator z-arithmetic z-rust">*</span><span class="z-punctuation z-separator z-rust">,</span>
+</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 常用构造方式
+</span><span class="z-storage z-type z-rust">let</span> dark <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">ClearColor<span class="z-punctuation z-accessor z-rust">::</span></span>from_css<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>#181B22<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-storage z-type z-rust">let</span> light <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">ClearColor<span class="z-punctuation z-accessor z-rust">::</span></span>from_rgb8<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-integer z-decimal z-rust">244</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">245</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">247</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-storage z-type z-rust">let</span> translucent <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">ClearColor<span class="z-punctuation z-accessor z-rust">::</span></span>from_rgba8<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-integer z-decimal z-rust">24</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">27</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">34</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">180</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-storage z-type z-rust">let</span> clear_bg <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">ClearColor<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-constant z-other z-rust">TRANSPARENT</span><span class="z-punctuation z-terminator z-rust">;</span> <span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> rgba(0, 0, 0, 0)，用于透明底导出
+</span>
+<span class="z-comment z-line z-double-slash z-rust"><span class="z-punctuation z-definition z-comment z-rust">//</span> 场景中把背景从深色平滑过渡到浅色：
+</span><span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> bg <span class="z-keyword z-operator z-assignment z-rust">=</span> dark<span class="z-punctuation z-terminator z-rust">;</span>
+<span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> bg_track <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-support z-macro z-rust">seq!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>
+    bg<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">show</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_duration</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+    bg<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Morph<span class="z-punctuation z-accessor z-rust">::</span></span>to<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>light</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_duration</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">5</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">with_rate_func</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>smooth</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
+<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+bg_track<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">hold</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-float z-rust">1.</span><span class="z-constant z-numeric z-float z-rust">0</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+r<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">play</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>bg_track</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></code></pre></section><section id="优先级-多层合成与透明导出"><h3>优先级、多层合成与透明导出</h3><ol><li><p><strong>与 <code>#[scene(clear_color = "...")]</code> 的优先级</strong>：</p><ul><li>当某一帧<strong>没有任何活跃的 <code>ClearColor</code></strong> 时，渲染器自动回退到场景宏声明的静态默认值（未声明时默认 <code>#333333ff</code>）；</li><li>一旦帧中存在活跃的 <code>ClearColor</code>，动态值即覆盖该帧清屏色；当对应片段结束后（未 <code>hold</code>），下一帧自动恢复为静态默认色。</li></ul></li><li><p><strong>多条 <code>ClearColor</code> 同时活跃时的合成规则</strong>：</p><ul><li>按 <code>SceneOrder</code> 升序（即场景代码中 <code>r.play(...)</code> 的先后顺序）在线性 sRGB 空间依次做标准 alpha-over 混合；</li><li>后声明的<strong>不透明</strong> <code>ClearColor</code> 会完全盖住先声明的底层背景（非常适合章节过场卡）；后声明的<strong>半透明</strong> <code>ClearColor</code>（比如用 <code>FadeIn</code> 从透明淡入）则会平滑叠合在原有背景之上。</li></ul></li><li><p><strong>透明背景导出</strong>：</p><ul><li>当帧中只存在单个半透明或完全透明的 <code>ClearColor::TRANSPARENT</code> 时，渲染器会原样保留其 RGBA 值清屏，配合 <code>format = "webm"</code> / <code>"mov"</code> 或 PNG 截图导出带 Alpha 通道的透明底画面。</li></ul></li></ol></section></section></section></article>
+      
+      <nav class="adjacent" aria-label="Page navigation">
+        <a rel="prev" href="../camera/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">CameraFrame</span></a>
+        <a rel="next" href="../vitem/" class="adjacent-link next"><span class="adjacent-label">Next</span><span class="adjacent-title">VItem 矢量族</span></a>
+      </nav>
+      
+    </main>
+    
+    <aside class="page-outline" aria-label="On this page">
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#billboard-%E4%B8%8E%E5%8A%A8%E6%80%81%E6%B8%85%E5%B1%8F%E8%89%B2">Billboard 与动态清屏色</a></li><li data-level="2"><a data-outline-link href="#1-billboard-%E8%AE%A9%E4%B8%89%E7%BB%B4%E7%89%A9%E4%BB%B6%E5%A7%8B%E7%BB%88%E6%9C%9D%E5%90%91%E7%9B%B8%E6%9C%BA">1. Billboard：让三维物件始终朝向相机</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%89%E7%A7%8D%E6%9C%9D%E5%90%91%E6%A8%A1%E5%BC%8F-billboardmode">三种朝向模式（BillboardMode）</a></li><li data-level="3"><a data-outline-link href="#%E4%B8%A4%E7%A7%8D%E7%94%A8%E6%B3%95-%E7%89%A9%E4%BB%B6%E7%BA%A7%E5%8C%85%E8%A3%85%E4%B8%8E%E6%97%B6%E9%97%B4%E7%BA%BF%E7%BA%A7-with_scope">两种用法：物件级包装与时间线级 .with_scope(...)</a></li><li data-level="3"><a data-outline-link href="#%E5%A4%96%E5%B1%82%E4%B8%8E%E5%86%85%E5%B1%82-transformed-%E7%9A%84%E7%B2%BE%E7%A1%AE%E8%BE%B9%E7%95%8C">外层与内层 Transformed 的精确边界</a></li><li data-level="2"><a data-outline-link href="#2-%E5%8A%A8%E6%80%81-clearcolor-%E5%8F%AF%E5%8A%A8%E7%94%BB%E5%8C%96%E7%9A%84%E8%83%8C%E6%99%AF%E6%B8%85%E5%B1%8F%E8%89%B2">2. 动态 ClearColor：可动画化的背景清屏色</a></li><li data-level="3"><a data-outline-link href="#%E6%9E%84%E9%80%A0%E4%B8%8E%E5%8A%A8%E7%94%BB%E8%BF%87%E6%B8%A1">构造与动画过渡</a></li><li data-level="3"><a data-outline-link href="#%E4%BC%98%E5%85%88%E7%BA%A7-%E5%A4%9A%E5%B1%82%E5%90%88%E6%88%90%E4%B8%8E%E9%80%8F%E6%98%8E%E5%AF%BC%E5%87%BA">优先级、多层合成与透明导出</a></li></ol></nav>
+    </aside>
+    
+    <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
+  </div>
+  
+</body>
+</html>

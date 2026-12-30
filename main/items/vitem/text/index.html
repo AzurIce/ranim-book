@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../../../status.css">
   <link rel="stylesheet" href="../../../_notist/highlight.css">
   <script src="../../../book.js" defer></script>
-  <link rel="stylesheet" href="../../../version-select.css">
+  <link rel="stylesheet" href="../../../version-select.css"><link rel="stylesheet" href="../../../item-tree.css">
   <script src="../../../version-select.js" defer></script>
 </head>
 <body>
@@ -120,11 +120,11 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/item/"><span class="nav-title">Item：数据、动画能力与局部原语</span></a>
+<a href="../../../understand/item/"><span class="nav-title">Item：数据、能力与三层组织</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Item：数据、动画能力与局部原语"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Item：数据、能力与三层组织"></summary>
     <ul class="nav-children">
 
 <li class="nav-item">
@@ -157,7 +157,18 @@
 <li class="nav-item">
   
   
-<a href="../../../understand/anim/"><span class="nav-title">Anim：保留式定义、绑定与编排</span></a>
+<a href="../../../understand/anim/"><span class="nav-title">Anim：定义、编排与时空作用域</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../../understand/lower-and-extract/"><span class="nav-title">Lower 与 Extract：拍平求值帧与同步渲染世界</span></a>
 
 
   
@@ -168,23 +179,12 @@
 <li class="nav-item">
   
   <div class="nav-label">
-<a href="../../../understand/render/"><span class="nav-title">Render：求值帧、提取与 Schedule 管线</span></a>
+<a href="../../../understand/render/"><span class="nav-title">Render：渲染世界与 Schedule 管线</span></a>
 
 </div>
   <details class="nav-branch" open>
-    <summary class="nav-disclosure" aria-label="Toggle Render：求值帧、提取与 Schedule 管线"></summary>
+    <summary class="nav-disclosure" aria-label="Toggle Render：渲染世界与 Schedule 管线"></summary>
     <ul class="nav-children">
-
-<li class="nav-item">
-  
-  
-<a href="../../../understand/render/extract/"><span class="nav-title">EvaluatedFrame 与值级 Extract</span></a>
-
-
-  
-</li>
-
-
 
 <li class="nav-item">
   
@@ -242,6 +242,17 @@
   
   
 <a href="../../camera/"><span class="nav-title">CameraFrame</span></a>
+
+
+  
+</li>
+
+
+
+<li class="nav-item">
+  
+  
+<a href="../../modifiers/"><span class="nav-title">Billboard 与动态清屏色</span></a>
 
 
   
@@ -383,10 +394,6 @@
 
 
 
-<li class="nav-separator" role="presentation"><hr></li>
-
-
-
 <li class="nav-part"><span role="heading" aria-level="2">News</span></li>
 
 
@@ -480,12 +487,12 @@
       
       <details class="mobile-outline">
         <summary>On this page <span class="outline-state" aria-hidden="true"><span class="outline-show">Show</span><span class="outline-hide">Hide</span></span></summary>
-        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%96%87%E5%AD%97%E4%B8%8E%E5%85%AC%E5%BC%8F%E7%89%A9%E4%BB%B6">文字与公式物件</a></li><li data-level="2"><a data-outline-link href="#1-textitem-%E7%BA%AF%E6%96%87%E6%9C%AC%E5%8D%95%E5%AD%97%E4%BD%93%E5%8E%9F%E8%AF%AD">1. TextItem：纯文本单字体原语</a></li><li data-level="2"><a data-outline-link href="#2-typstitem-%E6%95%B0%E5%AD%A6%E5%85%AC%E5%BC%8F-%E5%AF%8C%E6%8E%92%E7%89%88%E4%B8%8E%E6%A0%87%E7%AD%BE%E5%8F%98%E5%BD%A2">2. TypstItem：数学公式、富排版与标签变形</a></li><li data-level="3"><a data-outline-link href="#%E7%89%A9%E7%90%86-pt-%E5%B0%BA%E5%BA%A6%E4%B8%8E%E7%9C%9F%E5%AE%9E%E5%9F%BA%E7%BA%BF">物理 pt 尺度与真实基线</a></li><li data-level="3"><a data-outline-link href="#label-%E5%B1%80%E9%83%A8%E5%88%87%E7%89%87%E4%B8%8E%E6%A0%87%E7%AD%BE%E4%BC%98%E5%85%88-morph">&lt;label&gt; 局部切片与标签优先 Morph</a></li></ol>
+        <ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%96%87%E5%AD%97%E4%B8%8E%E5%85%AC%E5%BC%8F%E7%89%A9%E4%BB%B6">文字与公式物件</a></li><li data-level="2"><a data-outline-link href="#1-textitem-%E7%BA%AF%E6%96%87%E6%9C%AC%E5%8D%95%E5%AD%97%E4%BD%93%E5%8E%9F%E8%AF%AD">1. TextItem：纯文本单字体原语</a></li><li data-level="2"><a data-outline-link href="#2-typstitem-%E6%95%B0%E5%AD%A6%E5%85%AC%E5%BC%8F-%E5%AF%8C%E6%8E%92%E7%89%88%E4%B8%8E%E6%A0%87%E7%AD%BE%E5%8F%98%E5%BD%A2">2. TypstItem：数学公式、富排版与标签变形</a></li><li data-level="3"><a data-outline-link href="#%E7%89%A9%E7%90%86-pt-%E5%B0%BA%E5%BA%A6%E4%B8%8E%E7%9C%9F%E5%AE%9E%E5%9F%BA%E7%BA%BF">物理 pt 尺度与真实基线</a></li><li data-level="3"><a data-outline-link href="#label-%E5%B1%80%E9%83%A8%E5%88%87%E7%89%87%E4%B8%8E%E6%A0%87%E7%AD%BE%E4%BC%98%E5%85%88-morph">&lt;label&gt; 局部切片与标签优先 Morph</a></li><li data-level="3"><a data-outline-link href="#%E5%9C%A8%E4%B8%89%E7%BB%B4%E5%9C%BA%E6%99%AF%E4%B8%AD%E5%88%B6%E4%BD%9C%E6%9C%9D%E5%90%91%E7%9B%B8%E6%9C%BA%E6%A0%87%E7%AD%BE">在三维场景中制作朝向相机标签</a></li></ol>
       </details>
       
       <article class="prose"><section id="文字与公式物件"><h1>文字与公式物件</h1><p>启用 <code>typst</code> feature 后，<code>ranim_items::vitem</code> 提供两类定位清晰的文字排版物件：纯文本单字体原语 <strong><code>TextItem</code></strong>，以及面向数学公式、多行富排版与代码块变形的 <strong><code>TypstItem</code></strong>。</p><pre><code class="language-toml"><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">dependencies</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
 <span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">ranim</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-punctuation z-definition z-inline-table z-begin z-toml">{</span> <span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">version</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>0.3<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span><span class="z-punctuation z-separator z-inline-table z-toml">,</span> <span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">features</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-punctuation z-definition z-array z-begin z-toml">[</span><span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>typst<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span><span class="z-punctuation z-definition z-array z-end z-toml">]</span> <span class="z-punctuation z-definition z-inline-table z-end z-toml">}</span>
-</span></code></pre><section id="1-textitem-纯文本单字体原语"><h2>1. <code>TextItem</code>：纯文本单字体原语</h2><p>定义于 <code>ranim_items::vitem::text</code>，以基线起点为局部原点 <code>(0, 0, 0)</code>、按给定的 <code>em_size</code> 惰性生成字形矢量轮廓。输入内容始终作为字面纯文本渲染，<code>_</code>、<code>$</code>、<code>#</code>、<code>%</code>、<code>&lt;</code>、<code>&gt;</code>、<code>*</code> 等符号不会触发任何标记语法：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></code></pre><p>底层由纯内存级 <strong><code>ranim-typst</code></strong> 引擎驱动：</p><ul><li><strong>零外部进程依赖</strong>：不调用外部 <code>typst</code> 命令行工具，也不经 SVG 字符串中转，直接在内存中把 Typst 排版结果收集为二次贝塞尔矢量路径，同时保留物理 <code>pt</code> 坐标、真实基线与 <code>&lt;label&gt;</code> 分组；</li><li><strong>内置多层缓存</strong>：跨次编译共享 <code>Library</code> 与字体表，按 <code>(FontInstance, GlyphId)</code> 缓存归一化（<code>1em</code>）字形轮廓，并用 LRU 缓存编译结果，逐帧更新计数器或公式片段时开销极低；</li><li><strong>WASM 与自定义字体注入</strong>：默认内置嵌入式字体；在没有系统字体的环境（如浏览器 WASM）或需要加载项目自定义字体时，可调用 <code>ranim::typst::register_font_bytes(bytes)</code>（即 <code>ranim_typst::register_font_bytes</code>）将 <code>.ttf</code> / <code>.otf</code> 字节注册进全局字体表。</li></ul><section id="1-textitem-纯文本单字体原语"><h2>1. <code>TextItem</code>：纯文本单字体原语</h2><p>定义于 <code>ranim_items::vitem::text</code>，以基线起点为局部原点 <code>(0, 0, 0)</code>、按给定的 <code>em_size</code> 惰性生成字形矢量轮廓。输入内容始终作为字面纯文本渲染，<code>_</code>、<code>$</code>、<code>#</code>、<code>%</code>、<code>&lt;</code>、<code>&gt;</code>、<code>*</code> 等符号不会触发任何标记语法：</p><pre><code class="language-rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">ranim<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
     <span class="z-meta z-path z-rust">anims<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span><span class="z-meta z-path z-rust">creation<span class="z-punctuation z-accessor z-rust">::</span></span>Write<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">fading<span class="z-punctuation z-accessor z-rust">::</span></span>FadeIn<span class="z-punctuation z-separator z-rust">,</span> <span class="z-meta z-path z-rust">morph<span class="z-punctuation z-accessor z-rust">::</span></span>Morph</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span><span class="z-punctuation z-separator z-rust">,</span>
     <span class="z-meta z-path z-rust">color<span class="z-punctuation z-accessor z-rust">::</span></span><span class="z-meta z-path z-rust">palettes<span class="z-punctuation z-accessor z-rust">::</span></span>manim<span class="z-punctuation z-separator z-rust">,</span>
     <span class="z-meta z-path z-rust">glam<span class="z-punctuation z-accessor z-rust">::</span></span>dvec3<span class="z-punctuation z-separator z-rust">,</span>
@@ -539,7 +546,7 @@ lhs_eq<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z
     lhs_eq<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>Write</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
     lhs_eq<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">anim_mut</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-meta z-path z-rust">Morph<span class="z-punctuation z-accessor z-rust">::</span></span>to<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>rhs_eq</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">,</span>
 <span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-terminator z-rust">;</span>
-</span></code></pre><p><code>TypstItem</code> 与 <code>TextItem</code>（包括包裹在 <code>Transformed</code> 或 <code>VStyled</code> 中）均通过 <code>VItemPlugin</code> 自动渲染，无需额外注册提取器。</p></section></section></section></article>
+</span></code></pre></section><section id="在三维场景中制作朝向相机标签"><h3>在三维场景中制作朝向相机标签</h3><p>三维镜头环绕运动时，如果想让 <code>TextItem</code> 或 <code>TypstItem</code> 标签始终正对屏幕保持可读，只需外包一层 <code>.billboard()</code> 或在时间线轨道上挂 <code>.with_scope(BillboardMode::ViewPlane)</code>（详用法见 <a href="../../modifiers/">Billboard 与动态清屏色</a>）。<code>TypstItem</code> 与 <code>TextItem</code>（含任意外层修改器）均通过默认 <code>RanimItemsPlugin</code> 开箱即用渲染。</p></section></section></section></article>
       
       <nav class="adjacent" aria-label="Page navigation">
         <a rel="prev" href="../svg/" class="adjacent-link previous"><span class="adjacent-label">Previous</span><span class="adjacent-title">SvgItem 与场景树 Node</span></a>
@@ -549,7 +556,7 @@ lhs_eq<span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z
     </main>
     
     <aside class="page-outline" aria-label="On this page">
-      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%96%87%E5%AD%97%E4%B8%8E%E5%85%AC%E5%BC%8F%E7%89%A9%E4%BB%B6">文字与公式物件</a></li><li data-level="2"><a data-outline-link href="#1-textitem-%E7%BA%AF%E6%96%87%E6%9C%AC%E5%8D%95%E5%AD%97%E4%BD%93%E5%8E%9F%E8%AF%AD">1. TextItem：纯文本单字体原语</a></li><li data-level="2"><a data-outline-link href="#2-typstitem-%E6%95%B0%E5%AD%A6%E5%85%AC%E5%BC%8F-%E5%AF%8C%E6%8E%92%E7%89%88%E4%B8%8E%E6%A0%87%E7%AD%BE%E5%8F%98%E5%BD%A2">2. TypstItem：数学公式、富排版与标签变形</a></li><li data-level="3"><a data-outline-link href="#%E7%89%A9%E7%90%86-pt-%E5%B0%BA%E5%BA%A6%E4%B8%8E%E7%9C%9F%E5%AE%9E%E5%9F%BA%E7%BA%BF">物理 pt 尺度与真实基线</a></li><li data-level="3"><a data-outline-link href="#label-%E5%B1%80%E9%83%A8%E5%88%87%E7%89%87%E4%B8%8E%E6%A0%87%E7%AD%BE%E4%BC%98%E5%85%88-morph">&lt;label&gt; 局部切片与标签优先 Morph</a></li></ol></nav>
+      <nav id="page-outline" aria-label="Page outline"><p class="rail-label">On this page</p><ol class="outline-list"><li data-level="1"><a data-outline-link href="#%E6%96%87%E5%AD%97%E4%B8%8E%E5%85%AC%E5%BC%8F%E7%89%A9%E4%BB%B6">文字与公式物件</a></li><li data-level="2"><a data-outline-link href="#1-textitem-%E7%BA%AF%E6%96%87%E6%9C%AC%E5%8D%95%E5%AD%97%E4%BD%93%E5%8E%9F%E8%AF%AD">1. TextItem：纯文本单字体原语</a></li><li data-level="2"><a data-outline-link href="#2-typstitem-%E6%95%B0%E5%AD%A6%E5%85%AC%E5%BC%8F-%E5%AF%8C%E6%8E%92%E7%89%88%E4%B8%8E%E6%A0%87%E7%AD%BE%E5%8F%98%E5%BD%A2">2. TypstItem：数学公式、富排版与标签变形</a></li><li data-level="3"><a data-outline-link href="#%E7%89%A9%E7%90%86-pt-%E5%B0%BA%E5%BA%A6%E4%B8%8E%E7%9C%9F%E5%AE%9E%E5%9F%BA%E7%BA%BF">物理 pt 尺度与真实基线</a></li><li data-level="3"><a data-outline-link href="#label-%E5%B1%80%E9%83%A8%E5%88%87%E7%89%87%E4%B8%8E%E6%A0%87%E7%AD%BE%E4%BC%98%E5%85%88-morph">&lt;label&gt; 局部切片与标签优先 Morph</a></li><li data-level="3"><a data-outline-link href="#%E5%9C%A8%E4%B8%89%E7%BB%B4%E5%9C%BA%E6%99%AF%E4%B8%AD%E5%88%B6%E4%BD%9C%E6%9C%9D%E5%90%91%E7%9B%B8%E6%9C%BA%E6%A0%87%E7%AD%BE">在三维场景中制作朝向相机标签</a></li></ol></nav>
     </aside>
     
     <footer class="book-footer"><span>Ranim Book</span><a href="#page-content">Back to top</a></footer>
